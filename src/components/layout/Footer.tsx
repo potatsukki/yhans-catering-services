@@ -14,7 +14,7 @@ import { ResponsiveImage } from '../ui/ResponsiveImage';
 export function Footer() {
   return (
     <footer className="border-t border-cream-300 bg-cream-100" data-site-footer>
-      <Container className="grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-[1.1fr_1.5fr_0.8fr_1fr] lg:gap-10">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-6 py-12 lg:grid-cols-[1.1fr_1.5fr_0.8fr_1fr] lg:gap-10">
         <div className="col-span-2 lg:col-span-1">
           <div className="h-16 w-48">
             <ResponsiveImage
@@ -23,7 +23,7 @@ export function Footer() {
               objectFit="contain"
             />
           </div>
-          <p className="mt-2 font-script text-xl text-burgundy-900">
+          <p className="mt-4 max-w-48 font-display text-2xl italic leading-tight text-burgundy-900">
             {BUSINESS.tagline}
           </p>
           <a

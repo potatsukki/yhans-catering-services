@@ -20,7 +20,7 @@ describe('ResponsiveImage', () => {
     const image = screen.getByRole('img', { name: GALLERY.buffetHero.alt });
     fireEvent.error(image);
 
-    expect(screen.getByRole('img', { name: 'Image unavailable' })).toHaveAttribute('src', GALLERY.imageFallback.src);
+    expect(screen.getByRole('img', { name: 'Image unavailable' })).toHaveAttribute('src', '/image-unavailable.svg');
   });
 
   it('accepts explicit source metadata and contain object-fit behavior', () => {

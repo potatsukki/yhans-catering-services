@@ -28,7 +28,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <Heading className="font-display text-[2rem] font-bold leading-[1.05] text-burgundy-900 sm:text-[2.5rem]" id={id}>
+      <Heading className="font-display text-[clamp(2rem,4vw,3.3rem)] font-semibold leading-[1.05] text-burgundy-900" id={id}>
         {title}
       </Heading>
       {description ? (

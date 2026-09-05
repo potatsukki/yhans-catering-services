@@ -4,8 +4,8 @@ export function PackagesHero() {
   return (
     <PageHero
       name="packages"
-      title="Menu"
-      description="Choose the right setup for your celebration, meeting, or group event."
+      title="A menu for your kind of gathering."
+      description="Cater a celebration, set out something to share, or feed the whole team. Explore the options and save your favorites for an inquiry."
     />
   );
 }

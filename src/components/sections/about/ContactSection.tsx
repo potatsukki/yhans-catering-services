@@ -73,6 +73,7 @@ export function ContactSection() {
                   name="arrowRight"
                   size={19}
                 />
+                {contact.external ? <span className="sr-only">Opens in a new tab</span> : null}
               </a>
             ))}
           </div>

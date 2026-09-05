@@ -12,10 +12,10 @@ test.describe('About & Contact page', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/about-contact');
     await expect(page).toHaveTitle("About & Contact | Yhan's Catering Services in Fairview, Quezon City");
-    await expect(page.getByRole('heading', { level: 1, name: 'About & Contact' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Good food. Personal care.' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Meet Chef Marianne' })).toBeVisible();
-    await expect(page.getByAltText("Yhan's Catering Services crew standing behind a catered buffet")).toBeVisible();
+    await expect(page.getByAltText("Yhan's Catering Services crew standing behind a catered buffet").first()).toBeVisible();
     await expect(page.getByAltText('Chef Marianne P. Natanawan in chef uniform in a commercial kitchen')).toBeVisible();
     const highlights = page.getByTestId('about-highlights');
     await expect(highlights.getByRole('heading', { name: 'Established in 2010' })).toBeVisible();
@@ -42,13 +42,16 @@ test.describe('About & Contact page', () => {
     const facebook = contact.locator('a[href="https://www.facebook.com/share/1EnpK8EnM1/"]');
     await expect(facebook).toHaveAttribute('target', '_blank');
     await expect(facebook).toHaveAttribute('rel', 'noreferrer noopener');
-    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.getByRole('form', { name: 'Event inquiry' })).toHaveCount(1);
 
     const locationMap = page.locator('#where-to-find-us');
     await expect(locationMap.getByRole('heading', { name: 'Where to Find Us' })).toBeVisible();
     await expect(locationMap.getByText('Block 19, Lot 11, Dahlia Extension Street')).toBeVisible();
     await expect(locationMap.getByText('Daily, 8:00 AM–7:00 PM')).toBeVisible();
     await expect(locationMap.getByRole('heading', { name: 'Complimentary Food Tasting' })).toBeVisible();
+    await expect(locationMap.locator('iframe')).toHaveCount(0);
+    await page.route('https://www.google.com/maps**', route => route.fulfill({ body: '<html><body>Map test double</body></html>' }));
+    await locationMap.getByRole('button', { name: 'Load location map' }).click();
     const mapFrame = locationMap.getByTitle('Google Maps location of Yhan’s Catering Services');
     await expect(mapFrame).toBeVisible();
     await expect(mapFrame).toHaveAttribute('src', /14\.6995033,121\.0536876/);
@@ -77,7 +80,7 @@ test.describe('About & Contact page', () => {
   test('remains usable on mobile without horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/about-contact');
-    await expect(page.getByRole('heading', { level: 1, name: 'About & Contact' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Good food. Personal care.' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeVisible();
     await expect(page.getByTestId('about-hero-content')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
@@ -103,6 +106,9 @@ test.describe('About & Contact page', () => {
     await expect(contact.locator('a[href="mailto:marianne03natanawan@gmail.com"]')).toHaveCount(1);
     const locationMap = page.locator('#where-to-find-us');
     await locationMap.scrollIntoViewIfNeeded();
+    await expect(locationMap.locator('iframe')).toHaveCount(0);
+    await page.route('https://www.google.com/maps**', route => route.fulfill({ body: '<html><body>Map test double</body></html>' }));
+    await locationMap.getByRole('button', { name: 'Load location map' }).click();
     const mapFrame = locationMap.getByTitle('Google Maps location of Yhan’s Catering Services');
     await expect(mapFrame).toBeVisible();
     const mapBox = await mapFrame.boundingBox();

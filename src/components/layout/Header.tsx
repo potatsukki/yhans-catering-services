@@ -10,23 +10,23 @@ import { MobileNavigation } from './MobileNavigation';
 export function Header() {
   return (
     <header
-      className="sticky top-0 z-30 border-b border-gold-200 bg-cream-50 shadow-[0_2px_14px_rgba(74,7,17,0.05)]"
+      className="sticky top-0 z-30 border-b border-cream-300 bg-cream-50"
       data-scroll-state="visible"
       data-site-header
     >
-      <Container className="flex min-h-[84px] items-center justify-between gap-6 py-2 lg:min-h-[102px]">
+      <Container className="flex h-20 items-center justify-between gap-6 py-3">
         <NavLink
           aria-label={`${BUSINESS.name} home`}
-          className="block w-[190px] shrink-0 sm:w-[235px] lg:w-[255px]"
+          className="block w-[165px] shrink-0 sm:w-[184px]"
           end
           to="/"
         >
           <ResponsiveImage
-            alt={GALLERY.logo.alt}
+            asset={GALLERY.logo}
             eager
             height={GALLERY.logo.height}
             objectFit="contain"
-            src={GALLERY.logo.src}
+            sizes="184px"
             width={GALLERY.logo.width}
           />
         </NavLink>
@@ -49,7 +49,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <ButtonLink external href={PRIMARY_CTA.href} icon="facebook">
+          <ButtonLink href={PRIMARY_CTA.href}>
             {PRIMARY_CTA.label}
           </ButtonLink>
         </nav>

@@ -9,7 +9,7 @@ describe('EventsPage', () => {
   it('shows six captioned photos and loads all 37 without losing previous photos', async () => {
     const user = userEvent.setup();
     renderEvents();
-    expect(screen.getByRole('heading', { level: 1, name: 'Our Events' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Around the celebration table.' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /Open larger image/ })).toHaveLength(6);
     expect(screen.getByRole('heading', { name: 'Christmas Dinner Celebration' })).toBeInTheDocument();
     for(let i = 0; i < 6; i++) await user.click(screen.getByRole('button', { name: 'Show more photos' }));

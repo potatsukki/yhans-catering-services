@@ -43,7 +43,7 @@ export function Select({
     left: 0,
     width: 0,
     maxHeight: 320,
-    transform: '',
+    transform: "",
   });
   const selected = options.findIndex((option) => option.value === value);
   const enabled = options
@@ -90,7 +90,7 @@ export function Select({
       const width = Math.min(rect.width, viewWidth - 24);
       setPosition({
         top: flip ? rect.top - 6 : rect.bottom + 6,
-        transform: flip ? 'translateY(-100%)' : '',
+        transform: flip ? "translateY(-100%)" : "",
         left: Math.max(12, Math.min(rect.left, viewWidth - width - 12)),
         width,
         maxHeight,
@@ -278,7 +278,8 @@ export function Select({
               </div>
             ))}
           </div>,
-          document.body,
+          // Keep options inside a modal's accessible subtree when used in a dialog.
+          trigger.current?.closest('[role="dialog"], dialog') ?? document.body,
         )}
     </div>
   );

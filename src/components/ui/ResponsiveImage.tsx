@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ImgHTMLAttributes, type SyntheticEvent } from 'react';
 
-import { GALLERY } from '../../data/gallery';
 import type { ImageAsset } from '../../types/content';
 
 export type ResponsiveImageProps = Omit<
@@ -26,7 +25,7 @@ export function ResponsiveImage({
   width,
   height,
   eager = false,
-  fallbackSrc = GALLERY.imageFallback.src,
+  fallbackSrc = '/image-unavailable.svg',
   fallbackAlt = 'Image unavailable',
   objectFit = 'cover',
   className = '',

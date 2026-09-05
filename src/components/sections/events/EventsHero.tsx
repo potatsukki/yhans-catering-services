@@ -5,9 +5,9 @@ export function EventsHero() {
   return (
     <PageHero
       name="events"
-      image={SUPPLIED_EVENT_PHOTOS[0]}
-      title="Our Events"
-      description="Explore celebrations, table setups, buffet arrangements, and special occasions catered by Yhan's Catering Services."
+      image={SUPPLIED_EVENT_PHOTOS[22]}
+      title="Around the celebration table."
+      description="The food, the thoughtful details, and the people who bring it all together. A look at gatherings prepared by Yhan’s."
     />
   );
 }

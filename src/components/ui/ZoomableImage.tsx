@@ -69,6 +69,9 @@ export function ImageLightbox({
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const root = document.getElementById('root');
+    const previousInert = root?.inert;
+    if (root) root.inert = true;
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -133,6 +136,7 @@ export function ImageLightbox({
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (root) root.inert = previousInert ?? false;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose, onPrevious, onNext]);

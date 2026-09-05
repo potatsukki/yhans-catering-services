@@ -1,6 +1,23 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Menu page', () => {
+  test('keeps each catalog filter when switching services and returning from contact', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/packages');
+    await page.getByRole('searchbox', { name: 'Find a dish' }).fill('Beef');
+    await page.getByRole('tab', { name: 'Food Trays', exact: true }).click();
+    await expect(page.getByRole('searchbox', { name: 'Find a dish' })).toHaveValue('');
+    await page.getByRole('searchbox', { name: 'Find a dish' }).fill('impossible dish');
+    await expect(page.getByRole('heading', { name: 'No dishes found' })).toBeVisible();
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(page.getByTestId('food-tray-catalog').locator('article')).toHaveCount(39);
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'About & Contact' }).click();
+    await page.goBack();
+    await page.getByRole('tab', { name: 'Catering', exact: true }).click();
+    await expect(page.getByRole('searchbox', { name: 'Find a dish' })).toHaveValue('Beef');
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(page.getByRole('searchbox', { name: 'Find a dish' })).toHaveValue('');
+  });
   for (const width of [390, 1186]) {
     test(`switches tabs in place and preserves links, keyboard control and history at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
@@ -54,7 +71,7 @@ test.describe('Menu page', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/packages');
     await expect(page).toHaveTitle("Catering Menu & Food Trays in Fairview, Quezon City | Yhan's Catering Services");
-    await expect(page.getByRole('heading', { level: 1, name: 'Menu' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'A menu for your kind of gathering.' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Build a menu to remember' })).toBeVisible();
     await page.getByRole('tab', { name: 'Grazing Table', exact: true }).click();
     const grazingTable = page.getByRole('region', { name: 'Grazing Table' });
@@ -120,7 +137,7 @@ test.describe('Menu page', () => {
     await expect(grazingTable.getByText('Total depends on confirmed guest count')).toBeVisible();
     await expect(grazingTable.getByText('Includes tables and chairs')).toBeVisible();
     await expect(grazingTable.getByText('Seasonal Fruits (Grapes, Watermelon, Oranges, and Strawberries)')).toBeVisible();
-    await expect(grazingTable.getByRole('link', { name: /Ask About This Grazing Table/ })).toHaveAttribute(
+    await expect(grazingTable.getByRole('link', { name: /Ask a question/ })).toHaveAttribute(
       'href',
       'https://www.facebook.com/share/1EnpK8EnM1/',
     );

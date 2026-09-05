@@ -1,0 +1,163 @@
+/* Shared stationery and table-linen surfaces. Decorative layers never intercept input. */
+.site-shell {
+  --linen-weave: repeating-linear-gradient(0deg, #73563a05 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, #73563a04 0 1px, transparent 1px 4px);
+  --paper-warm: #f3ebdc;
+  --paper-clay: #edddd4;
+  --paper-sage: #e4e7db;
+  --text-secondary: #5c534c;
+  background-color: var(--paper-warm);
+  background-image: var(--linen-weave);
+}
+
+.site-shell .celebration-hero,
+.site-shell .page-intro {
+  position: relative;
+  isolation: isolate;
+  background-color: #eddfca;
+  background-image: var(--linen-weave);
+}
+
+.site-shell .celebration-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/images/events/optimized/event-13-480.webp") center 48% / cover;
+  opacity: .12;
+  mask-image: linear-gradient(90deg, transparent, #0006 28%, #000 70%);
+}
+
+.site-shell .celebration-hero::after,
+.site-shell .page-intro::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid #9c79432b;
+}
+
+.site-shell .hero-footnote {
+  background: #f8f3e980;
+  padding-inline: 1rem;
+}
+
+.site-shell .food-feature,
+.site-shell .testimonials-section,
+.site-shell #story {
+  background-color: var(--paper-clay);
+  background-image: var(--linen-weave);
+}
+
+.site-shell .inquiry-guide,
+.site-shell .inquiry-section,
+.site-shell #where-to-find-us {
+  background-color: var(--paper-sage);
+  background-image: var(--linen-weave);
+}
+
+.site-shell #contact,
+.site-shell #booking-process,
+.site-shell #helpful-information,
+.site-shell #events-gallery,
+.site-shell [role="tabpanel"] section.bg-cream-50 {
+  background-color: transparent;
+}
+
+.site-shell #what-we-cater,
+.site-shell #service-areas {
+  background-color: #eae0cf;
+  background-image: var(--linen-weave);
+}
+
+.site-shell [data-site-footer] {
+  background-color: #e8dcc7;
+  background-image: var(--linen-weave);
+}
+
+/* Menus: a printed menu on warm paper, with burgundy margin rules. */
+.site-shell[data-page="/packages"] {
+  background-color: #eee5d4;
+  background-image: none;
+}
+.site-shell .page-intro-packages {
+  background-color: #f3ead8;
+  background-image: linear-gradient(90deg, #711f3126 1px, transparent 1px);
+  background-size: 24px 100%;
+  background-repeat: repeat-x;
+}
+.site-shell .page-intro-packages .page-intro-grid {
+  background: #f3ead8ee;
+  border-inline-start: 3px double #711f3170;
+  padding-block: 1rem;
+}
+.site-shell .page-intro-packages::after {
+  inset: 12px 0;
+  border-inline: 0;
+  border-block: 1px solid #711f3130;
+}
+
+/* Events: an evening reception opening and a quiet sage gallery. */
+.site-shell[data-page="/events"] {
+  background-color: #e2e6da;
+  background-image: none;
+}
+.site-shell .page-intro-events {
+  color: #f8f3e9;
+  background: #303c32;
+  border-color: #79856b;
+}
+.site-shell .page-intro-events::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/images/events/optimized/event-01-480.webp") center / cover;
+  opacity: .14;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.site-shell .page-intro-events::after { border-color: #ecd8ac40; }
+.site-shell .page-intro-events .eyebrow { color: #ecd8ac; }
+.site-shell .page-intro-events .page-intro-description { color: #e3e8dc; }
+.site-shell .page-intro-events .page-intro-photo {
+  padding: 8px;
+  border: 1px solid #ecd8ac70;
+}
+
+/* About/contact: clay-colored stationery, linen, and a framed team photograph. */
+.site-shell[data-page="/about-contact"] { background-color: #f0e4d9; }
+.site-shell .page-intro-about {
+  background-color: #e5cbbb;
+  background-image: var(--linen-weave);
+  border-bottom: 5px solid #b88774;
+}
+.site-shell .page-intro-about::after { display: none; }
+.site-shell .page-intro-about .page-intro-photo {
+  padding: 10px;
+  background: #f8f3e9;
+  box-shadow: 0 6px 18px #613b2414;
+}
+.site-shell[data-page="/about-contact"] #contact { background: #f7f0e6; }
+.site-shell[data-page="/about-contact"] .inquiry-section { background-color: #e9d6ca; }
+.site-shell[data-page="/about-contact"] #story { background-color: #f1e8dc; }
+.site-shell[data-page="/about-contact"] #where-to-find-us { background-color: #e9ded5; }
+
+@media (max-width: 639px) {
+  .site-shell .celebration-hero::before,
+  .site-shell .page-intro::before { opacity: .08; }
+  .site-shell .celebration-hero::after,
+  .site-shell .page-intro::after { inset: 8px; }
+}
+
+@media (forced-colors: active) {
+  .site-shell,
+  .site-shell section,
+  .site-shell [data-site-footer] { background-image: none; }
+  .site-shell .celebration-hero::before,
+  .site-shell .page-intro::before,
+  .site-shell .celebration-hero::after,
+  .site-shell .page-intro::after { display: none; }
+}

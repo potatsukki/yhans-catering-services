@@ -1,41 +1,50 @@
-import { GALLERY, type GalleryKey } from '../../../data/gallery';
-import { HOME_BEST_SELLERS } from '../../../data/packages';
-import { Badge } from '../../ui/Badge';
-import { Container } from '../../ui/Container';
-import { SectionHeading } from '../../ui/SectionHeading';
-import { SectionLink } from '../../ui/SectionLink';
-import { ZoomableImage } from '../../ui/ZoomableImage';
+import { SUPPLIED_EVENT_PHOTOS } from "../../../data/eventPhotos";
+import { Container } from "../../ui/Container";
+import { SectionLink } from "../../ui/SectionLink";
+import { ZoomableImage } from "../../ui/ZoomableImage";
 
+const foodPhotos = [
+  SUPPLIED_EVENT_PHOTOS[7],
+  SUPPLIED_EVENT_PHOTOS[8],
+  SUPPLIED_EVENT_PHOTOS[24],
+];
 export function PopularChoices() {
   return (
-    <section aria-labelledby="best-seller-title" className="bg-cream-50 py-11 sm:py-12 lg:py-14">
+    <section
+      className="editorial-section food-feature"
+      aria-labelledby="best-seller-title"
+    >
       <Container>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-          <SectionHeading
-            align="left"
-            description="Explore these dishes and grazing table options for your next gathering."
-            id="best-seller-title"
-            title="Best Seller"
-          />
+        <div className="section-topline">
+          <div>
+            <p className="eyebrow">A little taste of Yhan’s</p>
+            <h2 className="editorial-heading" id="best-seller-title">
+              Made for <em>sharing.</em>
+            </h2>
+          </div>
           <SectionLink href="/packages">View Full Menu</SectionLink>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-testid="popular-choices-grid">
-          {HOME_BEST_SELLERS.map((choice) => (
-            <article className="relative rounded-xl border border-cream-300 bg-cream-50" key={choice.id}>
-              {choice.badge ? (
-                <Badge className="absolute -right-1 -top-2 z-10 min-h-0 whitespace-nowrap px-2 py-0.5 text-[0.6rem] tracking-[0.1em] shadow-sm" tone="gold">
-                  {choice.badge}
-                </Badge>
-              ) : null}
-              <div className="aspect-[4/3] overflow-hidden rounded-t-[calc(0.75rem-1px)] bg-cream-200 [&_img]:h-full">
-                <ZoomableImage asset={GALLERY[choice.imageKey as GalleryKey]} className="h-full" />
+        <div className="food-feature-grid" data-testid="popular-choices-grid">
+          {foodPhotos.map((photo, index) => (
+            <figure key={photo.src}>
+              <div className="food-feature-image">
+                <ZoomableImage
+                  asset={photo}
+                  className="h-full"
+                  sizes="(max-width: 639px) 100vw, 33vw"
+                />
               </div>
-              <div className="flex min-h-20 flex-col items-start justify-center p-4">
-                <h3 className="font-display text-lg font-bold text-burgundy-900 sm:text-xl">{choice.name}</h3>
-              </div>
-            </article>
+              <figcaption>
+                <span>0{index + 1}</span>
+                <h3>{photo.title}</h3>
+              </figcaption>
+            </figure>
           ))}
         </div>
+        <p className="food-feature-note">
+          Browse the dishes, save your preferences, and make the menu your own.
+          Final details are confirmed with our team.
+        </p>
       </Container>
     </section>
   );

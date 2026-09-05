@@ -98,8 +98,23 @@ function staticRouteHtmlPlugin(mode: string): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), seoFilesPlugin(mode), staticRouteHtmlPlugin(mode)],
+function previewRoutePlugin(): Plugin {
+  return {
+    name: 'yhans-preview-routes',
+    configurePreviewServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        const pathname = request.url?.split('?')[0];
+        if (pathname && INDEXABLE_ROUTES.some(route => route.pathname !== '/' && route.pathname === pathname)) {
+          request.url = pathname + '/index.html' + (request.url?.includes('?') ? '?' + request.url.split('?')[1] : '');
+        }
+        next();
+      });
+    },
+  };
+}
+
+export default defineConfig(({ mode, isSsrBuild }) => ({
+  plugins: [react(), tailwindcss(), previewRoutePlugin(), ...(!isSsrBuild ? [seoFilesPlugin(mode), staticRouteHtmlPlugin(mode)] : [])],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

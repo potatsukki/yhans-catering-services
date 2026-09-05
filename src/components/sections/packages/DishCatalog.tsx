@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { ImageAsset } from "../../../types/content";
 import { SaveDish, useMenuDraft } from "./MenuDraft";
 import { ZoomableImage } from "../../ui/ZoomableImage";
@@ -19,9 +18,11 @@ export function DishCatalog({
   service: "Catering" | "Food Trays";
   testId: string;
 }) {
-  const { items } = useMenuDraft();
-  const [query, setQuery] = useState("");
-  const [categoryId, setCategoryId] = useState("all");
+  const { items, catalogFilters, setCatalogFilter } = useMenuDraft();
+  const { query, categoryId } = catalogFilters[service];
+  const setQuery = (value: string) => setCatalogFilter(service, { query: value, categoryId });
+  const setCategoryId = (value: string) => setCatalogFilter(service, { query, categoryId: value });
+  const resetFilters = () => setCatalogFilter(service, { query: '', categoryId: 'all' });
   const visible = categories
     .filter((category) => categoryId === "all" || category.id === categoryId)
     .map((category) => ({
@@ -67,6 +68,9 @@ export function DishCatalog({
             })),
           ]}
         />
+        {query || categoryId !== 'all' ? (
+          <button className="min-h-11 px-3 text-sm font-semibold underline underline-offset-4" onClick={resetFilters} type="button">Clear filters</button>
+        ) : null}
       </div>
       <p aria-live="polite" className="mt-3 text-xs text-ink-700">
         {count} {count === 1 ? "dish" : "dishes"}
@@ -113,7 +117,7 @@ export function DishCatalog({
               >
                 {category.dishes.map((dish) => (
                   <article className="min-w-0" key={dish.id}>
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-cream-100">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-cream-100">
                       <ZoomableImage
                         asset={dish.image}
                         className="h-full"
@@ -152,16 +156,6 @@ export function DishCatalog({
           <p className="mt-2 text-sm text-ink-700">
             Try another name or browse all categories.
           </p>
-          <button
-            className="mt-4 min-h-11 px-3 font-semibold underline underline-offset-4"
-            onClick={() => {
-              setQuery("");
-              setCategoryId("all");
-            }}
-            type="button"
-          >
-            Clear filters
-          </button>
         </div>
       )}
     </div>

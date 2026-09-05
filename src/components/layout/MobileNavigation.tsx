@@ -30,10 +30,19 @@ export function MobileNavigation({ className = '' }: MobileNavigationProps) {
     firstLinkRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const background = document.querySelectorAll<HTMLElement>('main, [data-site-footer]');
+    background.forEach(element => { element.inert = true; });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         closeMenu();
+      }
+      if (event.key === 'Tab') {
+        const controls = panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)');
+        if (!controls?.length) return;
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     };
 
@@ -53,6 +62,7 @@ export function MobileNavigation({ className = '' }: MobileNavigationProps) {
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      background.forEach(element => { element.inert = false; });
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
     };
@@ -73,7 +83,7 @@ export function MobileNavigation({ className = '' }: MobileNavigationProps) {
       </button>
 
       {isOpen ? (
-        <div className="fixed inset-0 top-[84px] z-40 bg-ink-900/35" data-mobile-nav-backdrop data-testid="mobile-nav-backdrop">
+        <div className="fixed inset-0 top-20 z-40 overflow-y-auto bg-ink-900/35" data-mobile-nav-backdrop data-testid="mobile-nav-backdrop">
           <div
             aria-label="Mobile navigation"
             className={`absolute left-0 right-0 top-0 border-t border-cream-300 bg-cream-50 px-4 pb-6 pt-4 shadow-xl ${reducedMotion ? '' : 'ui-enter'}`}
@@ -101,7 +111,7 @@ export function MobileNavigation({ className = '' }: MobileNavigationProps) {
                 ))}
               </ul>
             </nav>
-            <ButtonLink className="mt-4" external fullWidth href={PRIMARY_CTA.href}>
+            <ButtonLink className="mt-4" fullWidth href={PRIMARY_CTA.href} onClick={closeMenu}>
               {PRIMARY_CTA.label}
             </ButtonLink>
           </div>

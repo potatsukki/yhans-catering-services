@@ -43,7 +43,7 @@ describe('SEO configuration', () => {
     expect(LOCAL_BUSINESS_JSON_LD.openingHoursSpecification.opens).toBe('08:00');
     expect(LOCAL_BUSINESS_JSON_LD.openingHoursSpecification.closes).toBe('19:00');
     expect(LOCAL_BUSINESS_JSON_LD.sameAs).toContain(
-      'https://www.facebook.com/yhanscateringserviceofficial',
+      'https://www.facebook.com/share/1EnpK8EnM1/',
     );
     expect(JSON.stringify(LOCAL_BUSINESS_JSON_LD)).toContain('Fairview, Quezon City');
     expect(JSON.stringify(LOCAL_BUSINESS_JSON_LD)).not.toMatch(/catering packages/i);

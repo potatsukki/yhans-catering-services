@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { AdditionalServicesSection } from '../components/sections/packages/AdditionalServicesSection';
 import { CustomizationNote } from '../components/sections/packages/CustomizationNote';
 import { FoodTraysSection } from '../components/sections/packages/FoodTraysSection';
@@ -7,7 +8,6 @@ import { PackedMealsSection } from '../components/sections/packages/PackedMealsS
 import { MENU_TABS, MenuNavigation, menuTabFromHash, type MenuTabId } from '../components/sections/packages/MenuNavigation';
 import { PackagesHero } from '../components/sections/packages/PackagesHero';
 import { RegularPackagesSection } from '../components/sections/packages/RegularPackagesSection';
-import { MenuDraftProvider } from '../components/sections/packages/MenuDraft';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { CtaBand } from '../components/ui/CtaBand';
 import { FACEBOOK_CTA } from '../data/navigation';
@@ -15,7 +15,9 @@ import { FACEBOOK_CTA } from '../data/navigation';
 export function PackagesPage() {
   const { hash } = useLocation();
   const navigate = useNavigate();
-  const activeId = menuTabFromHash(hash);
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => { setInteractive(true); }, []);
+  const activeId = interactive ? menuTabFromHash(hash) : 'regular-packages';
 
   const selectTab = (id: MenuTabId) => {
     if (activeId === id) return;
@@ -30,7 +32,7 @@ export function PackagesPage() {
   };
 
   return (
-    <MenuDraftProvider>
+    <>
       <PackagesHero />
       <MenuNavigation activeId={activeId} onSelect={selectTab} />
       {MENU_TABS.map(({ id }) => (
@@ -54,6 +56,6 @@ export function PackagesPage() {
         }
         title="Need a custom setup?"
       />
-    </MenuDraftProvider>
+    </>
   );
 }

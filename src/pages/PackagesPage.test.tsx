@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { MenuDraftProvider } from '../components/sections/packages/MenuDraft';
 import { PackagesPage } from './PackagesPage';
 
 describe('PackagesPage', () => {
@@ -11,7 +12,7 @@ describe('PackagesPage', () => {
   function renderPackages(hash = '') {
     return render(
       <MemoryRouter initialEntries={['/packages' + hash]}>
-        <PackagesPage />
+        <MenuDraftProvider><PackagesPage /></MenuDraftProvider>
       </MemoryRouter>,
     );
   }
@@ -35,46 +36,19 @@ describe('PackagesPage', () => {
     expect(screen.getByRole('tab', { name: 'Catering', selected: true })).toHaveFocus();
   });
 
-  it('restores an in-progress inquiry after a refresh', async () => {
+  it('keeps menu preferences but clears personal details on a fresh visit', async () => {
     const user = userEvent.setup();
-    const firstVisit = renderPackages('#packed-meals');
-    await user.click(
-      screen.getByRole('button', { name: 'Save Longganisa, Egg & Rice' }),
-    );
-    await user.type(
-      screen.getByLabelText('Quantity for Longganisa, Egg & Rice'),
-      '24',
-    );
+    const visit = renderPackages('#packed-meals');
+    await user.click(screen.getByRole('button', { name: 'Save Longganisa, Egg & Rice' }));
+    await user.type(screen.getByLabelText('Quantity for Longganisa, Egg & Rice'), '24');
     await user.click(screen.getByRole('button', { name: /Review menu/ }));
-    const draft = screen.getByRole('dialog', { name: 'Your menu draft' });
-    await user.type(within(draft).getByLabelText('Full name'), 'Sean Camara');
-    await user.type(
-      within(draft).getByLabelText(/Mobile number/),
-      '09171234567',
-    );
-    await user.type(
-      within(draft).getByLabelText('Exact venue location'),
-      'West Fairview, Quezon City',
-    );
-
-    firstVisit.unmount();
+    await user.type(screen.getByLabelText('Your name (required)'), 'Test Guest');
+    expect(localStorage.getItem('yhans-menu-inquiry-details-v1')).toBeNull();
+    visit.unmount();
     renderPackages('#packed-meals');
-
-    const restoredDraft = screen.getByRole('dialog', {
-      name: 'Your menu draft',
-    });
-    expect(within(restoredDraft).getByLabelText('Full name')).toHaveValue(
-      'Sean Camara',
-    );
-    expect(within(restoredDraft).getByLabelText(/Mobile number/)).toHaveValue(
-      '09171234567',
-    );
-    expect(
-      within(restoredDraft).getByLabelText('Exact venue location'),
-    ).toHaveValue('West Fairview, Quezon City');
-    expect(
-      within(restoredDraft).getByText('Quantity: 24'),
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Quantity for Longganisa, Egg & Rice')).toHaveValue('24');
+    await user.click(screen.getByRole('button', { name: /Review menu/ }));
+    expect(screen.getByLabelText('Your name (required)')).toHaveValue('');
   });
 
   it.each([
@@ -148,10 +122,10 @@ describe('PackagesPage', () => {
     }
     await userEvent.click(screen.getByRole('button', { name: /Review menu/ }));
     const combinedInquiry = screen.getByRole('dialog', {
-      name: 'Your menu draft',
+      name: 'Your menu inquiry',
     });
     await userEvent.type(
-      within(combinedInquiry).getByLabelText('Number of guests'),
+      within(combinedInquiry).getByLabelText('Estimated guests (optional)'),
       '50',
     );
     expect(
@@ -160,61 +134,24 @@ describe('PackagesPage', () => {
           'Your inquiry',
         ) as HTMLTextAreaElement
       ).value,
-    ).toContain('Calculated Catering total: ₱50,000 (50 guests × ₱1,000)');
+    ).toContain('Base catering estimate: ₱50,000 (50 × ₱1,000)');
     ['Package A', 'Package B', 'Package C', 'Package D', 'Fish with Creamy Sauce'].forEach((text) => {
       expect(screen.queryByText(text)).not.toBeInTheDocument();
     });
   });
 
-  it('collects packed-meal quantities beside each choice and keeps review read-only', async () => {
+  it('allows an initial packed-meal inquiry before every quantity is settled', async () => {
     const user = userEvent.setup();
     renderPackages('#packed-meals');
-    await user.click(
-      screen.getByRole('button', { name: 'Save Longganisa, Egg & Rice' }),
-    );
-    const mealQuantity = screen.getByLabelText(
-      'Quantity for Longganisa, Egg & Rice',
-    );
-    expect(mealQuantity).toBeRequired();
-    expect(mealQuantity).not.toHaveAttribute('min');
-    expect(screen.getByText('Required')).toBeInTheDocument();
-
+    await user.click(screen.getByRole('button', { name: 'Save Longganisa, Egg & Rice' }));
     await user.click(screen.getByRole('button', { name: /Review menu/ }));
-    const dialog = screen.getByRole('dialog', { name: 'Your menu draft' });
-    expect(
-      within(dialog).queryByLabelText('Guests / meal quantity'),
-    ).not.toBeInTheDocument();
-    expect(
-      within(dialog).queryByLabelText('Quantity for Longganisa, Egg & Rice'),
-    ).not.toBeInTheDocument();
-
-    await user.click(within(dialog).getByRole('button', { name: 'Copy inquiry' }));
-    expect(within(dialog).getByText('Enter your full name.')).toBeInTheDocument();
-    expect(within(dialog).getByText('Enter your mobile number.')).toBeInTheDocument();
-    expect(within(dialog).getByText('Select the event date.')).toBeInTheDocument();
-    expect(
-      within(dialog).getByText('Enter the exact venue location.'),
-    ).toBeInTheDocument();
-    expect(
-      within(dialog).getByText(
-        'Close this review and add a quantity beside every selected Packed Meal.',
-      ),
-    ).toBeInTheDocument();
-
-    await user.click(within(dialog).getByRole('button', { name: 'Close menu draft' }));
-    await user.type(mealQuantity, '7');
-    await user.click(screen.getByRole('button', { name: /Review menu/ }));
-    const updatedDialog = screen.getByRole('dialog', { name: 'Your menu draft' });
-    expect(
-      within(updatedDialog).queryByText(
-        'Close this review and add a quantity beside every selected Packed Meal.',
-      ),
-    ).not.toBeInTheDocument();
-    expect(within(updatedDialog).getByText('Quantity: 7')).toBeInTheDocument();
-    expect(
-      (within(updatedDialog).getByLabelText('Your inquiry') as HTMLTextAreaElement)
-        .value,
-    ).toContain('Longganisa, Egg & Rice — 7 pieces');
+    await user.click(screen.getByRole('button', { name: 'Copy Event Details' }));
+    expect(screen.getByText('Enter your name so we know who to reply to.')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Your name (required)'), 'Test Guest');
+    await user.type(screen.getByLabelText('Mobile number (required)'), '09171234567');
+    await user.click(screen.getByRole('button', { name: 'Copy Event Details' }));
+    expect(await navigator.clipboard.readText()).toContain('Longganisa, Egg & Rice');
+    expect(await navigator.clipboard.readText()).toContain('Tentative / not decided');
   });
 
   it('renders packed meals, food-tray inquiry, partner services, and customization rules', async () => {

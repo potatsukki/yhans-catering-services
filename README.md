@@ -13,7 +13,7 @@ This website solves that problem by:
 - Giving Yhan's Catering Services a professional and trustworthy online presence.
 - Keeping its main services, menu choices, package details, inclusions, and business information in one place.
 - Helping customers understand their options before contacting the business.
-- Answering roughly 80% of common preliminary inquiry questions through the information already available on the website.
+- Answering common preliminary questions through the information already available on the website.
 - Reducing repetitive messages about available food, guest minimums, package inclusions, service areas, and ways to get in touch.
 - Making it easier for customers to move from browsing to discussing their event through direct Facebook contact buttons.
 - Presenting the business consistently on desktop computers, tablets, and mobile phones.
@@ -33,7 +33,9 @@ The website brings together the information customers usually need before making
 
 ## Website scope
 
-This is an informational marketing website with three main pages: Home, Menu, and About & Contact. It connects customers to the business through its existing Facebook page but does not include online accounts, automatic quotations, booking, checkout, payment processing, or a backend ordering system.
+This is an informational marketing website with four public routes: Home (`/`), Menu (`/packages`), Events (`/events`), and About & Contact (`/about-contact`). Visitors can save menu preferences and prepare an event inquiry, copy it, or open an email draft or Facebook. These actions do not send a message or confirm a booking. Only menu preferences are stored locally; personal details remain in memory and clear on refresh. The site has no checkout, payment processing, or submission backend.
+
+See [the celebration table redesign handoff](docs/CELEBRATION_TABLE_REDESIGN.md) for the current design, validation evidence, and remaining checks.
 
 The remaining sections below are intended for developers and future maintainers of the website.
 
@@ -44,7 +46,7 @@ The remaining sections below are intended for developers and future maintainers 
 - Vite 8 and Tailwind CSS 4
 - Vitest 4, jsdom, and React Testing Library
 - Playwright Chromium and `@axe-core/playwright`
-- Inter, Cormorant Garamond, and Great Vibes via Fontsource
+- Locally served Inter (400/600) and Cormorant Garamond (600 normal/italic) via Fontsource
 
 Node and npm versions are pinned by `.nvmrc` and `package.json` (`22.19.0` and Node `>=22.12.0`).
 
@@ -57,7 +59,7 @@ npm ci
 npx playwright install chromium
 ```
 
-The Playwright browser installation is needed for local E2E runs. Do not run `npm audit fix --force`; the known React Router audit risk is documented below.
+The Playwright browser installation is needed for local E2E runs. Review dependency audit findings before applying updates; do not run `npm audit fix --force`.
 
 ## Development and production commands
 
@@ -73,6 +75,8 @@ Create a production build and preview it locally:
 npm run build
 npm run preview
 ```
+
+The build uses the existing React Router routes to prerender all four pages into static HTML, then hydrates them in the browser. `src/entry-server.tsx` and `scripts/prerender.mjs` own this step. Vite preview and the existing Vercel rewrites serve each route's HTML for direct visits. JavaScript remains necessary for interactive filtering, lightboxes, and the inquiry builder; contact links and the initial page content remain available without it.
 
 Run the TypeScript check:
 
@@ -150,7 +154,9 @@ e2e/                          Playwright navigation, page, mobile, and accessibi
 - Regular packages, grazing packages, inclusions, packed meals, and food trays: `src/data/packages.ts`.
 - Event types and service offerings: `src/data/events.ts` and `src/data/services.ts`.
 - Booking steps, policy wording, and helpful information: `src/data/booking.ts`.
-- Image references and placeholder disclosures: `src/data/gallery.ts`.
+- Image references and alt text: `src/data/gallery.ts` and `src/data/eventPhotos.ts`.
+- Approved customer stories: `src/data/testimonials.ts`.
+- Inquiry validation and summary rules: `src/features/inquiry/inquiry.ts`.
 
 After a confirmed business-detail change, update the source-of-truth documentation, the relevant typed module, and its focused tests. Never add unsupported prices, staff inclusions, testimonials, ratings, customer identities, policies, or event claims.
 
@@ -158,9 +164,9 @@ After a confirmed business-detail change, update the source-of-truth documentati
 
 Edit `src/data/packages.ts` only after the corresponding fact is approved in `docs/CONTENT_SOURCE_OF_TRUTH.md`. Preserve exact menu spelling, package constraints, confirmed inclusions, and the rule that food-tray prices remain unpublished. Update `src/data/content.test.ts` and the relevant page tests when approved content changes.
 
-### Replacing placeholder images
+### Updating photography
 
-Replace only the temporary files under `src/assets/images/placeholders/` with approved local assets of the documented dimensions and aspect ratios. Keep imports centralized through `src/data/gallery.ts`, preserve meaningful alt text, remove the temporary disclosure only when the replacement is approved, and update `docs/ASSET_INVENTORY.md` and `docs/PROGRESS.md`. Do not import mockups or `reference/screenshots/facebook-page.jpg` into production.
+Keep the original logo unchanged. Use approved local photographs, produce responsive WebP sizes, and keep image dimensions, descriptions, and alt text in the image registries. The new home features use the supplied event-photo collection. Older asset documentation predates subsequent replacements; confirm provenance before making broader claims about existing catalog photography. Failed images use a neutral unavailable state. Do not import mockups or competitor imagery into production.
 
 ## `VITE_SITE_URL`
 
@@ -179,25 +185,25 @@ In local work, place the value in `.env.local` (which is ignored by Git). On Ver
 2. Use Node 22.19.0 (or the `.nvmrc` value) and keep the install command `npm ci`.
 3. Set the production environment variable `VITE_SITE_URL` to the final HTTPS domain.
 4. Use `npm run build` as the build command and `dist` as the output directory.
-5. Deploy a preview, verify direct refreshes for `/`, `/packages`, and `/about-contact`, then promote only after the production-origin SEO output and final QA checks pass.
+5. With release authorization, deploy a preview, verify direct refreshes for all four routes, then promote only after the production-origin SEO output and final QA checks pass.
 
-## Current production deployment
+## Existing deployment configuration
 
 - Repository: [`potatsukki/yhans-catering-services`](https://github.com/potatsukki/yhans-catering-services)
 - Production branch: `main`
 - Vercel project: `potatsukki-7878s-projects / yhans-catering-services`
-- Production URL: [https://yhans-catering-services-eight.vercel.app](https://yhans-catering-services-eight.vercel.app)
-- Production `VITE_SITE_URL`: `https://yhans-catering-services-eight.vercel.app`
+- Current public site inspected for the redesign: [yhanscatering.online](https://yhanscatering.online).
+- Earlier Vercel address recorded by the repository: [yhans-catering-services-eight.vercel.app](https://yhans-catering-services-eight.vercel.app). Current remote environment settings were not reconfigured or independently audited during the redesign.
 - Deployment configuration: `npm ci`, `npm run build`, output directory `dist`.
 
 Pushes to `main` deploy through the connected Vercel project. The earlier project under the separate `seans-projects-4f512072` team was retained and is not the production target.
 
 ## Pending owner confirmations
 
-The following details remain intentionally unpublished until confirmed: regular-package additional-head pricing; serving-staff inclusion; complete food-tray menu and prices; food-pack minimum, delivery, and inclusion details; booking lead times; guest-count and menu-change deadlines; overtime rules; final cancellation/rescheduling wording; approved real photos; and approved real testimonials.
+Use the source of truth for the now-confirmed per-guest rates, staffing inclusions, menu lists, supplied photographs, and testimonials. Still avoid inventing food-tray and packed-meal prices, dietary guarantees, response times, booking lead times, transport charges, or contract terms beyond the approved wording. Remaining catalog-photo provenance and device/release checks are listed in the redesign handoff.
 
-## Known dependency audit issue
+## Dependency and lint checks
 
-`docs/DECISIONS.md` D-013 records two high-severity advisories reported through the pinned React Router dependency (`GHSA-qwww-vcr4-c8h2`, affecting the documented React Router range). The available npm suggestion is outside the approved dependency decision and was not applied. Reassess before production release; do not use `npm audit fix --force`.
+On 5 September 2026, `npm audit --omit=dev --json` reported zero production dependency advisories for the installed lockfile. Historical findings in `docs/DECISIONS.md` are not the current audit result. Recheck before release; this does not establish server security.
 
 No lint step is configured because a compatible TypeScript 7 linting setup has not been approved.

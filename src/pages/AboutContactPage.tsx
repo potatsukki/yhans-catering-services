@@ -1,6 +1,7 @@
 import { AboutHero } from '../components/sections/about/AboutHero';
 import { BookingProcess } from '../components/sections/about/BookingProcess';
 import { ContactSection } from '../components/sections/about/ContactSection';
+import { InquirySection } from '../components/sections/about/InquirySection';
 import { HelpfulInformationSection } from '../components/sections/about/HelpfulInformationSection';
 import { LocationMapSection } from '../components/sections/about/LocationMapSection';
 import { ServiceAreasSection } from '../components/sections/about/ServiceAreasSection';
@@ -16,6 +17,7 @@ export function AboutContactPage() {
     <>
       <AboutHero />
       <ContactSection />
+      <InquirySection />
       <StorySection />
       <BookingProcess />
       <WhatWeCater />

@@ -1,4 +1,4 @@
-import { BUSINESS } from '../data/business';
+import { BUSINESS, FACEBOOK_URL } from '../data/business';
 import { getRuntimeSiteUrl } from '../config/siteUrl';
 
 export const LOCAL_BUSINESS_JSON_LD = {
@@ -37,7 +37,7 @@ export const LOCAL_BUSINESS_JSON_LD = {
     opens: '08:00',
     closes: '19:00',
   },
-  sameAs: ['https://www.facebook.com/yhanscateringserviceofficial'],
+  sameAs: [FACEBOOK_URL],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Catering Services',

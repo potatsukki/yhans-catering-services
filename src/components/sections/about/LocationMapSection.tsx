@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { LOCATION_DETAILS } from '../../../data/business';
 import { ButtonLink } from '../../ui/ButtonLink';
 import { Container } from '../../ui/Container';
 import { SectionHeading } from '../../ui/SectionHeading';
 
 export function LocationMapSection() {
+  const [mapLoaded, setMapLoaded] = useState(false);
   return (
     <section
       aria-labelledby="location-map-title"
@@ -57,15 +59,15 @@ export function LocationMapSection() {
             </ButtonLink>
           </div>
         </div>
-        <div className="min-h-80 overflow-hidden rounded-xl border border-cream-300 bg-cream-200">
-          <iframe
+        <div className="grid min-h-80 place-items-center overflow-hidden border border-cream-300 bg-cream-200">
+          {mapLoaded ? <iframe
             allowFullScreen
             className="h-full min-h-80 w-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             src={LOCATION_DETAILS.mapsEmbedUrl}
             title="Google Maps location of Yhan’s Catering Services"
-          />
+          /> : <div className="max-w-sm p-8 text-center"><p className="eyebrow">West Fairview · Quezon City</p><h3 className="mt-4 font-display text-4xl">Come say hello.</h3><p className="mt-4 text-sm leading-7 text-ink-700">{LOCATION_DETAILS.visitNote}</p><button className="inquiry-submit mt-6" type="button" onClick={() => setMapLoaded(true)}>Load location map</button><p className="mt-3 text-xs text-ink-700">Loads Google Maps when you choose.</p></div>}
         </div>
       </Container>
     </section>

@@ -72,7 +72,7 @@ export function EventsGallery() {
             <article key={event.id}>
               <button
                 aria-label={"Open larger image of " + event.title}
-                className="group block w-full overflow-hidden rounded-xl bg-cream-100"
+                className="group block w-full overflow-hidden rounded-sm bg-cream-100"
                 onClick={(click) => {
                   triggerRef.current = click.currentTarget;
                   setActiveIndex(index);

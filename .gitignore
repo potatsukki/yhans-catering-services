@@ -11,3 +11,5 @@ test-results/
 .env.*.local
 *.tsbuildinfo
 vite.config.ts.timestamp-*
+.prerender/
+output/playwright/

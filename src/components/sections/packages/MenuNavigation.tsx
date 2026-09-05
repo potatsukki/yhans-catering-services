@@ -56,7 +56,7 @@ export function MenuNavigation({ activeId, onSelect }: MenuNavigationProps) {
   };
 
   return (
-    <div className="sticky top-[84px] z-20 border-y border-cream-300 bg-cream-50 lg:top-[102px]" data-menu-navigation>
+    <div className="sticky top-20 z-20 border-y border-cream-300 bg-cream-50" data-menu-navigation>
       <Container>
         <div aria-label="Menu categories" className="horizontal-card-scroller flex gap-1 overflow-x-auto overscroll-x-contain py-1.5 sm:gap-x-4 sm:py-2" ref={railRef} role="tablist">
           {MENU_TABS.map(({ id, label }, index) => (

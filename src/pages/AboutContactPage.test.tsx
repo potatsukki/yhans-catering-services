@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
@@ -20,7 +20,7 @@ describe('AboutContactPage', () => {
     renderAbout();
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1, name: 'About & Contact' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Good food. Personal care.' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Meet Chef Marianne' })).toBeInTheDocument();
     expect(screen.getByText("The person behind the table")).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe('AboutContactPage', () => {
     expect(screen.getByText(ABOUT_STORY)).toBeInTheDocument();
     FOUNDER_STORY.forEach((paragraph) => expect(screen.getByText(paragraph)).toBeInTheDocument());
     expect(screen.getByText(/she has led Yhan's Catering Services toward more professional equipment/)).toBeInTheDocument();
-    expect(screen.getByAltText("Yhan's Catering Services crew standing behind a catered buffet")).toBeInTheDocument();
+    expect(screen.getAllByAltText("Yhan's Catering Services crew standing behind a catered buffet")).toHaveLength(2);
     expect(screen.getByAltText('Chef Marianne P. Natanawan in chef uniform in a commercial kitchen')).toBeInTheDocument();
     ['Established in 2010', 'Trusted for Private & Corporate Events', 'Guest Capacity: 50–600', 'DTI & BIR Registered'].forEach((label) => {
       expect(screen.getByText(label)).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe('AboutContactPage', () => {
     expect(screen.queryByText(/investment amount|award|ranking|testimonial|guarantee/i)).not.toBeInTheDocument();
   });
 
-  it('exposes the exact contact actions and no inquiry form', () => {
+  it('exposes the exact contacts and an honest inquiry handoff', () => {
     renderAbout();
 
     expect(document.querySelector('a[href="tel:+639566755148"]')).not.toBeNull();
@@ -65,7 +65,7 @@ describe('AboutContactPage', () => {
     expect(facebook).not.toBeNull();
     expect(facebook).toHaveAttribute('target', '_blank');
     expect(facebook).toHaveAttribute('rel', 'noreferrer noopener');
-    expect(document.querySelector('form')).toBeNull();
+    expect(screen.getByRole('form', { name: 'Event inquiry' })).toBeInTheDocument();
 
     const finalCta = screen.getByRole('heading', { name: 'Ready to plan your event?' }).closest('section');
     expect(finalCta).not.toBeNull();
@@ -85,6 +85,8 @@ describe('AboutContactPage', () => {
     expect(screen.getByText(/Tastings are subject to availability/)).toBeInTheDocument();
     expect(screen.getByText(/final schedule is arranged and confirmed by Marianne P. Natanawan/)).toBeInTheDocument();
 
+    expect(document.querySelector('iframe')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Load location map' }));
     const iframe = screen.getByTitle('Google Maps location of Yhan’s Catering Services');
     expect(iframe).toHaveAttribute('src', LOCATION_DETAILS.mapsEmbedUrl);
     expect(iframe).toHaveAttribute('loading', 'lazy');
@@ -97,6 +99,6 @@ describe('AboutContactPage', () => {
     expect(mapLink).toHaveAttribute('rel', 'noreferrer noopener');
     expect(screen.getByRole('link', { name: /Request a Food Tasting/ })).toHaveAttribute('href', LOCATION_DETAILS.facebookUrl);
     expect(screen.queryByRole('link', { name: /Call Before Visiting/ })).not.toBeInTheDocument();
-    expect(document.querySelector('input[type="date"], form, [role="grid"]')).toBeNull();
+    expect(within(screen.getByRole('region', { name: 'Where to Find Us' })).queryByRole('form')).not.toBeInTheDocument();
   });
 });

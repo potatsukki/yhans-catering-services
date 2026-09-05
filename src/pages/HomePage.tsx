@@ -1,36 +1,20 @@
 import { CtaBand } from '../components/ui/CtaBand';
 import { ButtonLink } from '../components/ui/ButtonLink';
-import { FACEBOOK_CTA } from '../data/navigation';
 import { HomeHero } from '../components/sections/home/HomeHero';
-import { OccasionGrid } from '../components/sections/home/OccasionGrid';
 import { PopularChoices } from '../components/sections/home/PopularChoices';
 import { RecentEvents } from '../components/sections/home/RecentEvents';
 import { ServicesGrid } from '../components/sections/home/ServicesGrid';
-import { WhyChooseYhans } from '../components/sections/home/WhyChooseYhans';
+import { InquiryGuide } from '../components/sections/home/InquiryGuide';
 import { TestimonialsSection } from '../components/sections/home/TestimonialsSection';
-import { LOCAL_BUSINESS_JSON_LD } from '../seo/localBusiness';
 
 export function HomePage() {
-  return (
-    <>
-      <HomeHero />
-      <ServicesGrid />
-      <OccasionGrid />
-      <PopularChoices />
-      <WhyChooseYhans />
-      <TestimonialsSection />
-      <RecentEvents />
-      <CtaBand
-        actions={
-          <ButtonLink external href={FACEBOOK_CTA.href} icon="facebook" variant="tertiary">
-            {FACEBOOK_CTA.label}
-          </ButtonLink>
-        }
-        title="Let's Make Your Next Event Delicious & Memorable"
-      />
-      <script id="home-local-business-jsonld" type="application/ld+json">
-        {JSON.stringify(LOCAL_BUSINESS_JSON_LD)}
-      </script>
-    </>
-  );
+  return <>
+    <HomeHero />
+    <ServicesGrid />
+    <PopularChoices />
+    <RecentEvents />
+    <InquiryGuide />
+    <TestimonialsSection />
+    <CtaBand title="Let’s make room for your celebration." description="Good food starts with a conversation. Tell us what you have in mind." actions={<ButtonLink href="/about-contact#inquiry" variant="tertiary">Plan My Event</ButtonLink>} />
+  </>;
 }

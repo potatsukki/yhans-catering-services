@@ -48,9 +48,9 @@ export const DESKTOP_NAVIGATION_GROUPS = [
 ] as const;
 
 export const PRIMARY_CTA = {
-  label: 'Inquire on Facebook',
-  href: FACEBOOK_URL,
-  external: true,
+  label: 'Plan My Event',
+  href: '/about-contact#inquiry',
+  external: false,
 } as const;
 
 export const FACEBOOK_CTA = {
