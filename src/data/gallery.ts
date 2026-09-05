@@ -1,3 +1,4 @@
+import { responsiveAssets } from './responsiveAssets';
 import type { ImageAsset } from '../types/content';
 import logoUrl from '../assets/brand/yhans-logo.png';
 import marianneChefUrl from '../assets/images/about/marianne-natanawan-chef.jpg';
@@ -184,7 +185,7 @@ export type GalleryKey =
   | 'groupMealPack'
   | 'imageFallback';
 
-export const GALLERY: Record<GalleryKey, ImageAsset> = {
+const SOURCE_GALLERY: Record<GalleryKey, ImageAsset> = {
   logo: {
     src: logoUrl,
     alt: "Yhan's Catering Services logo",
@@ -735,3 +736,5 @@ export const GALLERY: Record<GalleryKey, ImageAsset> = {
     isPlaceholder: true,
   },
 };
+
+export const GALLERY = Object.fromEntries(Object.entries(SOURCE_GALLERY).map(([key, asset]) => [key, {...asset, ...responsiveAssets[asset.src], ...(key === "buffetHero" ? {srcSet: responsiveAssets[asset.src].srcSet + ", " + asset.src + " " + asset.width + "w"} : {})}])) as Record<GalleryKey, ImageAsset>;

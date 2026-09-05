@@ -1,81 +1,59 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('shared navigation', () => {
-  test('renders the three public routes with one meaningful heading', async ({ page }) => {
-    const routes = [
-      ['/', 'Making Every Celebration Delicious'],
-      ['/packages', 'Menu'],
-      ['/about-contact', 'About & Contact'],
-    ] as const;
-
-    for (const [route, heading] of routes) {
+  test('every main route has one heading, metadata and direct navigation', async ({page}) => {
+    const errors:string[]=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.setViewportSize({width:1440,height:900});
+    for(const [route,title] of [['/','Making Every Celebration Delicious'],['/packages','Menu'],['/events','Our Events'],['/about-contact','About & Contact']]) {
       await page.goto(route);
-      await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('h1')).toHaveText(heading);
+      await expect(page.getByRole('heading',{level:1})).toHaveAccessibleName(title);
+      await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
+      await expect(page.locator('nav[aria-label="Primary navigation"] a[aria-current="page"]')).toHaveAttribute('href',route);
     }
+    expect(errors).toEqual([]);
   });
-
-  test('renders the not-found route without crashing', async ({ page }) => {
-    await page.goto('/not-a-real-route');
-    await expect(page.locator('h1')).toHaveText('Page not found');
+  test('recovers from a missing route', async ({page}) => {
+    await page.goto('/missing-page');
+    await expect(page).toHaveTitle(/Page Not Found/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, follow');
+    await page.getByRole('link',{name:'Explore the Menu',exact:true}).click();
+    await expect(page).toHaveURL(/\/packages$/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index, follow');
   });
-
-  test('supports desktop route selection, active state, and route metadata without console errors', async ({ page }) => {
-    const consoleErrors: string[] = [];
-    page.on('console', (message) => {
-      if (message.type() === 'error') {
-        consoleErrors.push(message.text());
-      }
-    });
-
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('direct links preserve browser back and forward', async ({page}) => {
+    await page.setViewportSize({width:1440,height:900});
     await page.goto('/');
-    await expect(page).toHaveTitle("Yhan's Catering Services | Catering in Fairview, Quezon City");
-
-    const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
-    const packagesMenu = primaryNavigation.getByRole('button', { name: 'Menu' });
-    await packagesMenu.click();
-    await expect(packagesMenu).toHaveAttribute('aria-expanded', 'true');
-    await primaryNavigation.getByRole('link', { name: 'Food Trays' }).click();
-    await expect(page).toHaveURL(/\/packages#food-trays$/);
-    await expect(page.locator('h1')).toHaveText('Menu');
-    await expect(primaryNavigation.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-current', 'page');
-    await expect.poll(async () => page.locator('#food-trays').evaluate((target) => {
-      const header = document.querySelector('[data-site-header]');
-      return Math.round(target.getBoundingClientRect().top - (header?.getBoundingClientRect().height ?? 0));
-    })).toBe(12);
-    await expect(page).toHaveTitle("Catering Menu & Food Trays in Fairview, Quezon City | Yhan's Catering Services");
-    expect(consoleErrors).toEqual([]);
-  });
-
-  test('loads every route directly and preserves browser back/forward history', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    const routes = [
-      ['/', 'Making Every Celebration Delicious'],
-      ['/packages', 'Menu'],
-      ['/about-contact', 'About & Contact'],
-    ] as const;
-
-    for (const [route, heading] of routes) {
-      const response = await page.goto(route);
-      expect(response?.ok()).toBe(true);
-      await expect(page.locator('h1')).toHaveText(heading);
-    }
-
-    await page.goto('/');
-    const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
-    await navigation.getByRole('button', { name: 'Menu' }).click();
-    await navigation.getByRole('link', { name: 'Menu', exact: true }).click();
-    await navigation.getByRole('button', { name: 'About & Contact' }).click();
-    await navigation.getByRole('link', { name: 'About & Contact' }).click();
-    await expect(navigation.getByRole('button', { name: 'About & Contact' })).toHaveAttribute('aria-current', 'page');
-
+    const nav=page.getByRole('navigation',{name:'Primary navigation'});
+    await nav.getByRole('link',{name:'Menu',exact:true}).click();
+    await expect(page).toHaveURL(/\/packages$/);
+    await nav.getByRole('link',{name:'About & Contact',exact:true}).click();
+    await expect(page).toHaveURL(/\/about-contact$/);
     await page.goBack();
-    await expect(page).toHaveURL(/\/packages#packages-overview$/);
-    await expect(navigation.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-current', 'page');
-
+    await expect(page).toHaveURL(/\/packages$/);
+    await expect(nav.getByRole('link',{name:'Menu',exact:true})).toHaveAttribute('aria-current','page');
     await page.goForward();
-    await expect(page).toHaveURL(/\/about-contact#about-overview$/);
-    await expect(navigation.getByRole('button', { name: 'About & Contact' })).toHaveAttribute('aria-current', 'page');
+    await expect(page).toHaveURL(/\/about-contact$/);
+  });
+  test('gallery supports every photo, filtering, keyboard navigation and focus return', async ({page}) => {
+    await page.goto('/events');
+    const grid=page.getByTestId('events-gallery-grid');
+    await expect(grid.locator('article')).toHaveCount(6);
+    for(let i=0;i<6;i++) await page.getByRole('button',{name:'Show more photos'}).click();
+    await expect(grid.locator('article')).toHaveCount(37);
+    await page.getByRole('combobox', { name: 'Explore by category' }).click();
+    await page.getByRole('option', { name: 'Birthdays', exact: true }).click();
+    const cards=grid.locator('article');
+    for(let i=0;i<await cards.count();i++) await expect(cards.nth(i)).toContainText('Birthdays');
+    await page.getByRole('combobox', { name: 'Explore by category' }).click();
+    await page.getByRole('option', { name: 'All photos', exact: true }).click();
+    const first=grid.getByRole('button').first();
+    await first.click();
+    await expect(page.getByRole('dialog')).toContainText('1 of 37');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('dialog')).toContainText('2 of 37');
+    await expect(page.getByRole('dialog').getByRole('img')).toHaveAttribute('src',/1448/);
+    await page.keyboard.press('Escape');
+    await expect(first).toBeFocused();
   });
 });

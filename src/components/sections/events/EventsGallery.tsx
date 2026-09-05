@@ -1,131 +1,142 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
+import {
+  CATERING_EVENTS,
+  EVENT_GALLERY_CATEGORIES,
+  type AvailableCateringEvent,
+} from "../../../data/events";
+import { Container } from "../../ui/Container";
+import { ResponsiveImage } from "../../ui/ResponsiveImage";
+import { ImageLightbox } from "../../ui/ZoomableImage";
+import { SectionHeading } from "../../ui/SectionHeading";
+import { Select } from "../../ui/Select";
 
-import { CATERING_EVENTS, type AvailableCateringEvent } from '../../../data/events';
-import { Container } from '../../ui/Container';
-import { Icon } from '../../ui/Icon';
-import { ResponsiveImage } from '../../ui/ResponsiveImage';
-import { ImageLightbox } from '../../ui/ZoomableImage';
-import { SectionHeading } from '../../ui/SectionHeading';
-
-const EVENTS_PER_PAGE = 6;
-
-type PaginationItem = number | 'ellipsis-start' | 'ellipsis-end';
-
-function getPaginationItems(currentPage: number, totalPages: number): PaginationItem[] {
-  if (totalPages <= 5) return Array.from({ length: totalPages }, (_, index) => index + 1);
-  if (currentPage <= 3) return [1, 2, 3, 'ellipsis-end', totalPages];
-  if (currentPage >= totalPages - 2) return [1, 'ellipsis-start', totalPages - 2, totalPages - 1, totalPages];
-  return [1, 'ellipsis-start', currentPage, 'ellipsis-end', totalPages];
-}
-
-type EventCardProps = {
-  readonly event: AvailableCateringEvent;
-  readonly onOpen: (event: AvailableCateringEvent, trigger: HTMLButtonElement) => void;
-};
-
-function EventCard({ event, onOpen }: EventCardProps) {
-  return (
-    <article className="overflow-hidden rounded-xl border border-gold-200 bg-cream-50 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md focus-within:-translate-y-0.5 focus-within:shadow-md">
-      <button
-        aria-label={'Open larger image of ' + event.title}
-        className="block w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-focus/60"
-        onClick={(clickEvent) => onOpen(event, clickEvent.currentTarget)}
-        type="button"
-      >
-        <div className="aspect-[4/3] overflow-hidden bg-cream-200">
-          <ResponsiveImage asset={event.images[0]} className="h-full" />
-        </div>
-      </button>
-    </article>
-  );
-}
+const events = CATERING_EVENTS.filter(
+  (event): event is AvailableCateringEvent => event.photoStatus === "available",
+);
+const categories = EVENT_GALLERY_CATEGORIES.filter((category) =>
+  events.some((event) => event.category === category.id),
+);
 
 export function EventsGallery() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [activeAlbum, setActiveAlbum] = useState<{ event: AvailableCateringEvent; trigger: HTMLButtonElement } | null>(null);
-  const galleryRef = useRef<HTMLDivElement>(null);
-  const events = CATERING_EVENTS.filter(
-    (event): event is AvailableCateringEvent => event.photoStatus === 'available',
+  const [category, setCategory] = useState("all");
+  const [visibleCount, setVisibleCount] = useState(6);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const filtered = events.filter(
+    (event) => category === "all" || event.category === category,
   );
-  const totalPages = Math.ceil(events.length / EVENTS_PER_PAGE);
-  const startIndex = (currentPage - 1) * EVENTS_PER_PAGE;
-  const visibleEvents = events.slice(startIndex, startIndex + EVENTS_PER_PAGE);
-
-  const changePage = (page: number) => {
-    if (page === currentPage || page < 1 || page > totalPages) return;
-    setCurrentPage(page);
-    window.requestAnimationFrame(() => {
-      galleryRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-    });
+  const active = activeIndex === null ? null : filtered[activeIndex];
+  const close = () => {
+    setActiveIndex(null);
+    requestAnimationFrame(() => triggerRef.current?.focus());
   };
-
   return (
-    <section aria-labelledby="events-gallery-title" className="bg-cream-50 py-11 sm:py-12 lg:py-14" id="events-gallery">
+    <section
+      aria-labelledby="events-gallery-title"
+      className="bg-cream-50 py-9 sm:py-14"
+      id="events-gallery"
+    >
       <Container>
-        <div ref={galleryRef} tabIndex={-1}>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            description="A glimpse at the celebrations, table arrangements, and catering setups prepared by Yhan’s Catering Services."
+            align="left"
             id="events-gallery-title"
-            title="Celebrations We&apos;ve Prepared"
+            title="Celebrations We’ve Prepared"
+            description="Explore the food, the details, and the people behind each setup."
           />
-
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-            {visibleEvents.map((event) => (
-              <EventCard
-                event={event}
-                key={event.id}
-                onOpen={(availableEvent, trigger) => setActiveAlbum({ event: availableEvent, trigger })}
-              />
-            ))}
-          </div>
-
-          {totalPages > 1 ? (
-            <nav aria-label="Events pagination" className="mt-8 flex items-center justify-center gap-1 pb-2 sm:mt-10 sm:gap-2">
+          <Select
+            className="sm:w-56 sm:shrink-0"
+            label="Explore by category"
+            value={category}
+            onChange={(value) => {
+              setCategory(value);
+              setVisibleCount(6);
+            }}
+            options={[
+              { value: "all", label: "All photos" },
+              ...categories.map((item) => ({
+                value: item.id,
+                label: item.label,
+              })),
+            ]}
+          />
+        </div>
+        <p aria-live="polite" className="mt-4 text-xs text-ink-700">
+          {filtered.length} photos · Select a photo for a closer look
+        </p>
+        <div
+          className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+          data-testid="events-gallery-grid"
+        >
+          {filtered.slice(0, visibleCount).map((event, index) => (
+            <article key={event.id}>
               <button
-                aria-label="Previous page"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-burgundy-900 transition-colors hover:bg-cream-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus/40 disabled:pointer-events-none disabled:opacity-35 sm:h-10 sm:w-10"
-                disabled={currentPage === 1}
-                onClick={() => changePage(currentPage - 1)}
+                aria-label={"Open larger image of " + event.title}
+                className="group block w-full overflow-hidden rounded-xl bg-cream-100"
+                onClick={(click) => {
+                  triggerRef.current = click.currentTarget;
+                  setActiveIndex(index);
+                }}
                 type="button"
               >
-                <Icon className="rotate-180" name="chevronRight" size={18} />
+                <span className="block aspect-[4/3]">
+                  <ResponsiveImage
+                    asset={event.images[0]}
+                    className="h-full"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px"
+                  />
+                </span>
               </button>
-              {getPaginationItems(currentPage, totalPages).map((item) => typeof item === 'number' ? (
-                <button
-                  aria-current={item === currentPage ? 'page' : undefined}
-                  aria-label={'Page ' + item}
-                  className={'flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus/40 sm:h-10 sm:w-10 sm:text-sm ' + (item === currentPage ? 'border-burgundy-900 bg-burgundy-900 text-cream-50' : 'border-gold-300 bg-cream-50 text-burgundy-900 hover:bg-cream-100')}
-                  key={item}
-                  onClick={() => changePage(item)}
-                  type="button"
-                >
-                  {item}
-                </button>
-              ) : (
-                <span aria-hidden="true" className="flex h-8 w-4 items-center justify-center text-xs font-semibold text-ink-500 sm:h-10 sm:w-6 sm:text-sm" key={item}>…</span>
-              ))}
-              <button
-                aria-label="Next page"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-burgundy-900 transition-colors hover:bg-cream-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus/40 disabled:pointer-events-none disabled:opacity-35 sm:h-10 sm:w-10"
-                disabled={currentPage === totalPages}
-                onClick={() => changePage(currentPage + 1)}
-                type="button"
-              >
-                <Icon name="chevronRight" size={18} />
-              </button>
-            </nav>
-          ) : null}
+              <p className="mt-4 text-xs font-semibold text-burgundy-700">
+                {
+                  EVENT_GALLERY_CATEGORIES.find(
+                    (item) => item.id === event.category,
+                  )?.label
+                }
+              </p>
+              <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-burgundy-900">
+                {event.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-ink-700">
+                {event.description}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-9 flex flex-col items-center gap-3 border-t border-cream-300 pt-7">
+          <p className="text-sm text-ink-700">
+            Showing {Math.min(visibleCount, filtered.length)} of{" "}
+            {filtered.length} photos
+          </p>
+          {visibleCount < filtered.length ? (
+            <button
+              className="min-h-11 rounded-lg border border-burgundy-900 px-6 py-3 text-sm font-semibold text-burgundy-900 hover:bg-cream-100"
+              onClick={() => setVisibleCount((count) => count + 6)}
+              type="button"
+            >
+              Show more photos
+            </button>
+          ) : (
+            <p className="text-xs text-ink-700">
+              You’ve seen all photos in this category.
+            </p>
+          )}
         </div>
       </Container>
-
-      {activeAlbum ? (
+      {active && activeIndex !== null ? (
         <ImageLightbox
-          asset={activeAlbum.event.images[0]}
-          onClose={() => {
-            const trigger = activeAlbum.trigger;
-            setActiveAlbum(null);
-            window.requestAnimationFrame(() => trigger.focus());
-          }}
+          asset={active.images[0]}
+          caption={active.description}
+          position={`${activeIndex + 1} of ${filtered.length}`}
+          onClose={close}
+          onPrevious={
+            activeIndex > 0 ? () => setActiveIndex(activeIndex - 1) : undefined
+          }
+          onNext={
+            activeIndex < filtered.length - 1
+              ? () => setActiveIndex(activeIndex + 1)
+              : undefined
+          }
         />
       ) : null}
     </section>

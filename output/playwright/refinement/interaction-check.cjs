@@ -1,0 +1,46 @@
+async (page) => {
+ const origin='http://127.0.0.1:4173';
+ await page.setViewportSize({width:382,height:698});
+ await page.goto(origin+'/packages');
+ await page.evaluate(()=>localStorage.removeItem('yhans-menu-draft-v1'));
+ await page.reload();
+ await page.locator('#main-content').waitFor();
+ await page.getByRole('combobox',{name:'Category',exact:true}).selectOption('beef');
+ await page.getByRole('button',{name:'Save Beef Caldereta',exact:true}).click();
+ await page.getByRole('button',{name:/Review menu/}).click();
+ await page.screenshot({path:'output/playwright/refinement/menu-draft-mobile.png'});
+ const draft=await page.getByRole('dialog').evaluate(el=>({width:el.scrollWidth,viewport:innerWidth,height:el.getBoundingClientRect().height,bodyLocked:document.body.style.overflow==='hidden'}));
+ await page.keyboard.press('Escape');
+ const focus=await page.getByRole('button',{name:/Review menu/}).evaluate(el=>document.activeElement===el);
+ await page.goto(origin+'/events');
+ await page.locator('#main-content').waitFor();
+ const first=page.getByTestId('events-gallery-grid').getByRole('button').first();
+ await first.click();
+ await page.getByRole('dialog').getByRole('img').evaluate(img=>img.decode());
+ await page.screenshot({path:'output/playwright/refinement/event-viewer-mobile.png'});
+ const viewer=await page.getByRole('dialog').evaluate(el=>({width:el.scrollWidth,viewport:innerWidth,height:el.scrollHeight,viewportHeight:innerHeight}));
+ await page.keyboard.press('Escape');
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto(origin+'/');
+ await page.locator('#main-content').waitFor();
+ await page.waitForTimeout(400);
+ const smoothDesktop=await page.evaluate(()=>document.documentElement.classList.contains('lenis'));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.waitForTimeout(100);
+ const reduced=await page.evaluate(()=>({smooth:document.documentElement.classList.contains('lenis'),words:[...document.querySelectorAll('[data-hero-word]')].every(el=>getComputedStyle(el).opacity==='1')}));
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.setViewportSize({width:382,height:698});
+ await page.waitForTimeout(100);
+ const smoothMobile=await page.evaluate(()=>document.documentElement.classList.contains('lenis'));
+ await page.goto(origin+'/events');
+ await page.locator('#main-content').waitFor();
+ for(const img of await page.getByTestId('events-gallery-grid').locator('img').all()) {await img.scrollIntoViewIfNeeded(); await img.evaluate(el=>el.decode());}
+ const downloads=await page.getByTestId('events-gallery-grid').locator('img').evaluateAll(imgs=>imgs.map(img=>({src:img.currentSrc.split('/').pop(),bytes:performance.getEntriesByName(img.currentSrc)[0]?.encodedBodySize})));
+ await page.goto(origin+'/about-contact');
+ await page.locator('#main-content').waitFor();
+ await page.setViewportSize({width:1440,height:900});
+ await page.locator('#where-to-find-us').scrollIntoViewIfNeeded();
+ await page.waitForTimeout(3000);
+ await page.screenshot({path:'output/playwright/refinement/location-loaded.png'});
+ return {draft,focus,viewer,smoothDesktop,reduced,smoothMobile,downloads};
+}

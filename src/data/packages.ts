@@ -125,6 +125,8 @@ export const MENU_CATEGORIES = [
   },
 ] as const satisfies readonly MenuCategory[];
 
+export const REGULAR_PRICE_PER_GUEST_PHP = 600;
+
 export const REGULAR_SHARED_INCLUSIONS = [
   'One dessert',
   'Salad bar',
@@ -133,10 +135,11 @@ export const REGULAR_SHARED_INCLUSIONS = [
   'Soup',
   'Tables and chairs',
   'Buffet setup',
+  'Waiters and waitresses',
 ] as const;
 
 export const REGULAR_OVERFLOW_NOTE =
-  "Planning for more than 50 guests? Message Yhan's Catering Services for a custom quotation.";
+  "Share your guest count, event date, and location with Yhan's Catering Services to confirm your quotation.";
 
 export type GrazingTableOffer = {
   readonly title: string;
@@ -152,11 +155,11 @@ export type GrazingTableOffer = {
 export const GRAZING_TABLE_OFFER = {
   title: 'Grazing Table',
   description:
-    'A complete grazing table setup for your event, thoughtfully prepared with a variety of sweet and savory bites.',
+    'Regular catering plus a complete grazing table setup with sweet and savory bites, together in one package.',
   pricePerGuestPhp: 1000,
   minimumGuests: 50,
   totalNote: 'Total depends on confirmed guest count',
-  setupNote: 'Includes tables and chairs',
+  setupNote: 'Includes tables and chairs and all regular catering inclusions, including waiters and waitresses',
   imageKey: 'grazingTableComplete',
   inclusions: [
     'Muffins',

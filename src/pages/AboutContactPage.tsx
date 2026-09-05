@@ -15,11 +15,11 @@ export function AboutContactPage() {
   return (
     <>
       <AboutHero />
+      <ContactSection />
       <StorySection />
+      <BookingProcess />
       <WhatWeCater />
       <ServiceAreasSection />
-      <BookingProcess />
-      <ContactSection />
       <LocationMapSection />
       <HelpfulInformationSection />
       <CtaBand

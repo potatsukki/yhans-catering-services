@@ -62,7 +62,7 @@ export function ResponsiveImage({
         ref={imageRef}
         alt={sourceAlt}
         aria-busy={isLoaded ? undefined : true}
-        className={`h-auto w-full transition-opacity duration-200 ${objectFit === 'contain' ? 'object-contain' : 'object-cover'} ${isLoaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+        className={`h-auto w-full ${objectFit === 'contain' ? 'object-contain' : 'object-cover'} ${className}`}
         decoding="async"
         fetchPriority={eager ? 'high' : 'auto'}
         height={sourceHeight}
@@ -73,6 +73,8 @@ export function ResponsiveImage({
           onLoad?.(event);
         }}
         src={hasError ? fallbackSrc : source}
+        srcSet={hasError ? undefined : asset?.srcSet}
+        sizes={props.sizes ?? (asset?.srcSet ? '(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 400px' : undefined)}
         width={sourceWidth}
       />
     </span>

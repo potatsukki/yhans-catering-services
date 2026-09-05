@@ -69,6 +69,8 @@ export type HelpfulInformationItem = {
 
 export type ImageAsset = {
   readonly src: string;
+  readonly srcSet?: string;
+  readonly fullSrc?: string;
   readonly alt: string;
   readonly width: number;
   readonly height: number;

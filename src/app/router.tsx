@@ -1,36 +1,36 @@
 import { createBrowserRouter } from 'react-router-dom';
-
 import { SiteLayout } from '../components/layout/SiteLayout';
-import { AboutContactPage } from '../pages/AboutContactPage';
-import { EventsPage } from '../pages/EventsPage';
 import { HomePage } from '../pages/HomePage';
 import { NotFoundPage } from '../pages/NotFoundPage';
-import { PackagesPage } from '../pages/PackagesPage';
+import { RouteError, RouteLoading } from '../pages/RouteStates';
 
 export const router = createBrowserRouter([
   {
     element: <SiteLayout />,
+    HydrateFallback: RouteLoading,
+    ErrorBoundary: RouteError,
     children: [
-      {
-        path: '/',
-        element: <HomePage />,
-      },
+      { path: '/', element: <HomePage /> },
       {
         path: '/packages',
-        element: <PackagesPage />,
+        lazy: async () => ({
+          Component: (await import('../pages/PackagesPage')).PackagesPage,
+        }),
       },
       {
         path: '/about-contact',
-        element: <AboutContactPage />,
+        lazy: async () => ({
+          Component: (await import('../pages/AboutContactPage'))
+            .AboutContactPage,
+        }),
       },
       {
         path: '/events',
-        element: <EventsPage />,
+        lazy: async () => ({
+          Component: (await import('../pages/EventsPage')).EventsPage,
+        }),
       },
-      {
-        path: '*',
-        element: <NotFoundPage />,
-      },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ]);

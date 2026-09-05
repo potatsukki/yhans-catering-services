@@ -1,7 +1,24 @@
+import { ButtonLink } from '../components/ui/ButtonLink';
+import { PageHero } from '../components/ui/PageHero';
+
 export function NotFoundPage() {
   return (
-    <section aria-labelledby="not-found-page-title" className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-5 sm:py-20 md:px-8 lg:px-10 xl:px-12">
-      <h1 id="not-found-page-title" className="font-display text-4xl font-bold text-burgundy-900">Page not found</h1>
-    </section>
+    <PageHero
+      name="not-found"
+      title="A little off the menu."
+      description="We couldn't find that page. Let's get you back to something delicious."
+    >
+      <p className="mt-4 text-sm font-semibold text-burgundy-900">
+        404 · Page not found
+      </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <ButtonLink href="/" icon="arrowRight">
+          Back to Home
+        </ButtonLink>
+        <ButtonLink href="/packages" variant="tertiary">
+          Explore the Menu
+        </ButtonLink>
+      </div>
+    </PageHero>
   );
 }

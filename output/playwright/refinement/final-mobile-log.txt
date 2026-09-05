@@ -1,0 +1,19 @@
+
+Running 7 tests using 2 workers
+
+(node:7968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:24836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/7] e2e\home.spec.ts:4:3 › Home page › loads the complete Home hierarchy, CTA destinations, local images, and no console errors
+[2/7] e2e\home.spec.ts:67:3 › Home page › shows service links without horizontal scrolling and opens the menu
+[3/7] e2e\home.spec.ts:98:3 › Home page › keeps the header stable while scrolling in either direction
+[4/7] e2e\home.spec.ts:112:3 › Home page › keeps occasions static and disables state fades with reduced motion
+[5/7] e2e\mobile.spec.ts:5:3 › mobile experience › opens navigation, changes routes and restores focus on Escape
+[6/7] e2e\mobile.spec.ts:17:3 › mobile experience › keeps contact near the top and every booking step visible without a carousel
+[7/7] e2e\mobile.spec.ts:30:3 › mobile experience › searches, saves across services, persists choices and copies a useful inquiry
+  7 passed (7.7s)

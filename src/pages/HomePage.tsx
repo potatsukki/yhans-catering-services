@@ -14,8 +14,8 @@ export function HomePage() {
   return (
     <>
       <HomeHero />
-      <OccasionGrid />
       <ServicesGrid />
+      <OccasionGrid />
       <PopularChoices />
       <WhyChooseYhans />
       <TestimonialsSection />

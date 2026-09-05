@@ -48,7 +48,7 @@ export const DESKTOP_NAVIGATION_GROUPS = [
 ] as const;
 
 export const PRIMARY_CTA = {
-  label: 'Request a Quote',
+  label: 'Inquire on Facebook',
   href: FACEBOOK_URL,
   external: true,
 } as const;

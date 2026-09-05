@@ -79,7 +79,7 @@ test.describe('About & Contact page', () => {
     await page.goto('/about-contact');
     await expect(page.getByRole('heading', { level: 1, name: 'About & Contact' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeVisible();
-    await expect(page.getByTestId('about-hero-content')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.getByTestId('about-hero-content')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
     const highlightColumns = await page.getByTestId('about-highlights').evaluate((element) =>
       getComputedStyle(element).gridTemplateColumns.split(' ').filter(Boolean).length,
@@ -87,7 +87,7 @@ test.describe('About & Contact page', () => {
     expect(highlightColumns).toBe(2);
 
     const bookingScroller = page.getByTestId('booking-process-scroller');
-    expect(await bookingScroller.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+    expect(await bookingScroller.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
     const firstBookingCard = bookingScroller.locator('li').first();
     const firstCardBox = await firstBookingCard.boundingBox();
     const firstNumberBox = await page.getByTestId('booking-step-number-1').boundingBox();
@@ -96,8 +96,8 @@ test.describe('About & Contact page', () => {
     expect((firstNumberBox?.x ?? 0) - (firstCardBox?.x ?? 0)).toBeLessThan(32);
     expect((firstNumberBox?.y ?? 0) - (firstCardBox?.y ?? 0)).toBeLessThan(32);
 
-    const caterTrack = page.getByTestId('what-we-cater-marquee').locator('.occasion-marquee-track');
-    await expect(caterTrack).toHaveCSS('animation-name', 'occasion-marquee-left-to-right');
+    const caterTrack = page.getByTestId('what-we-cater-grid');
+    await expect(caterTrack).toHaveCSS('animation-name', 'none');
     const contact = page.locator('#contact');
     await expect(contact.locator('a[href="tel:+639566755148"]')).toBeVisible();
     await expect(contact.locator('a[href="mailto:marianne03natanawan@gmail.com"]')).toHaveCount(1);

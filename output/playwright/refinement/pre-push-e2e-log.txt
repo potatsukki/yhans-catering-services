@@ -1,0 +1,64 @@
+
+Running 52 tests using 2 workers
+
+
+
+(node:21980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/52] e2e\about-contact.spec.ts:4:3 › About & Contact page › loads approved story, service information, contact actions, and no console errors
+[2/52] e2e\about-contact.spec.ts:77:3 › About & Contact page › remains usable on mobile without horizontal overflow
+[3/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 360x800 / has stable geometry, assets, and semantics
+[4/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 360x800 /packages has stable geometry, assets, and semantics
+[5/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 360x800 /events has stable geometry, assets, and semantics
+[6/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 360x800 /about-contact has stable geometry, assets, and semantics
+[7/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 375x812 / has stable geometry, assets, and semantics
+[8/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 375x812 /packages has stable geometry, assets, and semantics
+[9/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 375x812 /events has stable geometry, assets, and semantics
+[10/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 375x812 /about-contact has stable geometry, assets, and semantics
+[11/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 390x844 / has stable geometry, assets, and semantics
+[12/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 390x844 /packages has stable geometry, assets, and semantics
+[13/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 390x844 /events has stable geometry, assets, and semantics
+[14/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 390x844 /about-contact has stable geometry, assets, and semantics
+[15/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 768x1024 / has stable geometry, assets, and semantics
+[16/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 768x1024 /packages has stable geometry, assets, and semantics
+[17/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 768x1024 /events has stable geometry, assets, and semantics
+[18/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 768x1024 /about-contact has stable geometry, assets, and semantics
+[19/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1024x768 / has stable geometry, assets, and semantics
+[20/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1024x768 /packages has stable geometry, assets, and semantics
+[21/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1024x768 /events has stable geometry, assets, and semantics
+[22/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1024x768 /about-contact has stable geometry, assets, and semantics
+[23/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1440x900 / has stable geometry, assets, and semantics
+[24/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1440x900 /packages has stable geometry, assets, and semantics
+[25/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1440x900 /events has stable geometry, assets, and semantics
+[26/52] e2e\accessibility.spec.ts:86:7 › responsive geometry and reliability › 1440x900 /about-contact has stable geometry, assets, and semantics
+[27/52] e2e\accessibility.spec.ts:117:5 › accessibility › Axe has no serious or critical violations on /
+[28/52] e2e\accessibility.spec.ts:117:5 › accessibility › Axe has no serious or critical violations on /packages
+[29/52] e2e\accessibility.spec.ts:117:5 › accessibility › Axe has no serious or critical violations on /events
+[30/52] e2e\accessibility.spec.ts:117:5 › accessibility › Axe has no serious or critical violations on /about-contact
+[31/52] e2e\accessibility.spec.ts:128:3 › accessibility › desktop navigation exposes the active route and keyboard focus indicator
+[32/52] e2e\accessibility.spec.ts:145:3 › accessibility › mobile menu manages focus, Escape, expanded state, and scroll lock
+[33/52] e2e\accessibility.spec.ts:162:3 › accessibility › reduced motion disables the mobile menu animation
+[34/52] e2e\accessibility.spec.ts:173:5 › 200% zoom proxy › 200% zoom CSS viewport remains usable on /
+[35/52] e2e\accessibility.spec.ts:173:5 › 200% zoom proxy › 200% zoom CSS viewport remains usable on /packages
+[36/52] e2e\accessibility.spec.ts:173:5 › 200% zoom proxy › 200% zoom CSS viewport remains usable on /events
+[37/52] e2e\accessibility.spec.ts:173:5 › 200% zoom proxy › 200% zoom CSS viewport remains usable on /about-contact
+[38/52] e2e\home.spec.ts:4:3 › Home page › loads the complete Home hierarchy, CTA destinations, local images, and no console errors
+[39/52] e2e\home.spec.ts:67:3 › Home page › shows service links without horizontal scrolling and opens the menu
+[40/52] e2e\home.spec.ts:98:3 › Home page › keeps the header stable while scrolling in either direction
+[41/52] e2e\home.spec.ts:112:3 › Home page › keeps occasions static and disables state fades with reduced motion
+[42/52] e2e\mobile.spec.ts:5:3 › mobile experience › opens navigation, changes routes and restores focus on Escape
+[43/52] e2e\mobile.spec.ts:17:3 › mobile experience › keeps contact near the top and every booking step visible without a carousel
+[44/52] e2e\mobile.spec.ts:30:3 › mobile experience › searches, saves across services, persists choices and copies a useful inquiry
+[45/52] e2e\navigation.spec.ts:4:3 › shared navigation › every main route has one heading, metadata and direct navigation
+[46/52] e2e\navigation.spec.ts:16:3 › shared navigation › recovers from a missing route
+[47/52] e2e\navigation.spec.ts:24:3 › shared navigation › direct links preserve browser back and forward
+[48/52] e2e\navigation.spec.ts:38:3 › shared navigation › gallery supports every photo, filtering, keyboard navigation and focus return
+[49/52] e2e\packages.spec.ts:5:5 › Menu page › switches tabs in place and preserves links, keyboard control and history at 390px
+[50/52] e2e\packages.spec.ts:5:5 › Menu page › switches tabs in place and preserves links, keyboard control and history at 1186px
+[51/52] e2e\packages.spec.ts:46:3 › Menu page › loads confirmed packages, inquiries, and partner services without console errors
+[52/52] e2e\packages.spec.ts:153:3 › Menu page › keeps catalogs, images and controls inside mobile, tablet and desktop layouts
+  52 passed (3.3m)

@@ -13,14 +13,14 @@ describe('Footer', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(BUSINESS.name)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: BUSINESS.name + ' logo' })).toBeInTheDocument();
     expect(screen.getByText(BUSINESS.tagline)).toBeInTheDocument();
     expect(screen.getByText(BUSINESS.address)).toBeInTheDocument();
     expect(screen.getByText(BUSINESS.hours)).toBeInTheDocument();
     expect(screen.getByText(EMAIL_ADDRESS)).toBeInTheDocument();
     PHONE_NUMBERS.forEach((phone) => expect(screen.getByText(phone)).toBeInTheDocument());
-    BUSINESS.serviceAreas.forEach((area) => expect(screen.getByText(area)).toBeInTheDocument());
-    BUSINESS.paymentMethods.forEach((method) => expect(screen.getByText(method)).toBeInTheDocument());
+    BUSINESS.serviceAreas.forEach((area) => expect(screen.getByText(BUSINESS.serviceAreas.join(' · '))).toHaveTextContent(area));
+    BUSINESS.paymentMethods.forEach((method) => expect(screen.getByText(BUSINESS.paymentMethods.join(' · '))).toHaveTextContent(method));
     expect(screen.getByText(new RegExp(`${new Date().getFullYear()}.*${BUSINESS.name}`))).toBeInTheDocument();
   });
 

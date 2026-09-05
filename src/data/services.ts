@@ -4,13 +4,13 @@ export const SERVICE_OFFERINGS = [
   {
     id: 'full-catering',
     name: 'Full Catering',
-    description: 'Complete food packages with buffet setup, tables, chairs, drinks, and confirmed package inclusions.',
+    description: 'Regular catering at ₱600 per guest, with buffet setup, tables, chairs, and waiters and waitresses.',
     imageKey: 'fullCatering',
   },
   {
     id: 'grazing-tables',
     name: 'Grazing Tables',
-    description: 'Styled grazing-table packages for celebrations and special events.',
+    description: 'Regular catering plus a styled grazing table for a combined ₱1,000 per guest.',
     imageKey: 'grazingTable',
   },
   {

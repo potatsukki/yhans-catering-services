@@ -1,9 +1,12 @@
 import { TESTIMONIALS } from '../../../data/testimonials';
+import { useDishCarousel } from '../../../hooks/useDishCarousel';
+import { CarouselControls } from '../../ui/CarouselControls';
 import { Container } from '../../ui/Container';
 import { Icon } from '../../ui/Icon';
 import { SectionHeading } from '../../ui/SectionHeading';
 
 export function TestimonialsSection() {
+  const carousel = useDishCarousel<HTMLDivElement>();
   return (
     <section aria-labelledby="testimonials-title" className="bg-cream-50 py-11 sm:py-12 lg:py-14" data-testid="testimonials-section">
       <Container>
@@ -13,7 +16,7 @@ export function TestimonialsSection() {
           id="testimonials-title"
           title="Testimonials"
         />
-        <div className="horizontal-card-scroller -mx-4 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0" data-testid="testimonials-scroller">
+        <div className="horizontal-card-scroller -mx-4 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0" data-testid="testimonials-scroller" id="testimonial-rail" onScroll={carousel.onScroll} ref={carousel.railRef}>
           {TESTIMONIALS.map((testimonial) => (
             <article className="relative flex min-h-[14rem] w-[82vw] max-w-[20rem] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gold-200 bg-cream-100 p-5 shadow-sm sm:w-[46vw] lg:w-auto lg:max-w-none" key={testimonial.id}>
               <span aria-hidden="true" className="absolute -right-5 -top-7 font-display text-[8rem] leading-none text-gold-200/60">“</span>
@@ -30,6 +33,7 @@ export function TestimonialsSection() {
             </article>
           ))}
         </div>
+        <CarouselControls label="testimonial" railId="testimonial-rail" count={TESTIMONIALS.length} currentIndex={carousel.currentIndex} onNavigate={carousel.goTo} />
       </Container>
     </section>
   );

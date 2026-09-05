@@ -100,15 +100,14 @@ Do not publish 650 as the normal maximum.
 
 ## Pricing model
 
-- Regular Packages 01, 02, and 03 each cost **₱30,000**
-- Each package is **good for 50 guests**
-- Present this as a fixed package, not as a per-head price
-- Do not display “₱600 per head”
-- Pricing for more than 50 guests is not confirmed
+- Owner clarification supplied by the client: regular catering costs **₱600 per guest**.
+- Example: **50 guests × ₱600 = ₱30,000**.
+- Present the per-guest rate; the 50-guest total is an example, not a fixed package price.
+- Regular catering with a grazing table costs **₱1,000 per guest combined**.
 
 Approved overflow wording:
 
-> Planning for more than 50 guests? Message Yhan's Catering Services for a custom quotation.
+> Share your guest count, event date, and location with Yhan's Catering Services to confirm your quotation.
 
 ## Confirmed shared inclusions
 
@@ -122,7 +121,7 @@ These inclusions were stated for the regular packages:
 - Tables and chairs
 - Buffet setup
 
-Serving staff has not yet been reconfirmed as a public package inclusion. Do not list waiter or waitress service as confirmed until the owner confirms it.
+- Waiters and waitresses (confirmed in the owner's latest clarification).
 
 ## Regular Package 01
 
@@ -160,7 +159,9 @@ Serving staff has not yet been reconfirmed as a public package inclusion. Do not
 
 ## Pricing model
 
-- Price: **₱1,000 per guest**
+- Price: **₱1,000 per guest for regular catering plus the grazing table together**.
+- This is the combined package rate, not a separate ₱1,000 grazing-table charge added to regular catering.
+- All regular catering inclusions apply, including waiters and waitresses.
 - Minimum: **50 guests**
 - Total depends on confirmed guest count
 - Tables and chairs are included

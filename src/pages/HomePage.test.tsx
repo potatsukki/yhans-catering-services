@@ -30,7 +30,7 @@ describe('HomePage', () => {
 
     const hero = screen.getByTestId('home-hero');
     expect(within(hero).getByRole('link', { name: 'View Menu' })).toHaveAttribute('href', '/packages');
-    expect(within(hero).getByRole('link', { name: /Message Us on Facebook/ })).toHaveAttribute(
+    expect(within(hero).getByRole('link', { name: /Inquire on Facebook/ })).toHaveAttribute(
       'href',
       'https://www.facebook.com/share/1EnpK8EnM1/',
     );
@@ -49,7 +49,7 @@ describe('HomePage', () => {
     renderHome();
 
     ['Weddings', 'Debuts', 'Baptisms', 'Graduations', 'Seminars', 'Corporate Events', 'Family Gatherings'].forEach((label) => {
-      expect(screen.getAllByText(label)).toHaveLength(2);
+      expect(screen.getAllByText(label)).toHaveLength(1);
     });
     ['Full Catering', 'Grazing Tables', 'Food Trays', 'Packed Meals'].forEach((label) => {
       expect(screen.getByText(label)).toBeInTheDocument();

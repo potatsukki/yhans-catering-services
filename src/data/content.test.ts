@@ -122,6 +122,7 @@ describe('confirmed catering content', () => {
       'Soup',
       'Tables and chairs',
       'Buffet setup',
+      'Waiters and waitresses',
     ]);
     expect(BOOKING_STEPS).toHaveLength(5);
     expect(BOOKING_STEPS[3].description).toContain('70% down payment');

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 import { getCanonicalUrl, getRouteMeta } from '../seo/routeMeta';
 import { getRuntimeSiteUrl } from '../config/siteUrl';
+import { INDEXABLE_PATHS } from '../seo/pageMeta';
 
 function upsertMeta(name: string, content: string, property = false) {
   const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -38,6 +39,7 @@ export function useDocumentMeta(pathname: string) {
     const canonical = getCanonicalUrl(pathname, getRuntimeSiteUrl());
 
     document.title = meta.title;
+    upsertMeta('robots', INDEXABLE_PATHS.includes(pathname) ? 'index, follow' : 'noindex, follow');
     upsertMeta('description', meta.description);
     upsertCanonical(canonical);
     upsertMeta('og:title', meta.title, true);

@@ -46,5 +46,8 @@ export const INDEXABLE_ROUTES = [
 export const INDEXABLE_PATHS = INDEXABLE_ROUTES.map((route) => route.pathname);
 
 export function getPageMeta(pathname: string): RouteMeta {
-  return INDEXABLE_ROUTES.find((route) => route.pathname === pathname) ?? INDEXABLE_ROUTES[0];
+  return INDEXABLE_ROUTES.find((route) => route.pathname === pathname) ?? {
+    title: "Page Not Found | Yhan's Catering Services",
+    description: "That page couldn't be found. Explore Yhan's catering menu or return to the home page.",
+  };
 }

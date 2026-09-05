@@ -1,36 +1,52 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
 import { PackagesPage } from './PackagesPage';
 
 describe('PackagesPage', () => {
-  function renderPackages() {
+  function renderPackages(hash = '') {
     return render(
-      <MemoryRouter initialEntries={['/packages']}>
+      <MemoryRouter initialEntries={['/packages' + hash]}>
         <PackagesPage />
       </MemoryRouter>,
     );
   }
 
-  it('renders the complete section hierarchy with one page heading', () => {
+  it('shows only Catering by default and switches panels using keyboard tabs', async () => {
+    const user = userEvent.setup();
     renderPackages();
-
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1, name: 'Menu' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Customize Your Catering Menu' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Catering', selected: true })).toBeInTheDocument();
+    expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'Build a menu to remember' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Grazing Table' })).not.toBeInTheDocument();
+    screen.getByRole('tab', { name: 'Catering' }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Grazing Table', selected: true })).toHaveFocus();
     expect(screen.getByRole('heading', { name: 'Grazing Table' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Grazing Table' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Grazing Table Inclusions' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Grazing Table Estimate' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Packed Meals' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Food Trays' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Additional Event Services' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Menu customization' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Need a custom setup?' })).toBeInTheDocument();
-  }, 10_000);
+    expect(screen.queryByRole('heading', { name: 'Build a menu to remember' })).not.toBeInTheDocument();
+    await user.keyboard('{End}');
+    expect(screen.getByRole('tab', { name: 'Event Extras', selected: true })).toHaveFocus();
+    await user.keyboard('{Home}');
+    expect(screen.getByRole('tab', { name: 'Catering', selected: true })).toHaveFocus();
+  });
 
-  it('renders the customizable menu and one unified grazing table offer', () => {
+  it.each([
+    ['#grazing-table', 'Grazing Table'],
+    ['#packed-meals', 'Packed Meals'],
+    ['#food-trays', 'Food Trays'],
+    ['#additional-services', 'Event Extras'],
+    ['#customization-note', 'Catering'],
+    ['#unknown', 'Catering'],
+  ])('opens the correct tab for %s', (hash, label) => {
+    renderPackages(hash);
+    expect(screen.getByRole('tab', { name: label, selected: true })).toBeInTheDocument();
+    expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+  });
+
+  it('renders the customizable menu and one unified grazing table offer', async () => {
     renderPackages();
 
     expect(screen.queryByText('₱30,000')).not.toBeInTheDocument();
@@ -39,14 +55,18 @@ describe('PackagesPage', () => {
     expect(screen.queryByRole('heading', { name: 'Your Choices' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Included with Your Catering Menu' })).toBeInTheDocument();
     expect(screen.queryByText('Not selected yet')).not.toBeInTheDocument();
-    expect(screen.queryByText(/₱600|per head|waiter|waitress|serving staff/i)).not.toBeInTheDocument();
+    expect(screen.getByText('₱600')).toBeInTheDocument();
+    expect(screen.getByText('For 50 guests: ₱30,000.')).toBeInTheDocument();
+    expect(screen.getByText('Waiters and waitresses')).toBeInTheDocument();
 
+    await userEvent.click(screen.getByRole('tab', { name: 'Grazing Table' }));
     const grazingTable = screen.getByRole('region', { name: 'Grazing Table' });
-    expect(within(grazingTable).getByText(/A complete grazing table setup/)).toBeInTheDocument();
+    expect(within(grazingTable).getByText(/Regular catering plus a complete grazing table setup/)).toBeInTheDocument();
+    expect(within(grazingTable).getByText('Combined package price. For 50 guests: ₱50,000.')).toBeInTheDocument();
     expect(within(grazingTable).getAllByText('₱1,000')).toHaveLength(1);
-    expect(grazingTable).toHaveTextContent('Minimum50 guests');
-    expect(within(grazingTable).getByText('Total depends on confirmed guest count')).toBeInTheDocument();
-    expect(within(grazingTable).getByText('Includes tables and chairs')).toBeInTheDocument();
+    expect(grazingTable).toHaveTextContent('Minimum 50 guests');
+    expect(within(grazingTable).getByText(/Total depends on confirmed guest count/)).toBeInTheDocument();
+    expect(within(grazingTable).getByText(/Includes tables and chairs/)).toBeInTheDocument();
     expect(within(grazingTable).getByRole('img', { name: /Complete grazing table setup/ })).toHaveAttribute('loading', 'lazy');
     expect(within(grazingTable).getByTestId('grazing-table-inclusions').querySelectorAll('li')).toHaveLength(22);
     expect(within(grazingTable).getByText('Seasonal Fruits (Grapes, Watermelon, Oranges, and Strawberries)')).toBeInTheDocument();
@@ -58,12 +78,12 @@ describe('PackagesPage', () => {
     ['Package A', 'Package B', 'Package C', 'Package D', 'Fish with Creamy Sauce'].forEach((text) => {
       expect(screen.queryByText(text)).not.toBeInTheDocument();
     });
-    expect(screen.getAllByText('Best Seller')).toHaveLength(1);
   });
 
-  it('renders packed meals, food-tray inquiry, partner services, and customization rules', () => {
+  it('renders packed meals, food-tray inquiry, partner services, and customization rules', async () => {
     renderPackages();
 
+    await userEvent.click(screen.getByRole('tab', { name: 'Packed Meals' }));
     const packedMeals = screen.getByRole('region', { name: 'Packed Meals' });
     expect(within(packedMeals).getByRole('heading', { name: 'Breakfast Food Packs' })).toBeInTheDocument();
     [
@@ -85,14 +105,15 @@ describe('PackagesPage', () => {
     expect(within(packedMeals).getByRole('img', { name: /Prepared packed meals with fried chicken/ })).toBeInTheDocument();
     expect(packedMeals).not.toHaveTextContent(/₱250|₱300|per pack/);
     expect(within(packedMeals).getByText('Request a packed-meal quotation')).toBeInTheDocument();
-    expect(within(packedMeals).getByText(/tailored quotation/)).toBeInTheDocument();
-    expect(within(packedMeals).getByText(/Ideal for offices, call center accounts/)).toBeInTheDocument();
-    expect(within(packedMeals).getAllByRole('link', { name: /Ask About Packed Meals/ })).toHaveLength(2);
+    expect(within(packedMeals).getByText(/Final pricing depends/)).toBeInTheDocument();
+    expect(within(packedMeals).getByText(/for offices, call center accounts/)).toBeInTheDocument();
+    expect(within(packedMeals).getAllByRole('link', { name: /Ask About Packed Meals/ })).toHaveLength(1);
     within(packedMeals).getAllByRole('link', { name: /Ask About Packed Meals/ }).forEach((link) => {
       expect(link).toHaveAttribute('href', 'https://www.facebook.com/share/1EnpK8EnM1/');
     });
     expect(within(packedMeals).queryByText('Menu options available upon request.')).not.toBeInTheDocument();
 
+    await userEvent.click(screen.getByRole('tab', { name: 'Food Trays' }));
     const foodTrays = screen.getByRole('region', { name: 'Food Trays' });
     expect(within(foodTrays).getByText(/Choose individual food trays for parties/)).toBeInTheDocument();
     expect(
@@ -122,15 +143,14 @@ describe('PackagesPage', () => {
       'href',
       'https://www.facebook.com/share/1EnpK8EnM1/',
     );
-    expect(within(foodTrays).getByRole('link', { name: /Message Us/ })).toHaveAttribute(
-      'href',
-      'https://www.facebook.com/share/1EnpK8EnM1/',
-    );
+
     expect(within(foodTrays).queryByRole('radio')).not.toBeInTheDocument();
     expect(within(foodTrays).queryByRole('checkbox')).not.toBeInTheDocument();
     expect(within(foodTrays).queryByText(/₱/)).not.toBeInTheDocument();
 
-    expect(screen.getAllByText(/arranged through trusted partners/i).length).toBeGreaterThanOrEqual(6);
+    await userEvent.click(screen.getByRole('tab', { name: 'Event Extras' }));
+    expect(screen.getAllByText(/arranged through trusted partners/i).length).toBe(1);
+    await userEvent.click(screen.getByRole('tab', { name: 'Catering' }));
     expect(screen.getByText(/Premium substitutions, additional dishes/)).toBeInTheDocument();
   });
 });

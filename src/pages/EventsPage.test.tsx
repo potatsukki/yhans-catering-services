@@ -2,60 +2,47 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-
 import { EventsPage } from './EventsPage';
 
 describe('EventsPage', () => {
-  function renderEvents() {
-    return render(
-      <MemoryRouter initialEntries={['/events']}>
-        <EventsPage />
-      </MemoryRouter>,
-    );
-  }
-
-  it('renders image-only event cards without category filters or placeholders', () => {
+  const renderEvents = () => render(<MemoryRouter><EventsPage /></MemoryRouter>);
+  it('shows six captioned photos and loads all 37 without losing previous photos', async () => {
+    const user = userEvent.setup();
     renderEvents();
-
     expect(screen.getByRole('heading', { level: 1, name: 'Our Events' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /Open larger image of/i })).toHaveLength(6);
-    expect(screen.queryByRole('button', { name: 'All Events' })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Event photos coming soon/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Christmas Dinner Celebration' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Inquire About Your Event/ })).toHaveAttribute(
-      'href',
-      'https://www.facebook.com/share/1EnpK8EnM1/',
-    );
+    expect(screen.getAllByRole('button', { name: /Open larger image/ })).toHaveLength(6);
+    expect(screen.getByRole('heading', { name: 'Christmas Dinner Celebration' })).toBeInTheDocument();
+    for(let i = 0; i < 6; i++) await user.click(screen.getByRole('button', { name: 'Show more photos' }));
+    expect(screen.getAllByRole('button', { name: /Open larger image/ })).toHaveLength(37);
+    expect(screen.queryByRole('button', { name: 'Show more photos' })).not.toBeInTheDocument();
   });
-
-  it('paginates six event photos at a time', async () => {
+  it('filters the gallery to the selected event category', async () => {
     const user = userEvent.setup();
     renderEvents();
-
-    const pagination = screen.getByRole('navigation', { name: 'Events pagination' });
-    expect(within(pagination).getByRole('button', { name: 'Previous page' })).toBeDisabled();
-    expect(within(pagination).getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('button', { name: 'Open larger image of Balik Eskwela Recognition Program' })).toBeInTheDocument();
-
-    await user.click(within(pagination).getByRole('button', { name: 'Page 2' }));
-    expect(screen.queryByRole('button', { name: 'Open larger image of Balik Eskwela Recognition Program' })).not.toBeInTheDocument();
-    expect(within(pagination).getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getAllByRole('button', { name: /Open larger image of/i })).toHaveLength(6);
+    const select = screen.getByLabelText('Explore by category');
+    await user.click(select);
+    await user.click(screen.getByRole('option', { name: 'Birthdays', exact: true }));
+    const cards = screen.getByTestId('events-gallery-grid').querySelectorAll('article');
+    expect(cards.length).toBeGreaterThan(0);
+    cards.forEach(card => expect(card).toHaveTextContent('Birthdays'));
+    await user.click(select);
+    await user.click(screen.getByRole('option', { name: 'All photos', exact: true }));
+    expect(screen.getByText('Showing 6 of 37 photos')).toBeInTheDocument();
   });
-
-  it('opens an event image in an accessible modal and restores trigger focus after Escape', async () => {
+  it('supports adjacent photos, keyboard dismissal and restored focus', async () => {
     const user = userEvent.setup();
     renderEvents();
-
-    const trigger = screen.getByRole('button', { name: 'Open larger image of Christmas Dinner Celebration' });
+    const trigger = screen.getByRole('button', { name: 'Open larger image of Balik Eskwela Recognition Program' });
     await user.click(trigger);
-
-    const dialog = screen.getByRole('dialog');
-    expect(dialog).toHaveAttribute('aria-label', 'Christmas Dinner Celebration image viewer');
-    expect(within(dialog).getByRole('button', { name: 'Close image viewer' })).toBeInTheDocument();
-
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    let dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'Previous photo' })).toBeDisabled();
+    expect(within(dialog).getByText('1 of 37')).toBeInTheDocument();
+    await user.keyboard('{ArrowRight}');
+    dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('2 of 37')).toBeInTheDocument();
+    expect(within(dialog).getByRole('img')).toHaveAttribute('src', expect.stringContaining('1448.webp'));
+    await user.keyboard('{ArrowLeft}{Escape}');
     await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

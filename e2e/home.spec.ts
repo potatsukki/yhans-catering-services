@@ -27,7 +27,7 @@ test.describe('Home page', () => {
 
     const hero = page.getByTestId('home-hero');
     await expect(hero.getByRole('link', { name: 'View Menu' })).toHaveAttribute('href', '/packages');
-    const facebookCta = hero.getByRole('link', { name: /Message Us on Facebook/ });
+    const facebookCta = hero.getByRole('link', { name: /Inquire on Facebook/ });
     await expect(facebookCta).toHaveAttribute('href', 'https://www.facebook.com/share/1EnpK8EnM1/');
     await expect(facebookCta).toHaveAttribute('target', '_blank');
     await expect(hero.getByRole('link', { name: /Request a Quote/ })).toHaveCount(0);
@@ -64,20 +64,21 @@ test.describe('Home page', () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test('navigates from View Packages and remains usable on mobile without overflow', async ({ page }) => {
+  test('shows service links without horizontal scrolling and opens the menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: 'Making Every Celebration Delicious' })).toBeVisible();
     await expect(page.getByTestId('home-hero').getByRole('link', { name: 'View Menu' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'View Menu' })).toHaveAttribute('href', '/packages');
     await expect(page.getByText('Sample images only')).not.toBeVisible();
-    await expect(page.getByTestId('home-hero-content')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.getByTestId('home-hero-content')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
     const servicesScroller = page.getByTestId('services-scroller');
     const testimonialsScroller = page.getByTestId('testimonials-scroller');
-    expect(await servicesScroller.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+    expect(await servicesScroller.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
     expect(await testimonialsScroller.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-    await expect(servicesScroller.locator('article svg')).toHaveCount(0);
+    await expect(servicesScroller.getByRole('link')).toHaveCount(4);
+    await expect(servicesScroller.getByRole('link', { name: 'View catering menu' })).toHaveAttribute('href', '/packages#regular-packages');
 
     const popularColumns = await page.getByTestId('popular-choices-grid').evaluate((element) =>
       getComputedStyle(element).gridTemplateColumns.split(' ').filter(Boolean).length,
@@ -94,7 +95,7 @@ test.describe('Home page', () => {
     await expect(page.locator('h1')).toHaveText('Menu');
   });
 
-  test('hides the header while scrolling down and restores it while scrolling up', async ({ page }) => {
+  test('keeps the header stable while scrolling in either direction', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
@@ -102,23 +103,20 @@ test.describe('Home page', () => {
     await expect(header).toHaveAttribute('data-scroll-state', 'visible');
 
     await page.evaluate(() => window.scrollTo(0, 900));
-    await expect(header).toHaveAttribute('data-scroll-state', 'hidden');
+    await expect(header).toHaveAttribute('data-scroll-state', 'visible');
 
     await page.evaluate(() => window.scrollBy(0, -300));
     await expect(header).toHaveAttribute('data-scroll-state', 'visible');
   });
 
-  test('moves occasions in one line, pauses on hover, and respects reduced motion', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('keeps occasions static and disables state fades with reduced motion', async ({ page }) => {
     await page.goto('/');
-
-    const marquee = page.getByTestId('occasion-marquee');
-    const track = marquee.locator('.occasion-marquee-track');
-    await expect(track).toHaveCSS('animation-name', 'occasion-marquee-left-to-right');
-    await marquee.hover();
-    await expect(track).toHaveCSS('animation-play-state', 'paused');
-
+    const occasions = page.getByTestId('occasion-grid');
+    await expect(occasions.locator('li')).toHaveCount(7);
+    await expect(occasions).toHaveCSS('animation-name', 'none');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(track).toHaveCSS('animation-name', 'none');
+    await page.goto('/packages');
+    await page.getByRole('tab', { name: 'Grazing Table' }).click();
+    await expect(page.locator('.menu-panel-enter')).toHaveCSS('animation-name', 'none');
   });
 });
