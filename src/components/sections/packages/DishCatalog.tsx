@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ImageAsset } from "../../../types/content";
-import { SaveDish } from "./MenuDraft";
+import { SaveDish, useMenuDraft } from "./MenuDraft";
 import { ZoomableImage } from "../../ui/ZoomableImage";
 import { Select } from "../../ui/Select";
 
@@ -19,6 +19,7 @@ export function DishCatalog({
   service: "Catering" | "Food Trays";
   testId: string;
 }) {
+  const { items } = useMenuDraft();
   const [query, setQuery] = useState("");
   const [categoryId, setCategoryId] = useState("all");
   const visible = categories
@@ -35,6 +36,11 @@ export function DishCatalog({
     0,
   );
   const prefix = service === "Catering" ? "menu" : "food-tray";
+  const selectedCateringCategories = new Set(
+    items
+      .filter((item) => item.service === "Catering")
+      .map((item) => item.category.trim().toLocaleLowerCase()),
+  ).size;
   return (
     <div className="mt-7" data-testid={testId}>
       <div className="flex flex-col gap-3 border-y border-cream-300 py-4 sm:flex-row sm:items-end">
@@ -63,11 +69,17 @@ export function DishCatalog({
         />
       </div>
       <p aria-live="polite" className="mt-3 text-xs text-ink-700">
-        {count} {count === 1 ? "dish" : "dishes"} ·{" "}
+        {count} {count === 1 ? "dish" : "dishes"}
         {service === "Catering"
-          ? "Save one preference per category."
-          : "Save the dishes you would like to ask about."}
+          ? ` · ${selectedCateringCategories} of ${categories.length} categories selected`
+          : " · Save the dishes you would like to ask about."}
       </p>
+      {service === "Catering" ? (
+        <p className="mt-2 text-sm leading-6 text-ink-700">
+          Choose one dish from each category. Choosing another dish in the same
+          category replaces your previous choice.
+        </p>
+      ) : null}
       {visible.length ? (
         <div className="mt-7 space-y-10">
           {visible.map((category) => (

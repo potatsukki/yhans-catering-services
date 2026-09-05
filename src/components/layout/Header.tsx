@@ -49,7 +49,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <ButtonLink external href={PRIMARY_CTA.href} icon="arrowRight">
+          <ButtonLink external href={PRIMARY_CTA.href} icon="facebook">
             {PRIMARY_CTA.label}
           </ButtonLink>
         </nav>

@@ -196,6 +196,7 @@ export type PackedMealDish = {
   readonly badge?: 'Best Seller';
 };
 
+
 export type BreakfastFoodPack = {
   readonly name: string;
   readonly description: string;

@@ -9,7 +9,52 @@ import { ButtonLink } from '../../ui/ButtonLink';
 import { Container } from '../../ui/Container';
 import { SectionHeading } from '../../ui/SectionHeading';
 import { ZoomableImage } from '../../ui/ZoomableImage';
-import { SaveDish } from './MenuDraft';
+import { SaveDish, useMenuDraft, type DraftDish } from './MenuDraft';
+
+function PackedMealChoice({ dish }: { dish: DraftDish }) {
+  const { items, toggle, packedMealQuantities, setPackedMealQuantity } =
+    useMenuDraft();
+  const selected = items.some(
+    (item) => item.id === dish.id && item.service === dish.service,
+  );
+  const quantity = packedMealQuantities[`${dish.service}:${dish.id}`] ?? '';
+
+  if (!selected) return <SaveDish dish={dish} />;
+
+  return (
+    <div className="flex shrink-0 items-center gap-2">
+      <label className="grid gap-1 text-xs font-semibold text-burgundy-900">
+        <span>
+          Quantity <span aria-hidden="true" className="text-red-700">*</span>
+          <span className="sr-only"> (required)</span>
+        </span>
+        <input
+          aria-label={`Quantity for ${dish.name}`}
+          aria-required="true"
+          className="min-h-11 w-24 rounded-lg border border-cream-300 bg-white px-3 text-sm font-normal text-ink-900 placeholder:text-ink-500"
+          inputMode="numeric"
+          onChange={(event) => setPackedMealQuantity(dish, event.target.value)}
+          placeholder="e.g. 20"
+          required
+          type="text"
+          value={quantity}
+        />
+        {!quantity ? (
+          <span className="font-normal text-red-700">Required</span>
+        ) : null}
+      </label>
+      <button
+        aria-label={`Remove ${dish.name}`}
+        aria-pressed="true"
+        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg border border-burgundy-900 bg-burgundy-900 px-3 text-sm font-semibold text-cream-50"
+        onClick={() => toggle(dish)}
+        type="button"
+      >
+        Remove
+      </button>
+    </div>
+  );
+}
 
 function MealMenu({
   name,
@@ -57,7 +102,7 @@ function MealMenu({
                 </span>
               ) : null}
             </div>
-            <SaveDish
+            <PackedMealChoice
               dish={{
                 id: meal.id,
                 name: meal.name,
@@ -98,8 +143,8 @@ export function PackedMealsSection() {
               description="Individually packed breakfast, lunch, and dinner for offices, call center accounts, meetings, seminars, and group events."
             />
             <p className="mt-3 text-sm leading-6 text-ink-700">
-              Save your preferred meals, then share your quantity and delivery
-              location for a quotation.
+              Save your preferred meals and enter the quantity beside each
+              choice, then share your delivery details for a quotation.
             </p>
           </div>
         </div>
