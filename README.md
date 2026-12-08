@@ -33,7 +33,7 @@ The website brings together the information customers usually need before making
 
 ## Website scope
 
-This is an informational marketing website with four public routes: Home (`/`), Menu (`/packages`), Events (`/events`), and About & Contact (`/about-contact`). Visitors can save menu preferences and prepare an event inquiry, copy it, or open an email draft or Facebook. These actions do not send a message or confirm a booking. Only menu preferences are stored locally; personal details remain in memory and clear on refresh. The site has no checkout, payment processing, or submission backend.
+This is an informational marketing website with four main pages and four supporting service pages. The main pages are Home (`/`), Menu (`/packages`), Events (`/events`), and About & Contact (`/about-contact`). The service pages live under `/services/` and link into the original menu. Visitors can save menu preferences and prepare an event inquiry, copy it, or open an email draft or Facebook. These actions do not send a message or confirm a booking. Only menu preferences are stored locally; personal details remain in memory and clear on refresh. The site has no checkout, payment processing, or submission backend.
 
 See [the celebration table redesign handoff](docs/CELEBRATION_TABLE_REDESIGN.md) for the current design, validation evidence, and remaining checks.
 
@@ -76,7 +76,7 @@ npm run build
 npm run preview
 ```
 
-The build uses the existing React Router routes to prerender all four pages into static HTML, then hydrates them in the browser. `src/entry-server.tsx` and `scripts/prerender.mjs` own this step. Vite preview and the existing Vercel rewrites serve each route's HTML for direct visits. JavaScript remains necessary for interactive filtering, lightboxes, and the inquiry builder; contact links and the initial page content remain available without it.
+The build uses the existing React Router routes to prerender all eight indexable pages and the 404 into static HTML, then hydrates them in the browser. `src/entry-server.tsx` and `scripts/prerender.mjs` own this step. Vite preview and the existing Vercel rewrites serve each route's HTML for direct visits. JavaScript remains necessary for interactive filtering, lightboxes, and the inquiry builder; contact links and the initial page content remain available without it.
 
 Run the TypeScript check:
 
@@ -177,7 +177,11 @@ $env:VITE_SITE_URL = 'https://www.example.com'
 npm run build
 ```
 
-In local work, place the value in `.env.local` (which is ignored by Git). On Vercel, the build uses the platform-provided `VERCEL_PROJECT_PRODUCTION_URL` automatically when `VITE_SITE_URL` is absent. Set `VITE_SITE_URL` when an approved custom domain should override the assigned Vercel production domain. Production validation rejects a missing, relative, or non-HTTPS origin. The resolved value supplies canonical URLs, Open Graph URLs, JSON-LD, `robots.txt`, and `sitemap.xml`.
+In local work, place the value in `.env.local` (which is ignored by Git). The build defaults to `https://yhanscatering.online`. Set `VITE_SITE_URL` only to use a different approved HTTPS canonical origin. The build rejects a relative or non-HTTPS origin. The resolved value supplies canonical URLs, Open Graph URLs, JSON-LD, `robots.txt`, and `sitemap.xml`.
+
+## Search and analytics
+
+Run `npm run test:seo` after building. See the [SEO audit](docs/SEO_AUDIT.md), [implementation plan](docs/SEO_IMPLEMENTATION_PLAN.md), and [maintenance guide](docs/SEO_MAINTENANCE.md). The optional GA4 integration stays off until a measurement ID is configured and a visitor opts in.
 
 ## Vercel deployment
 

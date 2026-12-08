@@ -20,3 +20,6 @@ export async function render(url: string) {
     <StaticRouterProvider router={router} context={context} />,
   );
 }
+
+export { INDEXABLE_PATHS } from "./seo/pageMeta";
+export { renderSeoHead } from "./seo/routeMeta";

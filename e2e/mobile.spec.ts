@@ -19,7 +19,7 @@ test('mobile navigation contains keyboard focus and restores it on Escape', asyn
 test('saved menu, uncertain details, errors and clipboard recovery work across routes', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/packages#food-trays');
-  await page.getByRole('button', { name: 'Save Beef Caldereta', exact: true }).click();
+  await page.getByRole('tabpanel', { name: 'Food Trays' }).getByRole('button', { name: 'Save Beef Caldereta', exact: true }).click();
   await page.getByRole('button', { name: /Review menu/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Your menu inquiry' });
   await dialog.getByRole('button', { name: 'Copy Event Details' }).click();

@@ -102,6 +102,7 @@ function readQuantities(): Record<string, string> {
   }
 }
 type ContextValue = {
+  preferencesReady: boolean;
   items: DraftDish[];
   toggle: (dish: DraftDish) => void;
   packedMealQuantities: Record<string, string>;
@@ -120,6 +121,7 @@ const InquiryContext = createContext<ContextValue | null>(null);
 export function useInquiry() {
   return (
     useContext(InquiryContext) ?? {
+      preferencesReady: true,
       items: [],
       toggle: () => {},
       packedMealQuantities: {},
@@ -202,6 +204,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   return (
     <InquiryContext.Provider
       value={{
+        preferencesReady,
         items,
         toggle,
         details,

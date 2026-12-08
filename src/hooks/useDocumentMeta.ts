@@ -1,56 +1,40 @@
 import { useEffect } from 'react';
-
-import { getCanonicalUrl, getRouteMeta } from '../seo/routeMeta';
-import { getRuntimeSiteUrl } from '../config/siteUrl';
-import { INDEXABLE_PATHS } from '../seo/pageMeta';
-
-function upsertMeta(name: string, content: string, property = false) {
-  const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-  let element = document.head.querySelector<HTMLMetaElement>(selector);
-
-  if (!element) {
-    element = document.createElement('meta');
-    if (property) {
-      element.setAttribute('property', name);
-    } else {
-      element.setAttribute('name', name);
-    }
-    element.dataset.siteMeta = 'true';
-    document.head.appendChild(element);
-  }
-
-  element.content = content;
-}
-
-function upsertCanonical(href: string) {
-  let element = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!element) {
-    element = document.createElement('link');
-    element.rel = 'canonical';
-    element.dataset.siteMeta = 'true';
-    document.head.appendChild(element);
-  }
-  element.href = href;
-}
+import { getRouteSeo, metaAttribute, serializeStructuredData } from '../seo/routeMeta';
 
 export function useDocumentMeta(pathname: string) {
   useEffect(() => {
-    const meta = getRouteMeta(pathname);
-    const canonical = getCanonicalUrl(pathname, getRuntimeSiteUrl());
+    const { title, canonical, tags, structuredData } = getRouteSeo(pathname);
+    document.title = title;
 
-    document.title = meta.title;
-    upsertMeta('robots', INDEXABLE_PATHS.includes(pathname) ? 'index, follow' : 'noindex, follow');
-    upsertMeta('description', meta.description);
-    upsertCanonical(canonical);
-    upsertMeta('og:title', meta.title, true);
-    upsertMeta('og:description', meta.description, true);
-    upsertMeta('og:url', canonical, true);
-    upsertMeta('og:type', 'website', true);
-    upsertMeta('og:site_name', "Yhan's Catering Services", true);
-    upsertMeta('og:image', `${getRuntimeSiteUrl()}/og.webp`, true);
-    upsertMeta('twitter:card', 'summary_large_image');
-    upsertMeta('twitter:title', meta.title);
-    upsertMeta('twitter:description', meta.description);
-    upsertMeta('twitter:image', `${getRuntimeSiteUrl()}/og.webp`);
+    for (const element of document.head.querySelectorAll<HTMLMetaElement>('meta[property^="og:"], meta[name^="twitter:"]')) {
+      const name = element.getAttribute('property') ?? element.name;
+      if (!Object.hasOwn(tags, name)) element.remove();
+    }
+    for (const [name, content] of Object.entries(tags)) {
+      const attribute = metaAttribute(name);
+      const element = document.head.querySelector<HTMLMetaElement>('meta[' + attribute + '="' + name + '"]') ?? document.createElement('meta');
+      element.setAttribute(attribute, name);
+      element.content = content;
+      if (!element.isConnected) document.head.appendChild(element);
+    }
+
+    const link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.createElement('link');
+    if (canonical) {
+      link.rel = 'canonical';
+      link.href = canonical;
+      if (!link.isConnected) document.head.appendChild(link);
+    } else {
+      link.remove();
+    }
+
+    const schema = document.getElementById('site-jsonld') ?? document.createElement('script');
+    if (structuredData) {
+      schema.id = 'site-jsonld';
+      schema.setAttribute('type', 'application/ld+json');
+      schema.textContent = serializeStructuredData(structuredData);
+      if (!schema.isConnected) document.head.appendChild(schema);
+    } else {
+      schema.remove();
+    }
   }, [pathname]);
 }

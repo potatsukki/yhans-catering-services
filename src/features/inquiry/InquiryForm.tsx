@@ -1,3 +1,4 @@
+import { trackConversion } from "../analytics/analytics";
 import { useId, useRef, useState } from "react";
 import { FACEBOOK_URL, EMAIL_ADDRESS } from "../../data/business";
 import { ButtonLink } from "../../components/ui/ButtonLink";
@@ -55,6 +56,7 @@ export function InquiryForm() {
     setCopying(true);
     try {
       await navigator.clipboard.writeText(message);
+      trackConversion("inquiry_details_copied");
       setStatus(
         "Event details copied. Open Facebook or your email app and paste them to send. Nothing has been sent yet.",
       );

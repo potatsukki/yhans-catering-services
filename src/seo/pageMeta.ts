@@ -1,53 +1,52 @@
-import type { RouteMeta } from '../types/content.ts';
+import { SERVICE_PAGES, servicePath } from '../data/servicePages.ts';
 
+const brand = "Yhan's Catering Services";
 export const INDEXABLE_ROUTES = [
   {
     pathname: '/',
-    title: "Yhan's Catering Services | Catering in Fairview, Quezon City",
-    description:
-      "Yhan's Catering Services offers catering menu choices, food trays, and event catering in Fairview, Quezon City for birthdays, weddings, corporate events, and family celebrations.",
-    crawlableHeading: 'Catering Services for Events in Fairview, Quezon City',
-    crawlableSummary:
-      "Yhan's Catering Services provides catering menu choices, food trays, and event catering for birthdays, weddings, corporate events, and family celebrations in Fairview, Quezon City, Metro Manila, Philippines.",
+    title: brand + ' | Catering in Fairview, Quezon City',
+    description: 'Yhan’s serves Filipino buffets, food trays, grazing tables and packed meals from Fairview, Quezon City. Plan catering for celebrations and company events.',
+    card: 'home',
+    imageAlt: 'Yhan’s Catering Services logo and a tray of beef kare-kare',
   },
   {
     pathname: '/packages',
-    title: "Catering Menu & Food Trays in Fairview, Quezon City | Yhan's Catering Services",
-    description:
-      "Explore catering menu choices, food trays, packed meals, and grazing tables from Yhan's Catering Services for celebrations and group events in Fairview, Quezon City.",
-    crawlableHeading: 'Catering Menu and Food Trays in Fairview, Quezon City',
-    crawlableSummary:
-      "Explore catering menu choices, food trays, packed meals, and grazing tables from Yhan's Catering Services for celebrations and group events in Fairview, Quezon City.",
+    title: 'Filipino Catering Menu & Food Trays | ' + brand,
+    description: 'Browse Yhan’s Filipino dishes for staffed catering, food trays, grazing tables and packed meals. Save your menu choices and prepare an inquiry.',
+    card: 'menu',
+    imageAlt: 'Yhan’s Catering Services logo beside a serving dish of lumpiang Shanghai',
   },
   {
     pathname: '/about-contact',
-    title: "About & Contact | Yhan's Catering Services in Fairview, Quezon City",
-    description:
-      "Contact Yhan's Catering Services in Fairview, Quezon City for catering menu choices, food trays, event catering, and celebration planning.",
-    crawlableHeading: "Contact Yhan's Catering Services in Fairview, Quezon City",
-    crawlableSummary:
-      "Contact Yhan's Catering Services in Fairview, Quezon City for catering menu choices, food trays, event catering, and celebration planning.",
+    title: 'About & Contact | ' + brand + ' in Fairview',
+    description: 'Meet the Yhan’s Catering team in Fairview, Quezon City. Check operating hours and service areas, and inquire through Facebook, phone or email.',
+    card: 'about',
+    imageAlt: 'Yhan’s Catering Services logo and the catering team behind a buffet',
   },
   {
     pathname: '/events',
-    title: "Event Catering Gallery in Quezon City | Yhan's Catering Services",
-    description:
-      "View birthday, wedding, corporate event, buffet, and family celebration catering setups prepared by Yhan's Catering Services in Quezon City.",
-    crawlableHeading: 'Event Catering Gallery in Quezon City',
-    crawlableSummary:
-      "View birthday, wedding, corporate event, buffet, and family celebration catering setups prepared by Yhan's Catering Services in Quezon City.",
+    title: 'Event Catering Gallery in Quezon City | ' + brand,
+    description: 'See Yhan’s real event photos, from buffet spreads and grazing tables to setups for birthdays, school functions and company gatherings.',
+    card: 'events',
+    imageAlt: 'Yhan’s Catering Services logo and a banquet room set for guests',
   },
-] as const satisfies readonly (RouteMeta & {
-  readonly pathname: string;
-  readonly crawlableHeading: string;
-  readonly crawlableSummary: string;
-})[];
+  ...SERVICE_PAGES.map((service) => ({
+    pathname: servicePath(service.slug),
+    title: service.title + ' | ' + brand,
+    description: service.description,
+    card: service.slug,
+    imageAlt: ({
+      'full-service-catering': 'Yhan’s full-service buffet and catering team',
+      'grazing-tables': 'Yhan’s grazing spread with fruit, savory bites and sweets',
+      'food-trays': 'Yhan’s pancit Canton served in a food tray',
+      'packed-meals': 'Yhan’s boxed meals packed for a group order',
+    })[service.slug],
+  })),
+];
 
 export const INDEXABLE_PATHS = INDEXABLE_ROUTES.map((route) => route.pathname);
+export const SEARCH_ROBOTS = 'index, follow, max-image-preview:large';
 
-export function getPageMeta(pathname: string): RouteMeta {
-  return INDEXABLE_ROUTES.find((route) => route.pathname === pathname) ?? {
-    title: "Page Not Found | Yhan's Catering Services",
-    description: "That page couldn't be found. Explore Yhan's catering menu or return to the home page.",
-  };
+export function getPageMeta(pathname: string) {
+  return INDEXABLE_ROUTES.find((route) => route.pathname === pathname);
 }

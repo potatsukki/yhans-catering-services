@@ -1,51 +1,47 @@
 import { describe, expect, it } from 'vitest';
-
 import { PRODUCTION_SITE_URL } from '../config/siteUrl';
-import { LOCAL_BUSINESS_JSON_LD } from './localBusiness';
 import { INDEXABLE_ROUTES } from './pageMeta';
-import { getCanonicalUrl } from './routeMeta';
+import { getRouteSeo, renderSeoHead } from './routeMeta';
 import { createRobotsTxt, createSitemapXml } from './siteFiles';
 
 describe('SEO configuration', () => {
-  it('uses production canonicals and distinct indexable route metadata', () => {
-    expect(getCanonicalUrl('/')).toBe('https://yhanscatering.online');
-    expect(getCanonicalUrl('/packages')).toBe('https://yhanscatering.online/packages');
-    expect(new Set(INDEXABLE_ROUTES.map((route) => route.title)).size).toBe(INDEXABLE_ROUTES.length);
-    expect(INDEXABLE_ROUTES[0].title).toContain('Fairview, Quezon City');
-    expect(INDEXABLE_ROUTES.flatMap((route) => [route.title, route.description]).join(' ')).not.toMatch(/catering packages/i);
+  it('uses distinct indexable metadata and consistent production canonicals', () => {
+    expect(getRouteSeo('/').canonical).toBe('https://yhanscatering.online/');
+    expect(getRouteSeo('/packages').canonical).toBe('https://yhanscatering.online/packages');
+    for (const field of ['title', 'description', 'card'] as const)
+      expect(new Set(INDEXABLE_ROUTES.map((route) => route[field])).size).toBe(INDEXABLE_ROUTES.length);
+    for (const { pathname } of INDEXABLE_ROUTES) {
+      const seo = getRouteSeo(pathname);
+      expect(seo.tags).toMatchObject({
+        'og:url': seo.canonical,
+        'og:locale': 'en_PH',
+        'og:image:type': 'image/jpeg',
+        'og:image:width': '1200',
+        'og:image:height': '630',
+        'twitter:image': seo.tags['og:image'],
+      });
+      expect(renderSeoHead(pathname)).toContain('rel="canonical"');
+    }
   });
 
-  it('publishes crawlable sitemap and robots output for the public routes', () => {
+  it('lists only canonical pages and keeps the existing robots policy', () => {
     const robots = createRobotsTxt(PRODUCTION_SITE_URL);
+    expect(robots).toBe('User-agent: *\nAllow: /\nSitemap: https://yhanscatering.online/sitemap.xml\n');
     const sitemap = createSitemapXml(PRODUCTION_SITE_URL);
-
-    expect(robots).toContain('Allow: /');
-    expect(robots).toContain('Sitemap: https://yhanscatering.online/sitemap.xml');
-    ['https://yhanscatering.online', 'https://yhanscatering.online/packages', 'https://yhanscatering.online/about-contact', 'https://yhanscatering.online/events'].forEach((url) => {
-      expect(sitemap).toContain(`<loc>${url}</loc>`);
-    });
+    expect(sitemap.match(/<loc>/g)).toHaveLength(8);
+    for (const { pathname } of INDEXABLE_ROUTES)
+      expect(sitemap).toContain('<loc>' + PRODUCTION_SITE_URL + pathname + '</loc>');
+    expect(sitemap).not.toMatch(/404|#|lastmod/);
+    expect(getRouteSeo('/missing')).toMatchObject({ canonical: null, structuredData: null, tags: { robots: 'noindex, follow' } });
   });
 
-  it('describes the confirmed local business and actual services without package claims', () => {
-    expect(LOCAL_BUSINESS_JSON_LD).toMatchObject({
-      '@type': 'LocalBusiness',
-      name: "Yhan's Catering Services",
-      url: 'https://yhanscatering.online',
-      telephone: '+639566755148',
-      address: {
-        streetAddress: 'Block 19 - L 11, Dahlia Extension Street, BIR Village, West Fairview',
-        addressLocality: 'Quezon City',
-        addressRegion: 'Metro Manila',
-        postalCode: '1118',
-        addressCountry: 'PH',
-      },
-    });
-    expect(LOCAL_BUSINESS_JSON_LD.openingHoursSpecification.opens).toBe('08:00');
-    expect(LOCAL_BUSINESS_JSON_LD.openingHoursSpecification.closes).toBe('19:00');
-    expect(LOCAL_BUSINESS_JSON_LD.sameAs).toContain(
-      'https://www.facebook.com/share/1EnpK8EnM1/',
-    );
-    expect(JSON.stringify(LOCAL_BUSINESS_JSON_LD)).toContain('Fairview, Quezon City');
-    expect(JSON.stringify(LOCAL_BUSINESS_JSON_LD)).not.toMatch(/catering packages/i);
+  it('describes verified services and LocalBusiness without prices or ratings', () => {
+    const { structuredData } = getRouteSeo('/services/food-trays');
+    expect(structuredData?.['@graph']).toEqual(expect.arrayContaining([
+      expect.objectContaining({ '@type': 'LocalBusiness', name: "Yhan's Catering Services", telephone: '+639566755148', openingHours: 'Mo-Su 08:00-19:00' }),
+      expect.objectContaining({ '@type': 'Service', name: 'Food trays' }),
+      expect.objectContaining({ '@type': 'BreadcrumbList' }),
+    ]));
+    expect(JSON.stringify(structuredData)).not.toMatch(/₱|price|rating/i);
   });
 });

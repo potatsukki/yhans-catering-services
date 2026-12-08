@@ -6,10 +6,10 @@ import { Icon } from "../../ui/Icon";
 import { ResponsiveImage } from "../../ui/ResponsiveImage";
 
 const serviceLinks = {
-  "full-catering": "/packages#regular-packages",
-  "grazing-tables": "/packages#grazing-table",
-  "food-trays": "/packages#food-trays",
-  "packed-meals": "/packages#packed-meals",
+  "full-catering": "/services/full-service-catering",
+  "grazing-tables": "/services/grazing-tables",
+  "food-trays": "/services/food-trays",
+  "packed-meals": "/services/packed-meals",
 } as const;
 
 export function ServicesGrid() {

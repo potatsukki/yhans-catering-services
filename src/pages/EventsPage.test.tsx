@@ -21,12 +21,12 @@ describe('EventsPage', () => {
     renderEvents();
     const select = screen.getByLabelText('Explore by category');
     await user.click(select);
-    await user.click(screen.getByRole('option', { name: 'Birthdays', exact: true }));
+    await user.click(screen.getByRole('option', { name: 'Birthdays' }));
     const cards = screen.getByTestId('events-gallery-grid').querySelectorAll('article');
     expect(cards.length).toBeGreaterThan(0);
     cards.forEach(card => expect(card).toHaveTextContent('Birthdays'));
     await user.click(select);
-    await user.click(screen.getByRole('option', { name: 'All photos', exact: true }));
+    await user.click(screen.getByRole('option', { name: 'All photos' }));
     expect(screen.getByText('Showing 6 of 37 photos')).toBeInTheDocument();
   });
   it('supports adjacent photos, keyboard dismissal and restored focus', async () => {

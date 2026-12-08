@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import {
   CATERING_EVENTS,
+  type AvailableCateringEvent,
   EVENT_GALLERY_CATEGORIES,
 } from "../../../data/events";
 import { Container } from "../../ui/Container";
@@ -10,7 +11,7 @@ import { SectionHeading } from "../../ui/SectionHeading";
 import { Select } from "../../ui/Select";
 
 const events = CATERING_EVENTS.filter(
-  (event) => event.photoStatus === "available",
+  (event): event is AvailableCateringEvent => event.photoStatus === "available",
 );
 const categories = EVENT_GALLERY_CATEGORIES.filter((category) =>
   events.some((event) => event.category === category.id),

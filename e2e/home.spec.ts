@@ -20,6 +20,8 @@ test('mobile sections remain readable without mandatory horizontal rails', async
     expect(await page.getByTestId(id).evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
   await page.getByRole('link', { name: 'Food Trays', exact: true }).click();
+  await expect(page).toHaveURL(/services\/food-trays$/);
+  await page.getByRole('link', { name: 'Browse the food tray menu' }).click();
   await expect(page.getByRole('tab', { name: 'Food Trays', selected: true })).toBeVisible();
 });
 test('native scroll and reduced motion keep essential content visible', async ({ page }) => {

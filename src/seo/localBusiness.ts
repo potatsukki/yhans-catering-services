@@ -1,59 +1,86 @@
-import { BUSINESS, FACEBOOK_URL } from '../data/business';
-import { getRuntimeSiteUrl } from '../config/siteUrl';
+import { BUSINESS, CONTACT_LINKS, EMAIL_ADDRESS, LOCATION_DETAILS } from '../data/business';
+import { SERVICE_PAGES, servicePath } from '../data/servicePages';
 
-export const LOCAL_BUSINESS_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${getRuntimeSiteUrl()}/#localbusiness`,
-  name: BUSINESS.name,
-  url: getRuntimeSiteUrl(),
-  telephone: '+639566755148',
-  description:
-    "Yhan's Catering Services provides catering menu choices, food trays, and event catering for birthdays, weddings, corporate events, and family celebrations in Fairview, Quezon City.",
-  image: `${getRuntimeSiteUrl()}/og.webp`,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Block 19 - L 11, Dahlia Extension Street, BIR Village, West Fairview',
-    addressLocality: 'Quezon City',
-    addressRegion: 'Metro Manila',
-    postalCode: '1118',
-    addressCountry: 'PH',
-  },
-  areaServed: [
-    { '@type': 'Place', name: 'Fairview, Quezon City' },
-    { '@type': 'City', name: 'Quezon City' },
-  ],
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
+export function getStructuredData(siteUrl: string, pathname: string, title: string, description: string, image: string) {
+  const businessId = siteUrl + '/#localbusiness';
+  const websiteId = siteUrl + '/#website';
+  const url = siteUrl + pathname;
+  const service = SERVICE_PAGES.find(({ slug }) => servicePath(slug) === pathname);
+  const logo = { '@type': 'ImageObject', url: siteUrl + '/brand-logo.png', width: 600, height: 200 };
+  const page = {
+    '@type': 'WebPage',
+    '@id': url + '#webpage',
+    url,
+    name: title,
+    description,
+    inLanguage: 'en-PH',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': service ? url + '#service' : businessId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+    ...(service ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        '@id': businessId,
+        name: BUSINESS.name,
+        url: siteUrl + '/',
+        logo,
+        image: siteUrl + '/social/home.jpg',
+        telephone: CONTACT_LINKS[2].href.slice(4),
+        email: EMAIL_ADDRESS,
+        foundingDate: String(BUSINESS.established),
+        description: 'Filipino event catering, grazing tables, food trays and packed meals from Fairview, Quezon City.',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: LOCATION_DETAILS.addressLines.slice(0, 2).join(', '),
+          addressLocality: 'Quezon City',
+          addressRegion: 'Metro Manila',
+          postalCode: '1118',
+          addressCountry: 'PH',
+        },
+        areaServed: ['Quezon City', 'Caloocan', 'Manila'].map((name) => ({ '@type': 'City', name })),
+        openingHours: 'Mo-Su 08:00-19:00',
+        sameAs: ['https://www.facebook.com/yhanscateringserviceofficial'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Yhan’s catering services',
+          itemListElement: SERVICE_PAGES.map(({ slug }) => ({
+            '@type': 'Offer',
+            itemOffered: { '@id': siteUrl + servicePath(slug) + '#service' },
+          })),
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        url: siteUrl + '/',
+        name: BUSINESS.name,
+        inLanguage: 'en-PH',
+        publisher: { '@id': businessId },
+      },
+      page,
+      ...(service ? [{
+        '@type': 'Service',
+        '@id': url + '#service',
+        url,
+        name: service.name,
+        serviceType: service.name,
+        description: service.description,
+        provider: { '@id': businessId },
+        areaServed: ['Quezon City', 'Caloocan', 'Manila'],
+      }, {
+        '@type': 'BreadcrumbList',
+        '@id': url + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+          { '@type': 'ListItem', position: 2, name: 'Menu', item: siteUrl + '/packages' },
+          { '@type': 'ListItem', position: 3, name: service.name, item: url },
+        ],
+      }] : []),
     ],
-    opens: '08:00',
-    closes: '19:00',
-  },
-  sameAs: [FACEBOOK_URL],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Catering Services',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Event Catering Services' },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Catering Menu Choices' },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Food Trays' },
-      },
-    ],
-  },
-} as const;
+  };
+}

@@ -203,7 +203,7 @@ describe('PackagesPage', () => {
     expect(within(foodTrays).queryByText('Good for at least 25 guests')).not.toBeInTheDocument();
     ['Beef', 'Pork', 'Chicken', 'Vegetables', 'Pasta & Noodles', 'Fish & Seafood', 'Desserts'].forEach((category) => {
       expect(
-        within(foodTrays).getByRole('heading', { name: category, exact: true }),
+        within(foodTrays).getByRole('heading', { name: category, level: 3 }),
       ).toBeInTheDocument();
     });
     expect(within(foodTrays).getAllByText('4 dishes')).toHaveLength(2);

@@ -15,7 +15,7 @@ function escapeXml(value: string): string {
 
 export function createSitemapXml(siteUrl: string): string {
   const urls = INDEXABLE_PATHS.map(
-    (path) => `  <url><loc>${escapeXml(`${siteUrl}${path === '/' ? '' : path}`)}</loc></url>`,
+    (path) => `  <url><loc>${escapeXml(`${siteUrl}${path}`)}</loc></url>`,
   ).join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

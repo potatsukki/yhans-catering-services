@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { trackConversion } from "../../../features/analytics/analytics";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import {
@@ -14,7 +15,7 @@ export const CATERING_CATEGORY_COUNT = MENU_CATEGORIES.length;
 export const useMenuDraft = useInquiry;
 
 export function SaveDish({ dish }: { dish: DraftDish }) {
-  const { items, toggle } = useInquiry();
+  const { items, toggle, preferencesReady } = useInquiry();
   const selected = items.some(
     (item) => item.id === dish.id && item.service === dish.service,
   );
@@ -22,13 +23,17 @@ export function SaveDish({ dish }: { dish: DraftDish }) {
     <button
       aria-label={(selected ? "Remove " : "Save ") + dish.name}
       aria-pressed={selected}
+      disabled={!preferencesReady}
       className={
         "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border px-3 transition-colors text-sm font-semibold " +
         (selected
           ? "border-burgundy-900 bg-burgundy-900 text-cream-50"
           : "border-ink-500 bg-cream-50 text-burgundy-900 hover:border-burgundy-900")
       }
-      onClick={() => toggle(dish)}
+      onClick={() => {
+        toggle(dish);
+        if (!selected) trackConversion("menu_item_saved");
+      }}
       type="button"
     >
       <Icon name={selected ? "check" : "plus"} size={15} />
@@ -53,8 +58,9 @@ function DraftReview() {
       "--draft-bar-height",
       showBar ? "96px" : "0px",
     );
-    return () =>
+    return () => {
       document.documentElement.style.removeProperty("--draft-bar-height");
+    };
   }, [showBar]);
   useEffect(() => {
     if (!open) return;
@@ -108,7 +114,10 @@ function DraftReview() {
             <button
               className="inquiry-submit"
               ref={reviewRef}
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setOpen(true);
+                trackConversion("menu_review_open");
+              }}
               type="button"
             >
               Review menu <span aria-hidden="true">→</span>

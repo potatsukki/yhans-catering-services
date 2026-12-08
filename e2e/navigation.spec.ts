@@ -5,7 +5,7 @@ test.describe('shared navigation', () => {
     const errors:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.setViewportSize({width:1440,height:900});
-    for(const [route,title] of [['/','Catering & food trays'],['/packages','The menu'],['/events','Events catered by Yhan’s'],['/about-contact','Meet Yhan’s Catering']]) {
+    for(const [route,title] of [['/','Catering & food trays'],['/packages','Filipino catering menu'],['/events','Events catered by Yhan’s'],['/about-contact','Meet Yhan’s Catering']]) {
       await page.goto(route);
       await expect(page.getByRole('heading',{level:1})).toHaveAccessibleName(title);
       await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
@@ -19,7 +19,7 @@ test.describe('shared navigation', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, follow');
     await page.getByRole('link',{name:'Explore the Menu',exact:true}).click();
     await expect(page).toHaveURL(/\/packages$/);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index, follow');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index, follow, max-image-preview:large');
   });
   test('direct links preserve browser back and forward', async ({page}) => {
     await page.setViewportSize({width:1440,height:900});

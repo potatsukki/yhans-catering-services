@@ -32,7 +32,7 @@ describe('Catering catalog', () => {
     const user = userEvent.setup();
     renderCatalog();
     await user.click(screen.getByRole('combobox', { name: 'Category' }));
-    await user.click(screen.getByRole('option', { name: 'Beef', exact: true }));
+    await user.click(screen.getByRole('option', { name: 'Beef' }));
     expect(
       screen.getByTestId('custom-menu-categories').querySelectorAll('article'),
     ).toHaveLength(4);
@@ -62,7 +62,7 @@ describe('Catering catalog', () => {
     expect(within(dialog).getByRole('link', { name: 'Open Email Draft' }).getAttribute('href')).toMatch(/^mailto:marianne03natanawan@gmail.com/);
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.getByRole('button', { name: /Review menu/ })).toHaveFocus());
-    expect(JSON.parse(localStorage.getItem('yhans-menu-draft-v1'))).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem('yhans-menu-draft-v1') ?? 'null')).toHaveLength(1);
   });
   it('recovers from invalid saved data', () => {
     localStorage.setItem('yhans-menu-draft-v1', 'broken-json');

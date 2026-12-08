@@ -7,6 +7,7 @@ export type ResponsiveImageProps = Omit<
   'src' | 'alt' | 'width' | 'height' | 'loading' | 'onError'
 > & {
   readonly asset?: ImageAsset;
+  readonly avifSrcSet?: string;
   readonly src?: string;
   readonly alt?: string;
   readonly width?: number;
@@ -20,6 +21,7 @@ export type ResponsiveImageProps = Omit<
 
 export function ResponsiveImage({
   asset,
+  avifSrcSet,
   src,
   alt,
   width,
@@ -54,8 +56,7 @@ export function ResponsiveImage({
     onError?.(event);
   };
 
-  return (
-    <span className={`relative block h-full w-full overflow-hidden ${!isLoaded ? 'image-skeleton' : ''}`}>
+  const image = (
       <img
         {...props}
         ref={imageRef}
@@ -76,6 +77,15 @@ export function ResponsiveImage({
         sizes={props.sizes ?? (asset?.srcSet ? '(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 400px' : undefined)}
         width={sourceWidth}
       />
+  );
+  return (
+    <span className={`relative block h-full w-full overflow-hidden ${!isLoaded ? 'image-skeleton' : ''}`}>
+      {avifSrcSet && !hasError ? (
+        <picture>
+          <source type="image/avif" srcSet={avifSrcSet} sizes={props.sizes} />
+          {image}
+        </picture>
+      ) : image}
     </span>
   );
 }

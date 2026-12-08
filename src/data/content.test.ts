@@ -5,12 +5,19 @@ import { BOOKING_POLICY_NOTE, BOOKING_STEPS } from './booking';
 import {
   BREAKFAST_FOOD_PACK,
   FOOD_TRAY,
-  FOOD_TRAY_CATEGORIES,
+  FOOD_TRAY_CATEGORIES as trayCategories,
+  type FoodTrayCategory,
   GRAZING_TABLE_OFFER,
-  LUNCH_DINNER_PACKED_MEALS,
-  MENU_CATEGORIES,
+  LUNCH_DINNER_PACKED_MEALS as lunchDinnerMeals,
+  type PackedMealDish,
+  MENU_CATEGORIES as menuCategories,
+  type MenuCategory,
   REGULAR_SHARED_INCLUSIONS,
 } from './packages';
+
+const FOOD_TRAY_CATEGORIES: readonly FoodTrayCategory[] = trayCategories;
+const MENU_CATEGORIES: readonly MenuCategory[] = menuCategories;
+const LUNCH_DINNER_PACKED_MEALS: readonly PackedMealDish[] = lunchDinnerMeals;
 
 describe('confirmed catering content', () => {
   it('keeps the customizable catering menu complete and free of fixed package prices', () => {

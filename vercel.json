@@ -2,12 +2,17 @@
   "redirects": [
     { "source": "/packages/", "destination": "/packages", "permanent": true },
     { "source": "/about-contact/", "destination": "/about-contact", "permanent": true },
-    { "source": "/events/", "destination": "/events", "permanent": true }
+    { "source": "/events/", "destination": "/events", "permanent": true },
+    { "source": "/services/:service(full-service-catering|grazing-tables|food-trays|packed-meals)/", "destination": "/services/:service", "permanent": true }
   ],
   "rewrites": [
     { "source": "/packages", "destination": "/packages/index.html" },
     { "source": "/about-contact", "destination": "/about-contact/index.html" },
     { "source": "/events", "destination": "/events/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/services/:service(full-service-catering|grazing-tables|food-trays|packed-meals)", "destination": "/services/:service/index.html" }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/social/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }] }
   ]
 }

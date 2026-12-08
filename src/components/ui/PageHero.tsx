@@ -11,6 +11,7 @@ type PageHeroProps = {
   readonly description: string;
   readonly children?: ReactNode;
   readonly image?: ImageAsset;
+  readonly avifSrcSet?: string;
 };
 
 export function PageHero({
@@ -18,6 +19,7 @@ export function PageHero({
   title,
   description,
   children,
+  avifSrcSet,
   image = SUPPLIED_EVENT_PHOTOS[7],
 }: PageHeroProps) {
   return (
@@ -37,9 +39,10 @@ export function PageHero({
         <div className="page-intro-photo" data-reveal-image>
           <ResponsiveImage
             asset={image}
+            avifSrcSet={avifSrcSet}
             className="h-full"
             eager
-            sizes="(max-width: 639px) 100vw, 40vw"
+            sizes="(max-width: 767px) 100vw, 45vw"
           />
         </div>
       </Container>

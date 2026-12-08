@@ -42,6 +42,12 @@
   max-width: 11ch;
 }
 .banquet-hero-copy h1 em { display: block; padding-bottom: .08em; color: var(--banquet-brass); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .banquet-hero-photo img { animation: banquet-photo-in 850ms cubic-bezier(.2,.65,.35,1); }
+  .banquet-hero-copy h1 em { animation: banquet-title-in 650ms cubic-bezier(.2,.65,.35,1) 120ms both; }
+}
+@keyframes banquet-photo-in { from { transform: scale(1.065); } }
+@keyframes banquet-title-in { from { transform: translateY(9px); } }
 .banquet-hero-description { max-width: 21rem; font-size: clamp(.95rem,1.4vw,1.12rem); line-height: 1.55; }
 .banquet-hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
 .banquet-hero-actions a { min-height: 3.25rem; }

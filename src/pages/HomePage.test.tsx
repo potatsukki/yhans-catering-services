@@ -14,8 +14,8 @@ describe('HomePage', () => {
     expect(within(hero).getByRole('link', { name: 'Explore catering menus' })).toHaveAttribute('href', '/packages#regular-packages');
     expect(within(hero).getByRole('link', { name: 'Browse food trays' })).toHaveAttribute('href', '/packages#food-trays');
     expect(screen.getByRole('link', { name: 'View All Events' })).toHaveAttribute('href', '/events');
-    expect(screen.getByRole('link', { name: 'Full Catering' })).toHaveAttribute('href', '/packages#regular-packages');
-    expect(screen.getByRole('link', { name: 'Food Trays' })).toHaveAttribute('href', '/packages#food-trays');
+    expect(screen.getByRole('link', { name: 'Full Catering' })).toHaveAttribute('href', '/services/full-service-catering');
+    expect(screen.getByRole('link', { name: 'Food Trays' })).toHaveAttribute('href', '/services/food-trays');
   });
   it('retains approved feedback and distinguishes inquiry from a reserved date', () => {
     renderHome();

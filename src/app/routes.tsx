@@ -1,4 +1,5 @@
 import type { RouteObject } from "react-router-dom";
+import { SERVICE_PAGES, servicePath } from "../data/servicePages";
 import { SiteLayout } from "../components/layout/SiteLayout";
 import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
@@ -30,6 +31,10 @@ export const routes: RouteObject[] = [
           Component: (await import("../pages/EventsPage")).EventsPage,
         }),
       },
+      ...SERVICE_PAGES.map(({ slug }) => ({
+        path: servicePath(slug),
+        lazy: async () => ({ Component: (await import("../pages/ServicePage")).ServicePage }),
+      })),
       { path: "*", element: <NotFoundPage /> },
     ],
   },

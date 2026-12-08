@@ -77,7 +77,7 @@ const ORDERED_SUPPLIED_CATERING_EVENTS = [...SUPPLIED_CATERING_EVENTS].sort((fir
   return firstRank - secondRank;
 });
 
-export const CATERING_EVENTS = [
+export const CATERING_EVENTS: readonly CateringEvent[] = [
   ...ORDERED_SUPPLIED_CATERING_EVENTS,
   {
     id: 'christmas-dinner-celebration',

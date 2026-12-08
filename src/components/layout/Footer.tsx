@@ -1,3 +1,4 @@
+import { AnalyticsPreference } from '../../features/analytics/AnalyticsPreference';
 import { Link } from 'react-router-dom';
 import {
   BUSINESS,
@@ -99,6 +100,7 @@ export function Footer() {
       </Container>
       <div className="bg-burgundy-950 px-4 py-4 text-center text-xs leading-5 text-cream-100">
         © {new Date().getFullYear()} {BUSINESS.name}. All Rights Reserved.
+        <AnalyticsPreference />
       </div>
     </footer>
   );

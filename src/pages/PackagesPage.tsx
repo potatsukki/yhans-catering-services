@@ -9,6 +9,8 @@ import { MENU_TABS, MenuNavigation, menuTabFromHash, type MenuTabId } from '../c
 import { PackagesHero } from '../components/sections/packages/PackagesHero';
 import { RegularPackagesSection } from '../components/sections/packages/RegularPackagesSection';
 import { ButtonLink } from '../components/ui/ButtonLink';
+import { SERVICE_PAGES, servicePath } from '../data/servicePages';
+import { SectionLink } from '../components/ui/SectionLink';
 import { Container } from '../components/ui/Container';
 import { CtaBand } from '../components/ui/CtaBand';
 import { FACEBOOK_CTA } from '../data/navigation';
@@ -36,7 +38,7 @@ export function PackagesPage() {
     <>
       <PackagesHero />
       <Container className="menu-browse">
-        <MenuNavigation activeId={activeId} onSelect={selectTab} />
+        <MenuNavigation activeId={activeId} interactive={interactive} onSelect={selectTab} />
         <div className="menu-browse-content">
           {MENU_TABS.map(({ id }) => (
             <div aria-labelledby={`menu-tab-${id}`} hidden={activeId !== id} id={`menu-panel-${id}`} key={id} role="tabpanel" tabIndex={0}>
@@ -52,6 +54,12 @@ export function PackagesPage() {
             </div>
           ))}
         </div>
+      </Container>
+      <Container as="section" className="border-t border-cream-300 py-8" aria-labelledby="service-options-title">
+        <h2 id="service-options-title" className="font-display text-3xl font-semibold text-burgundy-900">Compare catering services</h2>
+        <ul className="mt-2 flex flex-wrap gap-x-6">
+          {SERVICE_PAGES.map(({ slug, name }) => <li key={slug}><SectionLink href={servicePath(slug)}>{name}</SectionLink></li>)}
+        </ul>
       </Container>
       <CtaBand
         actions={

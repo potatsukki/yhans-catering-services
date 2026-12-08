@@ -17,10 +17,11 @@ export function menuTabFromHash(hash: string): MenuTabId {
 
 type MenuNavigationProps = {
   readonly activeId: MenuTabId;
+  readonly interactive: boolean;
   readonly onSelect: (id: MenuTabId) => void;
 };
 
-export function MenuNavigation({ activeId, onSelect }: MenuNavigationProps) {
+export function MenuNavigation({ activeId, interactive, onSelect }: MenuNavigationProps) {
   const buttons = useRef(new Map<MenuTabId, HTMLButtonElement>());
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -57,6 +58,7 @@ export function MenuNavigation({ activeId, onSelect }: MenuNavigationProps) {
           <button
             aria-controls={'menu-panel-' + id}
             aria-selected={activeId === id}
+            disabled={!interactive}
             className="menu-tab"
             id={'menu-tab-' + id}
             key={id}

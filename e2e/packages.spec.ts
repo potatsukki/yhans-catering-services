@@ -64,8 +64,8 @@ test.describe('Menu page', () => {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/packages');
-    await expect(page).toHaveTitle("Catering Menu & Food Trays in Fairview, Quezon City | Yhan's Catering Services");
-    await expect(page.getByRole('heading', { level: 1, name: 'The menu' })).toBeVisible();
+    await expect(page).toHaveTitle("Filipino Catering Menu & Food Trays | Yhan's Catering Services");
+    await expect(page.getByRole('heading', { level: 1, name: 'Filipino catering menu' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Catering menu', exact: true })).toBeVisible();
     await page.getByRole('tab', { name: 'Grazing Table', exact: true }).click();
     const grazingTable = page.getByRole('region', { name: 'Grazing Table' });
