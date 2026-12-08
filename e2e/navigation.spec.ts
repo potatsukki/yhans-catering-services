@@ -5,7 +5,7 @@ test.describe('shared navigation', () => {
     const errors:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.setViewportSize({width:1440,height:900});
-    for(const [route,title] of [['/','Good food. Beautiful celebrations.'],['/packages','A menu for your kind of gathering.'],['/events','Around the celebration table.'],['/about-contact','Good food. Personal care.']]) {
+    for(const [route,title] of [['/','Catering & food trays'],['/packages','The menu'],['/events','Events catered by Yhan’s'],['/about-contact','Meet Yhan’s Catering']]) {
       await page.goto(route);
       await expect(page.getByRole('heading',{level:1})).toHaveAccessibleName(title);
       await expect(page.getByRole('heading',{level:1})).toHaveCount(1);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
-import { Container } from '../../ui/Container';
+import { Icon } from '../../ui/Icon';
 
 export const MENU_TABS = [
   { id: 'regular-packages', label: 'Catering' },
@@ -22,28 +22,23 @@ type MenuNavigationProps = {
 
 export function MenuNavigation({ activeId, onSelect }: MenuNavigationProps) {
   const buttons = useRef(new Map<MenuTabId, HTMLButtonElement>());
-  const railRef = useRef<HTMLDivElement>(null);
-
+  const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const revealActiveTab = () => {
-      const rail = railRef.current;
-      const button = buttons.current.get(activeId);
-      if (!rail || !button) return;
-      const railBounds = rail.getBoundingClientRect();
-      const buttonBounds = button.getBoundingClientRect();
-      const offset = buttonBounds.left < railBounds.left
-        ? buttonBounds.left - railBounds.left
-        : Math.max(0, buttonBounds.right - railBounds.right);
-      if (offset !== 0) rail.scrollTo({ left: rail.scrollLeft + offset, behavior: 'instant' });
-    };
-    revealActiveTab();
-    window.addEventListener('resize', revealActiveTab);
-    return () => window.removeEventListener('resize', revealActiveTab);
+    const container = rail.current;
+    const active = buttons.current.get(activeId);
+    if (!container || !active || container.scrollWidth <= container.clientWidth) return;
+    const tab = active.getBoundingClientRect();
+    const view = container.getBoundingClientRect();
+    if (tab.left < view.left) container.scrollLeft += tab.left - view.left;
+    if (tab.right > view.right) container.scrollLeft += tab.right - view.right;
   }, [activeId]);
+
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number;
     switch (event.key) {
+      case 'ArrowDown':
       case 'ArrowRight': nextIndex = (index + 1) % MENU_TABS.length; break;
+      case 'ArrowUp':
       case 'ArrowLeft': nextIndex = (index - 1 + MENU_TABS.length) % MENU_TABS.length; break;
       case 'Home': nextIndex = 0; break;
       case 'End': nextIndex = MENU_TABS.length - 1; break;
@@ -52,32 +47,31 @@ export function MenuNavigation({ activeId, onSelect }: MenuNavigationProps) {
     event.preventDefault();
     const id = MENU_TABS[nextIndex].id;
     onSelect(id);
-    buttons.current.get(id)?.focus();
+    buttons.current.get(id)?.focus({ preventScroll: true });
   };
 
   return (
-    <div className="sticky top-20 z-20 border-y border-cream-300 bg-cream-50" data-menu-navigation>
-      <Container>
-        <div aria-label="Menu categories" className="horizontal-card-scroller flex gap-1 overflow-x-auto overscroll-x-contain py-1.5 sm:gap-x-4 sm:py-2" ref={railRef} role="tablist">
-          {MENU_TABS.map(({ id, label }, index) => (
-            <button
-              aria-controls={'menu-panel-' + id}
-              aria-selected={activeId === id}
-              className={'menu-tab flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md px-3 py-2 !text-[0.8125rem] font-semibold leading-tight sm:!text-sm ' + (activeId === id ? 'bg-burgundy-900 text-cream-50' : 'text-ink-700 hover:bg-cream-200 hover:text-burgundy-900')}
-              id={'menu-tab-' + id}
-              key={id}
-              onClick={() => onSelect(id)}
-              onKeyDown={(event) => handleKeyDown(event, index)}
-              ref={(element) => { if (element) buttons.current.set(id, element); else buttons.current.delete(id); }}
-              role="tab"
-              tabIndex={activeId === id ? 0 : -1}
-              type="button"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </Container>
+    <div className="menu-service-navigation" data-menu-navigation>
+      <div aria-label="Menu categories" className="menu-service-tabs horizontal-card-scroller" ref={rail} role="tablist">
+        {MENU_TABS.map(({ id, label }, index) => (
+          <button
+            aria-controls={'menu-panel-' + id}
+            aria-selected={activeId === id}
+            className="menu-tab"
+            id={'menu-tab-' + id}
+            key={id}
+            onClick={() => onSelect(id)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
+            ref={(element) => { if (element) buttons.current.set(id, element); else buttons.current.delete(id); }}
+            role="tab"
+            tabIndex={activeId === id ? 0 : -1}
+            type="button"
+          >
+            <span>{label}</span>
+            <Icon name="arrowRight" size={16} />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

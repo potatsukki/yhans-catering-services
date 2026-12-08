@@ -1,9 +1,4 @@
 import { EMAIL_ADDRESS } from "../../data/business";
-import {
-  REGULAR_PRICE_PER_GUEST_PHP,
-  GRAZING_TABLE_OFFER,
-} from "../../data/packages";
-import { formatPhp } from "../../components/ui/Price";
 import type { DraftDish, InquiryDetails } from "./InquiryContext";
 
 export function manilaToday(now = new Date()): string {
@@ -57,16 +52,8 @@ export function buildInquiry(
   grazing: boolean,
   quantities: Record<string, string>,
 ): string {
-  const hasCatering =
-    grazing ||
-    items.some((item) => item.service === "Catering") ||
-    ["Full Catering", "Catering + Grazing Table"].includes(details.offering);
   const withGrazing =
     grazing || details.offering === "Catering + Grazing Table";
-  const rate = withGrazing
-    ? GRAZING_TABLE_OFFER.pricePerGuestPhp
-    : REGULAR_PRICE_PER_GUEST_PHP;
-  const guests = Number(details.guests);
   return [
     "Hi Yhan’s! I’d like to discuss my event and request a quotation.",
     "",
@@ -90,18 +77,6 @@ export function buildInquiry(
         ]
       : []),
     ...(withGrazing ? ["Regular Catering + Grazing Table requested.", ""] : []),
-    ...(hasCatering
-      ? [
-          `Published catering rate: ${formatPhp(rate)} per guest.`,
-          ...(Number.isInteger(guests) && guests >= 50 && guests <= 600
-            ? [
-                `Base catering estimate: ${formatPhp(guests * rate)} (${guests} × ${formatPhp(rate)}).`,
-              ]
-            : []),
-          "Final quotation, travel, substitutions, and other arrangements are confirmed directly.",
-          "",
-        ]
-      : []),
     ...(details.notes.trim() ? [`Notes: ${details.notes.trim()}`, ""] : []),
     "Please confirm availability and the next steps. This is an inquiry, not a confirmed booking.",
   ].join("\n");

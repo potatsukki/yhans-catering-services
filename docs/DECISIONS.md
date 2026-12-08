@@ -310,3 +310,17 @@
 - Address, hours, coordinates, map URLs, visit note, food-tasting wording, Facebook URL, and call action are centralized in `LOCATION_DETAILS`.
 - Food tasting is presented only as a complimentary request for selected items, subject to availability. Marianne P. Natanawan arranges and confirms the final schedule; visitors cannot choose or reserve a tasting date or time.
 - The duplicate Footer `Request a Quote` link is removed because it points to the same Facebook destination as existing inquiry actions.
+
+## D-044 — Food-first homepage and Facebook inquiries
+
+The December 8 refresh keeps Events as the fourth public page and keeps the client-side inquiry helper. The homepage features the existing beef kare-kare photo, with catering menus first and food trays second. The image settles once through CSS and respects reduced motion. The inquiry helper prioritizes copying the details and sending them through Facebook, with email as a secondary option.
+
+## D-045 — Layout redesign
+
+The redesign gives the home page an edge-to-edge food photograph and places the featured dish before the copy on phones. The Menu shows all five service tabs at once and uses dish rows on phones. The Events and About pages use their own photography and links to the gallery and inquiry.
+
+## D-046 — Banquet photography and private quotations
+
+The site uses a full-width photograph of Yhan’s beef kare-kare, forest ink, warm paper, and brass accents. The existing catering photographs also supply the menu and event imagery. GSAP settles the homepage photograph once and honors reduced motion. The menu uses a service sidebar on desktop and five visible tabs on phones. Native scrolling serves both layouts.
+
+The owner requires every price to stay private. The website and inquiry helper omit rates, example totals, and estimates. Customers can ask Yhan’s for a quotation directly.

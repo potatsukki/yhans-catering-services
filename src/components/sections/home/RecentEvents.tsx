@@ -12,9 +12,8 @@ export function RecentEvents() {
       <Container>
         <div className="section-topline">
           <div>
-            <p className="eyebrow">The moments around the meal</p>
             <h2 className="editorial-heading" id="recent-events-title">
-              A place to <em>celebrate.</em>
+              Around <em>the table.</em>
             </h2>
           </div>
           <SectionLink href="/events">View All Events</SectionLink>

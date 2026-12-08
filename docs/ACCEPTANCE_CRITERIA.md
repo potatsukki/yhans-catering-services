@@ -23,15 +23,11 @@
 - [ ] Payment methods show Cash, Bank Transfer, and GCash.
 - [ ] DTI and BIR registration is stated without exposing registration numbers.
 - [ ] Guest capacity is shown as 50–600.
-- [ ] All three regular packages show ₱30,000 and good for 50 guests.
-- [ ] Regular packages are not described as ₱600 per head.
-- [ ] No unconfirmed additional-head price is displayed.
-- [ ] All four grazing packages show ₱1,000 per guest and minimum 50 guests.
+- [ ] Do not publish prices, per-guest rates, sample totals, or monetary estimates on any page, in structured data, or in messages prepared by the inquiry helper. Yhan’s provides quotations directly.
+- [ ] The grazing option states the minimum of 50 guests.
 - [ ] Grazing package menus match the content source exactly.
-- [ ] Food-pack pricing is ₱250–₱300 per pack.
-- [ ] No food-tray price is invented.
 - [ ] Cancellation and rescheduling rules are described as contract-based.
-- [ ] The 70% down payment and final payment three days before the event are shown correctly.
+- [ ] The site refers visitors to the signed contract for the down payment and states that the final payment is due three days before the event.
 - [ ] No fake customer names, testimonials, or ratings are published.
 
 ## Home page
@@ -50,14 +46,12 @@
 - [ ] Regular packages are presented first.
 - [ ] Confirmed regular inclusions are clearly grouped.
 - [ ] Serving staff is not listed as confirmed unless later approved.
-- [ ] Grazing package pricing and minimum are prominent.
+- [ ] The grazing minimum is easy to find.
 - [ ] Grazing inclusions are readable on mobile.
 - [ ] Packed meals show breakfast, lunch, and dinner availability.
 - [ ] Breakfast and lunch examples match the source content.
 - [ ] Food-tray section asks users to request the current menu.
 - [ ] Additional services are labeled as partner-arranged.
-- [ ] No partner pricing is invented.
-- [ ] Optional grazing estimator calculates `guests × 1000`.
 
 ## About & Contact page
 
@@ -76,7 +70,7 @@
 - [ ] Header navigation works with keyboard and touch.
 - [ ] All buttons are comfortably tappable.
 - [ ] Package cards stack cleanly.
-- [ ] Prices and package labels remain readable.
+- [ ] Package labels remain readable.
 - [ ] Footer columns stack without overlap.
 - [ ] Large decorative elements do not cover content.
 - [ ] Images retain correct aspect ratio.
@@ -100,8 +94,8 @@
 
 - [ ] Vitest is configured with jsdom.
 - [ ] React Testing Library is configured.
-- [ ] Content-data tests protect prices, capacities, and package lists.
-- [ ] Guest estimator unit tests cover minimum, normal, and maximum values.
+- [ ] Content-data tests verify capacities and package lists.
+- [ ] Inquiry tests confirm that generated messages contain no prices.
 - [ ] Navigation and mobile-menu component tests exist.
 - [ ] Playwright tests cover all routes.
 - [ ] Playwright tests cover mobile navigation.

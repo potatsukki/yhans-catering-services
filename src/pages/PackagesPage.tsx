@@ -9,6 +9,7 @@ import { MENU_TABS, MenuNavigation, menuTabFromHash, type MenuTabId } from '../c
 import { PackagesHero } from '../components/sections/packages/PackagesHero';
 import { RegularPackagesSection } from '../components/sections/packages/RegularPackagesSection';
 import { ButtonLink } from '../components/ui/ButtonLink';
+import { Container } from '../components/ui/Container';
 import { CtaBand } from '../components/ui/CtaBand';
 import { FACEBOOK_CTA } from '../data/navigation';
 
@@ -34,20 +35,24 @@ export function PackagesPage() {
   return (
     <>
       <PackagesHero />
-      <MenuNavigation activeId={activeId} onSelect={selectTab} />
-      {MENU_TABS.map(({ id }) => (
-        <div aria-labelledby={`menu-tab-${id}`} hidden={activeId !== id} id={`menu-panel-${id}`} key={id} role="tabpanel" tabIndex={0}>
-          {activeId === id ? (
-            <div className="menu-panel-enter" key={id}>
-              {id === 'regular-packages' ? <><RegularPackagesSection /><CustomizationNote /></> : null}
-              {id === 'grazing-table' ? <GrazingTableSection /> : null}
-              {id === 'packed-meals' ? <PackedMealsSection /> : null}
-              {id === 'food-trays' ? <FoodTraysSection /> : null}
-              {id === 'additional-services' ? <AdditionalServicesSection /> : null}
+      <Container className="menu-browse">
+        <MenuNavigation activeId={activeId} onSelect={selectTab} />
+        <div className="menu-browse-content">
+          {MENU_TABS.map(({ id }) => (
+            <div aria-labelledby={`menu-tab-${id}`} hidden={activeId !== id} id={`menu-panel-${id}`} key={id} role="tabpanel" tabIndex={0}>
+              {activeId === id ? (
+                <div className="menu-panel-enter" key={id}>
+                  {id === 'regular-packages' ? <><RegularPackagesSection /><CustomizationNote /></> : null}
+                  {id === 'grazing-table' ? <GrazingTableSection /> : null}
+                  {id === 'packed-meals' ? <PackedMealsSection /> : null}
+                  {id === 'food-trays' ? <FoodTraysSection /> : null}
+                  {id === 'additional-services' ? <AdditionalServicesSection /> : null}
+                </div>
+              ) : null}
             </div>
-          ) : null}
+          ))}
         </div>
-      ))}
+      </Container>
       <CtaBand
         actions={
           <ButtonLink external href={FACEBOOK_CTA.href} icon="facebook" variant="tertiary">

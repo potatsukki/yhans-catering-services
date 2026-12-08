@@ -28,17 +28,11 @@ test.describe('Menu page', () => {
       if (width < 640) {
         const rail = page.getByRole('tablist', { name: 'Menu categories' });
         expect(await rail.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-        const tabTops = await rail.getByRole('tab').evaluateAll((tabs) => tabs.map((tab) => tab.getBoundingClientRect().top));
-        expect(new Set(tabTops).size).toBe(1);
-        await rail.hover();
-        await page.mouse.wheel(500, 0);
-        await expect.poll(() => rail.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-        await page.mouse.wheel(-500, 0);
-        await expect.poll(() => rail.evaluate((element) => element.scrollLeft)).toBe(0);
+        await expect(page.getByRole("searchbox", { name: "Find a dish" })).toBeHidden();
       }
       const beforeScroll = await page.evaluate(() => window.scrollY);
       await page.getByRole('tab', { name: 'Grazing Table' }).click();
-      await expect(page.getByRole('heading', { name: 'Build a menu to remember' })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Catering menu', exact: true })).toHaveCount(0);
       await expect(page.getByRole('region', { name: 'Grazing Table' })).toBeVisible();
       expect(await page.evaluate(() => window.scrollY)).toBe(beforeScroll);
       await expect(page).toHaveURL(/#grazing-table$/);
@@ -71,8 +65,8 @@ test.describe('Menu page', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/packages');
     await expect(page).toHaveTitle("Catering Menu & Food Trays in Fairview, Quezon City | Yhan's Catering Services");
-    await expect(page.getByRole('heading', { level: 1, name: 'A menu for your kind of gathering.' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Build a menu to remember' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'The menu' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Catering menu', exact: true })).toBeVisible();
     await page.getByRole('tab', { name: 'Grazing Table', exact: true }).click();
     const grazingTable = page.getByRole('region', { name: 'Grazing Table' });
     await expect(grazingTable.getByRole('heading', { name: 'Grazing Table', exact: true })).toBeVisible();
@@ -106,7 +100,7 @@ test.describe('Menu page', () => {
     await expect(foodTrays.getByTestId('food-tray-catalog').locator('img')).toHaveCount(39);
     await expect(foodTrays.locator('[data-testid^="food-tray-category-"]')).toHaveCount(7);
     await expect(foodTrays.getByText('Best Seller')).toHaveCount(1);
-    await expect(foodTrays.getByRole('link', { name: /Ask for Food Tray Prices/ })).toHaveAttribute(
+    await expect(foodTrays.getByRole('link', { name: /Ask About Food Trays/ })).toHaveAttribute(
       'href',
       'https://www.facebook.com/share/1EnpK8EnM1/',
     );
@@ -131,10 +125,8 @@ test.describe('Menu page', () => {
     await expect(packedMeals).not.toHaveText(/₱250|₱300|per pack/);
 
     await page.getByRole('tab', { name: 'Grazing Table' }).click();
-    await expect(grazingTable.getByText('₱1,000')).toHaveCount(1);
+    await expect(grazingTable).not.toContainText(/₱/);
     await expect(grazingTable.getByText('Minimum 50 guests', { exact: true })).toBeVisible();
-    await expect(grazingTable.getByText('Combined package price. For 50 guests: ₱50,000.', { exact: true })).toBeVisible();
-    await expect(grazingTable.getByText('Total depends on confirmed guest count')).toBeVisible();
     await expect(grazingTable.getByText('Includes tables and chairs')).toBeVisible();
     await expect(grazingTable.getByText('Seasonal Fruits (Grapes, Watermelon, Oranges, and Strawberries)')).toBeVisible();
     await expect(grazingTable.getByRole('link', { name: /Ask a question/ })).toHaveAttribute(
@@ -144,7 +136,7 @@ test.describe('Menu page', () => {
     await expect(page.getByRole('heading', { name: /Package [A-D]/ })).toHaveCount(0);
 
     await page.getByRole('tab', { name: 'Food Trays' }).click();
-    await expect(foodTrays.getByRole('link', { name: /Ask for Food Tray Prices/ })).toHaveAttribute('target', '_blank');
+    await expect(foodTrays.getByRole('link', { name: /Ask About Food Trays/ })).toHaveAttribute('target', '_blank');
     await page.getByRole('tab', { name: 'Event Extras' }).click();
     await expect(page.getByText(/arranged through trusted partners/i).first()).toBeVisible();
 
@@ -175,7 +167,7 @@ test.describe('Menu page', () => {
         await page.getByRole('tab',{name:tab,exact:true}).click();
         const panel=page.getByRole('tabpanel');
         await expect(panel.getByRole('button',{name:/^Save /})).toHaveCount(count);
-        expect(await page.getByTestId(grid).evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width>=1024?4:width>=640?3:2);
+        expect(await page.getByTestId(grid).evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width>=1024?3:2);
         expect(await page.getByTestId(grid).evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
       }
       await page.getByRole('tab',{name:'Packed Meals',exact:true}).click();

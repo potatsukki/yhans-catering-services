@@ -166,15 +166,14 @@ export function PackedMealsSection() {
         </div>
         <div
           className="mt-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
-          aria-label="Packed meal pricing and inquiry"
+          aria-label="Packed meal inquiry"
         >
           <div>
             <h3 className="font-display text-2xl font-bold text-burgundy-900">
               Request a packed-meal quotation
             </h3>
             <p className="mt-1 text-sm leading-6 text-ink-700">
-              Final pricing depends on your meals, quantity, location, and
-              delivery arrangement.
+              Tell us which meals you need, how many, and where to deliver them.
             </p>
           </div>
           <ButtonLink external href={FACEBOOK_CTA.href} icon="arrowRight">

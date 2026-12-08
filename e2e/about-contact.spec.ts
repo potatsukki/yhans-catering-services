@@ -12,7 +12,7 @@ test.describe('About & Contact page', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/about-contact');
     await expect(page).toHaveTitle("About & Contact | Yhan's Catering Services in Fairview, Quezon City");
-    await expect(page.getByRole('heading', { level: 1, name: 'Good food. Personal care.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Meet Yhan’s Catering' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Meet Chef Marianne' })).toBeVisible();
     await expect(page.getByAltText("Yhan's Catering Services crew standing behind a catered buffet").first()).toBeVisible();
@@ -25,7 +25,7 @@ test.describe('About & Contact page', () => {
     await expect(page.getByText('Inductions').first()).toBeVisible();
     await expect(page.locator('#service-areas').getByText('Nearby Metro Manila areas')).toBeVisible();
     const booking = page.locator('#booking-process');
-    await expect(booking.getByText('A 70% down payment is required to reserve the event date.')).toBeVisible();
+    await expect(booking.getByText('The down payment in your contract reserves the event date.')).toBeVisible();
     await expect(booking.getByText('The remaining balance must be paid three days before the event.')).toBeVisible();
     await expect(page.getByText(/governed by the signed catering contract/)).toBeVisible();
     await expect(page.getByText('Direct Inquiries')).toBeVisible();
@@ -80,7 +80,7 @@ test.describe('About & Contact page', () => {
   test('remains usable on mobile without horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/about-contact');
-    await expect(page.getByRole('heading', { level: 1, name: 'Good food. Personal care.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Meet Yhan’s Catering' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeVisible();
     await expect(page.getByTestId('about-hero-content')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 

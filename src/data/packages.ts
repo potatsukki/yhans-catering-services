@@ -125,8 +125,6 @@ export const MENU_CATEGORIES = [
   },
 ] as const satisfies readonly MenuCategory[];
 
-export const REGULAR_PRICE_PER_GUEST_PHP = 600;
-
 export const REGULAR_SHARED_INCLUSIONS = [
   'One dessert',
   'Salad bar',
@@ -144,9 +142,7 @@ export const REGULAR_OVERFLOW_NOTE =
 export type GrazingTableOffer = {
   readonly title: string;
   readonly description: string;
-  readonly pricePerGuestPhp: 1000;
   readonly minimumGuests: 50;
-  readonly totalNote: string;
   readonly setupNote: string;
   readonly imageKey: GalleryKey;
   readonly inclusions: readonly string[];
@@ -156,9 +152,7 @@ export const GRAZING_TABLE_OFFER = {
   title: 'Grazing Table',
   description:
     'Regular catering plus a complete grazing table setup with sweet and savory bites, together in one package.',
-  pricePerGuestPhp: 1000,
   minimumGuests: 50,
-  totalNote: 'Total depends on confirmed guest count',
   setupNote: 'Includes tables and chairs and all regular catering inclusions, including waiters and waitresses',
   imageKey: 'grazingTableComplete',
   inclusions: [
@@ -186,9 +180,6 @@ export const GRAZING_TABLE_OFFER = {
     'Nachos',
   ],
 } as const satisfies GrazingTableOffer;
-
-export const GRAZING_ESTIMATE_DISCLAIMER =
-  'Estimate only. Final menu, guest count, location, and event arrangements are confirmed directly.';
 
 export type PackedMealDish = {
   readonly id: string;
@@ -259,7 +250,6 @@ export type FoodTrayOffer = {
   readonly name: 'Food Trays';
   readonly description: string;
   readonly minimumGuests: 25;
-  readonly priceNote: string;
   readonly imageKey: GalleryKey;
 };
 
@@ -268,7 +258,6 @@ export const FOOD_TRAY = {
   name: 'Food Trays',
   description: 'Choose individual food trays for parties, offices, meetings, seminars, and group events.',
   minimumGuests: 25,
-  priceNote: 'Prices vary depending on the selected dish and quantity.',
   imageKey: 'foodTraysFeature',
 } as const satisfies FoodTrayOffer;
 

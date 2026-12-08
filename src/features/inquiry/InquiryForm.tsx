@@ -26,7 +26,6 @@ export function InquiryForm() {
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState("");
   const [copying, setCopying] = useState(false);
-  const [showSummary, setShowSummary] = useState(false);
   const errors = validateInquiry(details);
   const message = buildInquiry(
     details,
@@ -54,7 +53,6 @@ export function InquiryForm() {
   const copy = async () => {
     if (!validate()) return;
     setCopying(true);
-    setShowSummary(true);
     try {
       await navigator.clipboard.writeText(message);
       setStatus(
@@ -278,10 +276,23 @@ export function InquiryForm() {
           />
         </label>
       </div>
+      <p className="mt-5 text-sm">Copy your details, then paste and send them in a Facebook message to Yhan’s. You can also send them by email.</p>
       <div className="inquiry-actions">
         <button className="inquiry-submit" type="submit" disabled={copying}>
           {copying ? "Copying…" : "Copy Event Details"}
         </button>
+        <ButtonLink
+          href={FACEBOOK_URL}
+          external
+          variant="primary"
+          onClick={() =>
+            setStatus(
+              "Facebook opens separately. Paste your copied event details and send your message there.",
+            )
+          }
+        >
+          Open Facebook
+        </ButtonLink>
         <ButtonLink
           variant="tertiary"
           href={inquiryEmailHref(message)}
@@ -299,33 +310,14 @@ export function InquiryForm() {
         >
           Open Email Draft
         </ButtonLink>
-        <ButtonLink
-          href={FACEBOOK_URL}
-          external
-          variant="tertiary"
-          onClick={() =>
-            setStatus(
-              "Facebook opens separately. Paste your copied event details and send your message there.",
-            )
-          }
-        >
-          Open Facebook
-        </ButtonLink>
       </div>
       <p className="inquiry-status" role="status">
         {status ||
           "This form prepares your message. It does not submit an inquiry or reserve a date. Personal details stay in memory for this visit and clear on refresh."}
       </p>
-      <details
-        open={showSummary}
-        onToggle={(event) => setShowSummary(event.currentTarget.open)}
-        className="mt-5"
-      >
-        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
-          Preview event details
-        </summary>
+      <div className="mt-5">
         <label className="inquiry-field">
-          Your inquiry
+          Preview event details
           <textarea
             ref={summaryRef}
             className="inquiry-summary"
@@ -333,7 +325,7 @@ export function InquiryForm() {
             readOnly
           />
         </label>
-      </details>
+      </div>
     </form>
   );
 }

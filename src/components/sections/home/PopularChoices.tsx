@@ -1,12 +1,12 @@
-import { SUPPLIED_EVENT_PHOTOS } from "../../../data/eventPhotos";
+import { GALLERY } from "../../../data/gallery";
 import { Container } from "../../ui/Container";
 import { SectionLink } from "../../ui/SectionLink";
 import { ZoomableImage } from "../../ui/ZoomableImage";
 
 const foodPhotos = [
-  SUPPLIED_EVENT_PHOTOS[7],
-  SUPPLIED_EVENT_PHOTOS[8],
-  SUPPLIED_EVENT_PHOTOS[24],
+  { photo: GALLERY.lumpiangShanghaiMenu, name: "Lumpiang Shanghai" },
+  { photo: GALLERY.pancitCantonTray, name: "Pancit Canton" },
+  { photo: GALLERY.beefCaldereta, name: "Beef Caldereta" },
 ];
 export function PopularChoices() {
   return (
@@ -17,15 +17,14 @@ export function PopularChoices() {
       <Container>
         <div className="section-topline">
           <div>
-            <p className="eyebrow">A little taste of Yhan’s</p>
             <h2 className="editorial-heading" id="best-seller-title">
-              Made for <em>sharing.</em>
+              From Yhan’s <em>kitchen.</em>
             </h2>
           </div>
           <SectionLink href="/packages">View Full Menu</SectionLink>
         </div>
         <div className="food-feature-grid" data-testid="popular-choices-grid">
-          {foodPhotos.map((photo, index) => (
+          {foodPhotos.map(({ photo, name }) => (
             <figure key={photo.src}>
               <div className="food-feature-image">
                 <ZoomableImage
@@ -35,16 +34,11 @@ export function PopularChoices() {
                 />
               </div>
               <figcaption>
-                <span>0{index + 1}</span>
-                <h3>{photo.title}</h3>
+                <h3>{name}</h3>
               </figcaption>
             </figure>
           ))}
         </div>
-        <p className="food-feature-note">
-          Browse the dishes, save your preferences, and make the menu your own.
-          Final details are confirmed with our team.
-        </p>
       </Container>
     </section>
   );

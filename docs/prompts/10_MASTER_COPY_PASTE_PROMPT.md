@@ -1,5 +1,19 @@
 # Master Copy-Paste Prompt for Codex
 
+## Approved updates for the existing site refresh
+
+For the refresh, the following decisions supersede the original page count, inquiry form restriction, and homepage hero requirements in the build pack.
+
+- Keep four public pages: Home (`/`), Menu (`/packages`), Events (`/events`), and About & Contact (`/about-contact`).
+- Keep the on-site inquiry helper. It prepares a message from the customer's menu selections and event details. The customer copies it and sends it on Facebook, or opens a prefilled email draft. Keep direct phone contact available. Sending and booking happen outside the site.
+- Lead the homepage with a food close-up. Give the photo one subtle entrance, then keep it still. Show the settled photo immediately for visitors who prefer reduced motion. Make **Explore catering menus** the primary link and **Browse food trays** the secondary link.
+
+Use the original build instructions below as the baseline for the refresh. The Phase 1 starting instruction describes the original build.
+
+- Do not publish prices, per-guest rates, sample totals, or monetary estimates on any page, in structured data, or in messages prepared by the inquiry helper. Yhan’s provides quotations directly.
+
+## Original build prompt
+
 You are the lead frontend engineer for a production-quality three-page website for **Yhan's Catering Services**.
 
 I attached:

@@ -62,15 +62,14 @@ export function InquiryGuide() {
               <summary>Can I change dishes in a menu?</summary>
               <p>
                 Selected dishes may be replaced within the same food category.
-                Premium substitutions, additional dishes, and special requests
-                may have additional charges.
+                Discuss substitutions, additional dishes, and special requests with the team.
               </p>
             </details>
             <details>
               <summary>Does an inquiry reserve my date?</summary>
               <p>
-                No. Details are confirmed through a catering contract, and a 70%
-                down payment is required to reserve the date. The remaining
+                No. Details are confirmed through a catering contract, and the
+                down payment in your contract reserves the date. The remaining
                 balance is due three days before the event.
               </p>
             </details>

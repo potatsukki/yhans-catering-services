@@ -1,16 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-test('home introduces the business and leads directly to menus and inquiry', async ({ page }) => {
+test('home introduces the business and opens the catering catalog', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveAccessibleName('Good food. Beautiful celebrations.');
+  await expect(page.locator('h1')).toHaveAccessibleName('Catering & food trays');
   await expect(page.getByText('Glydel Anne Dabu')).toBeVisible();
   const hero = page.getByTestId('home-hero');
-  await expect(hero.getByRole('link', { name: 'Explore Menus' })).toHaveAttribute('href', '/packages');
-  await hero.getByRole('link', { name: 'Plan My Event' }).click();
-  await expect(page).toHaveURL(/about-contact#inquiry$/);
-  await expect(page.getByRole('form', { name: 'Event inquiry' })).toBeVisible();
+  await expect(hero.getByRole('link', { name: 'Browse food trays' })).toHaveAttribute('href', '/packages#food-trays');
+  await hero.getByRole('link', { name: 'Explore catering menus' }).click();
+  await expect(page).toHaveURL(/packages#regular-packages$/);
+  await expect(page.getByRole('tab', { name: 'Catering', selected: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 test('mobile sections remain readable without mandatory horizontal rails', async ({ page }) => {
@@ -25,7 +25,7 @@ test('mobile sections remain readable without mandatory horizontal rails', async
 test('native scroll and reduced motion keep essential content visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.getByTestId('home-hero')).toBeVisible();
+  await expect(page.getByTestId('home-hero').getByRole('img')).toHaveCSS('transform', 'none');
   expect(await page.evaluate(() => document.documentElement.classList.contains('lenis'))).toBe(false);
   await page.evaluate(() => scrollTo(0,900));
   await expect(page.locator('[data-site-header]')).toHaveAttribute('data-scroll-state', 'visible');

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { ImageAsset } from "../../../types/content";
 import { SaveDish, useMenuDraft } from "./MenuDraft";
 import { ZoomableImage } from "../../ui/ZoomableImage";
@@ -23,7 +24,15 @@ export function DishCatalog({
   const setQuery = (value: string) => setCatalogFilter(service, { query: value, categoryId });
   const setCategoryId = (value: string) => setCatalogFilter(service, { query, categoryId: value });
   const resetFilters = () => setCatalogFilter(service, { query: '', categoryId: 'all' });
-  const visible = categories
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const sync = () => setCompact(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  const visible = compact ? categories : categories
     .filter((category) => categoryId === "all" || category.id === categoryId)
     .map((category) => ({
       ...category,
@@ -44,7 +53,7 @@ export function DishCatalog({
   ).size;
   return (
     <div className="mt-7" data-testid={testId}>
-      <div className="flex flex-col gap-3 border-y border-cream-300 py-4 sm:flex-row sm:items-end">
+      <div className="catalog-filters">
         <label className="flex-1 text-sm font-semibold text-burgundy-900">
           Find a dish
           <input
@@ -56,12 +65,11 @@ export function DishCatalog({
           />
         </label>
         <Select
-          className="sm:w-60"
           label="Category"
           value={categoryId}
           onChange={setCategoryId}
           options={[
-            { value: "all", label: "All categories" },
+            { value: "all", label: "All dishes" },
             ...categories.map((category) => ({
               value: category.id,
               label: category.name,
@@ -85,7 +93,7 @@ export function DishCatalog({
         </p>
       ) : null}
       {visible.length ? (
-        <div className="mt-7 space-y-10">
+        <div className="mt-6 space-y-10">
           {visible.map((category) => (
             <section
               aria-labelledby={`${prefix}-${category.id}-title`}
@@ -96,7 +104,7 @@ export function DishCatalog({
               }
               key={category.id}
             >
-              <div className="mb-4 flex items-baseline justify-between gap-4">
+              <div className="catalog-category-heading">
                 <h3
                   className="font-display text-3xl font-bold text-burgundy-900"
                   id={`${prefix}-${category.id}-title`}
@@ -108,7 +116,7 @@ export function DishCatalog({
                 </span>
               </div>
               <div
-                className="grid grid-cols-2 items-start gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4"
+                className="catalog-dishes"
                 data-testid={
                   service === "Catering"
                     ? `menu-dishes-${category.id}`
@@ -116,8 +124,8 @@ export function DishCatalog({
                 }
               >
                 {category.dishes.map((dish) => (
-                  <article className="min-w-0" key={dish.id}>
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-cream-100">
+                  <article className="catalog-dish" key={dish.id}>
+                    <div className="catalog-dish-photo">
                       <ZoomableImage
                         asset={dish.image}
                         className="h-full"
@@ -129,8 +137,8 @@ export function DishCatalog({
                         </span>
                       ) : null}
                     </div>
-                    <div className="flex min-h-[5.5rem] flex-col items-start justify-between gap-2 pt-3">
-                      <h4 className="font-display text-xl font-bold leading-tight text-burgundy-900 sm:text-2xl">
+                    <div className="catalog-dish-info">
+                      <h4 className="font-display text-2xl font-bold leading-tight text-burgundy-900 sm:text-2xl">
                         {dish.name}
                       </h4>
                       <SaveDish

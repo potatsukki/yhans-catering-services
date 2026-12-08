@@ -11,6 +11,11 @@ import { SectionHeading } from '../../ui/SectionHeading';
 export function ContactSection() {
   const contacts = [
     {
+      contact: CONTACT_LINKS[0],
+      title: 'Facebook',
+      detail: BUSINESS.facebookDisplayName,
+    },
+    {
       contact: CONTACT_LINKS[2],
       title: 'Phone / Viber',
       detail: PHONE_NUMBERS[0],
@@ -21,11 +26,6 @@ export function ContactSection() {
       detail: PHONE_NUMBERS[1],
     },
     { contact: CONTACT_LINKS[1], title: 'Email', detail: EMAIL_ADDRESS },
-    {
-      contact: CONTACT_LINKS[0],
-      title: 'Facebook',
-      detail: BUSINESS.facebookDisplayName,
-    },
   ];
   return (
     <section
@@ -37,7 +37,6 @@ export function ContactSection() {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Let's plan your gathering"
             id="contact-title"
             title="Contact Us"
           />
@@ -50,13 +49,13 @@ export function ContactSection() {
           </p>
         </div>
         <div>
-          <div className="grid gap-x-6 sm:grid-cols-2">
+          <div className="contact-directory">
             {contacts.map(({ contact, title, detail }) => (
               <a
                 className="group flex min-h-20 items-center justify-between gap-3 border-b border-cream-300 py-4"
                 href={contact.href}
                 key={title}
-                {...(contact.external
+                {...(contact.kind === 'facebook'
                   ? { target: '_blank', rel: 'noreferrer noopener' }
                   : {})}
               >
@@ -73,7 +72,7 @@ export function ContactSection() {
                   name="arrowRight"
                   size={19}
                 />
-                {contact.external ? <span className="sr-only">Opens in a new tab</span> : null}
+                {contact.kind === 'facebook' ? <span className="sr-only">Opens in a new tab</span> : null}
               </a>
             ))}
           </div>

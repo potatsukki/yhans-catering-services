@@ -23,13 +23,13 @@ describe('PackagesPage', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('tab', { name: 'Catering', selected: true })).toBeInTheDocument();
     expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
-    expect(screen.getByRole('heading', { name: 'Build a menu to remember' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Catering menu' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Grazing Table' })).not.toBeInTheDocument();
     screen.getByRole('tab', { name: 'Catering' }).focus();
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'Grazing Table', selected: true })).toHaveFocus();
     expect(screen.getByRole('heading', { name: 'Grazing Table' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Build a menu to remember' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Catering menu' })).not.toBeInTheDocument();
     await user.keyboard('{End}');
     expect(screen.getByRole('tab', { name: 'Event Extras', selected: true })).toHaveFocus();
     await user.keyboard('{Home}');
@@ -73,17 +73,14 @@ describe('PackagesPage', () => {
     expect(screen.queryByRole('heading', { name: 'Your Choices' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Included with Your Catering Menu' })).toBeInTheDocument();
     expect(screen.queryByText('Not selected yet')).not.toBeInTheDocument();
-    expect(screen.getByText('₱600')).toBeInTheDocument();
-    expect(screen.getByText('For 50 guests: ₱30,000.')).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).not.toHaveTextContent(/₱/);
     expect(screen.getByText('Waiters and waitresses')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('tab', { name: 'Grazing Table' }));
     const grazingTable = screen.getByRole('region', { name: 'Grazing Table' });
     expect(within(grazingTable).getByText(/Regular catering plus a complete grazing table setup/)).toBeInTheDocument();
-    expect(within(grazingTable).getByText('Combined package price. For 50 guests: ₱50,000.')).toBeInTheDocument();
-    expect(within(grazingTable).getAllByText('₱1,000')).toHaveLength(1);
+    expect(grazingTable).not.toHaveTextContent(/₱/);
     expect(grazingTable).toHaveTextContent('Minimum 50 guests');
-    expect(within(grazingTable).getByText(/Total depends on confirmed guest count/)).toBeInTheDocument();
     expect(within(grazingTable).getByText(/Includes tables and chairs/)).toBeInTheDocument();
     expect(within(grazingTable).getByRole('img', { name: /Complete grazing table setup/ })).toHaveAttribute('loading', 'lazy');
     expect(within(grazingTable).getByTestId('grazing-table-inclusions').querySelectorAll('li')).toHaveLength(22);
@@ -101,7 +98,7 @@ describe('PackagesPage', () => {
     ).toBeInTheDocument();
     expect(
       within(grazingTable).getByText(
-        'Your Catering rate is now ₱1,000 per guest.',
+        'Catering and grazing table added to your inquiry.',
       ),
     ).toBeInTheDocument();
     expect(
@@ -131,10 +128,11 @@ describe('PackagesPage', () => {
     expect(
       (
         within(combinedInquiry).getByLabelText(
-          'Your inquiry',
+          'Preview event details',
         ) as HTMLTextAreaElement
       ).value,
-    ).toContain('Base catering estimate: ₱50,000 (50 × ₱1,000)');
+    ).toMatch(/Estimated guests: 50[\s\S]*Regular Catering \+ Grazing Table requested/);
+    expect((within(combinedInquiry).getByLabelText('Preview event details') as HTMLTextAreaElement).value).not.toMatch(/₱|Published catering rate|Base catering estimate/);
     ['Package A', 'Package B', 'Package C', 'Package D', 'Fish with Creamy Sauce'].forEach((text) => {
       expect(screen.queryByText(text)).not.toBeInTheDocument();
     });
@@ -179,7 +177,7 @@ describe('PackagesPage', () => {
     expect(within(packedMeals).getByRole('img', { name: /Prepared packed meals with fried chicken/ })).toBeInTheDocument();
     expect(packedMeals).not.toHaveTextContent(/₱250|₱300|per pack/);
     expect(within(packedMeals).getByText('Request a packed-meal quotation')).toBeInTheDocument();
-    expect(within(packedMeals).getByText(/Final pricing depends/)).toBeInTheDocument();
+    expect(within(packedMeals).getByText(/Tell us which meals you need/)).toBeInTheDocument();
     expect(within(packedMeals).getByText(/for offices, call center accounts/)).toBeInTheDocument();
     expect(packedMeals).not.toHaveTextContent(/minimum 10/i);
     expect(within(packedMeals).getAllByRole('link', { name: /Ask About Packed Meals/ })).toHaveLength(1);
@@ -196,7 +194,6 @@ describe('PackagesPage', () => {
         element?.textContent === 'Each tray is good for a minimum of 25 guests.',
       ),
     ).not.toHaveLength(0);
-    expect(within(foodTrays).getByText('Prices vary depending on the selected dish and quantity.')).toBeInTheDocument();
     const foodTrayCatalog = within(foodTrays).getByTestId('food-tray-catalog');
     expect(foodTrayCatalog.querySelectorAll('article')).toHaveLength(39);
     expect(foodTrayCatalog.querySelectorAll('[data-testid^="food-tray-category-"]')).toHaveLength(7);
@@ -214,7 +211,7 @@ describe('PackagesPage', () => {
     expect(within(foodTrays).getAllByText('9 dishes')).toHaveLength(2);
     expect(within(foodTrays).getByText('3 dishes')).toBeInTheDocument();
     expect(within(foodTrays).getByText('Menudo').closest('article')).toHaveTextContent('Best Seller');
-    expect(within(foodTrays).getByRole('link', { name: /Ask for Food Tray Prices/ })).toHaveAttribute(
+    expect(within(foodTrays).getByRole('link', { name: /Ask About Food Trays/ })).toHaveAttribute(
       'href',
       'https://www.facebook.com/share/1EnpK8EnM1/',
     );

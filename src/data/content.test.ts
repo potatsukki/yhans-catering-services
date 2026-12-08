@@ -37,7 +37,7 @@ describe('confirmed catering content', () => {
   });
 
   it('keeps one unified grazing table offer with the corrected inclusions', () => {
-    expect(GRAZING_TABLE_OFFER.pricePerGuestPhp).toBe(1000);
+    expect(GRAZING_TABLE_OFFER).not.toHaveProperty('pricePerGuestPhp');
     expect(GRAZING_TABLE_OFFER.minimumGuests).toBe(50);
     expect(GRAZING_TABLE_OFFER.imageKey).toBe('grazingTableComplete');
     expect(GRAZING_TABLE_OFFER.inclusions).toEqual([
@@ -92,7 +92,6 @@ describe('confirmed catering content', () => {
     expect(LUNCH_DINNER_PACKED_MEALS.find((meal) => meal.badge)?.name).toBe('Menudo');
     expect(JSON.stringify(LUNCH_DINNER_PACKED_MEALS)).not.toMatch(/Chicken Afretada|vegies|veggies/i);
     expect(FOOD_TRAY.minimumGuests).toBe(25);
-    expect(FOOD_TRAY.priceNote).toBe('Prices vary depending on the selected dish and quantity.');
     expect(FOOD_TRAY_CATEGORIES.map((category) => category.id)).toEqual([
       'beef', 'pork', 'chicken', 'vegetables', 'pasta-noodles', 'fish-seafood', 'desserts',
     ]);
@@ -125,7 +124,7 @@ describe('confirmed catering content', () => {
       'Waiters and waitresses',
     ]);
     expect(BOOKING_STEPS).toHaveLength(5);
-    expect(BOOKING_STEPS[3].description).toContain('70% down payment');
+    expect(BOOKING_STEPS[3].description).toContain('down payment in your contract');
     expect(BOOKING_STEPS[4].description).toContain('three days before the event');
     expect(BOOKING_POLICY_NOTE).toMatch(/signed catering contract/);
   });

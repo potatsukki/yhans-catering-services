@@ -16,7 +16,9 @@ export function ScrollToTop() {
       }
 
       const headerHeight = document.querySelector<HTMLElement>('[data-site-header]')?.getBoundingClientRect().height ?? 0;
-      const menuNavHeight = document.querySelector<HTMLElement>('[data-menu-navigation]')?.getBoundingClientRect().height ?? 0;
+      const menuNav = document.querySelector<HTMLElement>('[data-menu-navigation]');
+      const menuNavHeight = menuNav && getComputedStyle(menuNav).getPropertyValue('--menu-orientation').trim() === 'row'
+        ? menuNav.getBoundingClientRect().height : 0;
       const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - menuNavHeight - 12;
       window.scrollTo({ top: Math.max(0, targetTop), left: 0, behavior: 'auto' });
     });

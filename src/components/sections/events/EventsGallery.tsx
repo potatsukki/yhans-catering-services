@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import {
   CATERING_EVENTS,
   EVENT_GALLERY_CATEGORIES,
-  type AvailableCateringEvent,
 } from "../../../data/events";
 import { Container } from "../../ui/Container";
 import { ResponsiveImage } from "../../ui/ResponsiveImage";
@@ -11,7 +10,7 @@ import { SectionHeading } from "../../ui/SectionHeading";
 import { Select } from "../../ui/Select";
 
 const events = CATERING_EVENTS.filter(
-  (event): event is AvailableCateringEvent => event.photoStatus === "available",
+  (event) => event.photoStatus === "available",
 );
 const categories = EVENT_GALLERY_CATEGORIES.filter((category) =>
   events.some((event) => event.category === category.id),
@@ -65,25 +64,25 @@ export function EventsGallery() {
           {filtered.length} photos · Select a photo for a closer look
         </p>
         <div
-          className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+          className="event-photo-grid"
           data-testid="events-gallery-grid"
         >
           {filtered.slice(0, visibleCount).map((event, index) => (
             <article key={event.id}>
               <button
                 aria-label={"Open larger image of " + event.title}
-                className="group block w-full overflow-hidden rounded-sm bg-cream-100"
+                className="event-photo group block w-full overflow-hidden bg-cream-100"
                 onClick={(click) => {
                   triggerRef.current = click.currentTarget;
                   setActiveIndex(index);
                 }}
                 type="button"
               >
-                <span className="block aspect-[4/3]">
+                <span className="event-photo-frame block">
                   <ResponsiveImage
                     asset={event.images[0]}
                     className="h-full"
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px"
+                    sizes="(max-width: 639px) 100vw, 65vw"
                   />
                 </span>
               </button>

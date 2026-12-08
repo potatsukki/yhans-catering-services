@@ -20,7 +20,7 @@ describe('AboutContactPage', () => {
     renderAbout();
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1, name: 'Good food. Personal care.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Meet Yhan’s Catering' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Serving Celebrations Since 2010' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Meet Chef Marianne' })).toBeInTheDocument();
     expect(screen.getByText("The person behind the table")).toBeInTheDocument();

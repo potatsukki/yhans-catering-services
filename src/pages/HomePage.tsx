@@ -15,6 +15,6 @@ export function HomePage() {
     <RecentEvents />
     <InquiryGuide />
     <TestimonialsSection />
-    <CtaBand title="Let’s make room for your celebration." description="Good food starts with a conversation. Tell us what you have in mind." actions={<ButtonLink href="/about-contact#inquiry" variant="tertiary">Plan My Event</ButtonLink>} />
+    <CtaBand title="Ask about your event" description="Send your preferred dishes, guest count, and event date to Yhan’s." actions={<ButtonLink href="/about-contact#inquiry" variant="tertiary">Plan My Event</ButtonLink>} />
   </>;
 }

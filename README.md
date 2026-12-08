@@ -25,7 +25,7 @@ The website does not replace personal customer service. Final prices, availabili
 The website brings together the information customers usually need before making an inquiry:
 
 - Customizable catering-menu choices for a 50-guest package.
-- Grazing-table pricing, minimum guest count, setup details, and inclusions.
+- Grazing-table minimum guest count, setup details, and inclusions.
 - Breakfast, lunch, and dinner packed-meal choices.
 - A categorized food-tray catalog for parties, offices, meetings, seminars, and group events.
 - Additional event services and customization guidance.
@@ -135,7 +135,7 @@ src/
   components/sections/         Home, Packages, and About/Contact sections
   components/ui/               Shared buttons, cards, images, icons, and primitives
   data/                        Typed centralized business and page content
-  features/                   Grazing guest estimator
+  features/                   Event inquiry and saved menu
   hooks/                      Metadata and reduced-motion hooks
   pages/                      Route-level page compositions
   seo/                        Route metadata, JSON-LD, robots, and sitemap helpers
@@ -158,11 +158,11 @@ e2e/                          Playwright navigation, page, mobile, and accessibi
 - Approved customer stories: `src/data/testimonials.ts`.
 - Inquiry validation and summary rules: `src/features/inquiry/inquiry.ts`.
 
-After a confirmed business-detail change, update the source-of-truth documentation, the relevant typed module, and its focused tests. Never add unsupported prices, staff inclusions, testimonials, ratings, customer identities, policies, or event claims.
+After a confirmed business-detail change, update the source-of-truth documentation, the relevant typed module, and its focused tests. Never publish prices. Verify staff inclusions, testimonials, ratings, customer identities, policies, or event claims.
 
 ### Updating packages
 
-Edit `src/data/packages.ts` only after the corresponding fact is approved in `docs/CONTENT_SOURCE_OF_TRUTH.md`. Preserve exact menu spelling, package constraints, confirmed inclusions, and the rule that food-tray prices remain unpublished. Update `src/data/content.test.ts` and the relevant page tests when approved content changes.
+Edit `src/data/packages.ts` only after the corresponding fact is approved in `docs/CONTENT_SOURCE_OF_TRUTH.md`. Preserve exact menu spelling, package constraints, confirmed inclusions, and the rule that all prices remain unpublished. Update `src/data/content.test.ts` and the relevant page tests when approved content changes.
 
 ### Updating photography
 
@@ -200,7 +200,7 @@ Pushes to `main` deploy through the connected Vercel project. The earlier projec
 
 ## Pending owner confirmations
 
-Use the source of truth for the now-confirmed per-guest rates, staffing inclusions, menu lists, supplied photographs, and testimonials. Still avoid inventing food-tray and packed-meal prices, dietary guarantees, response times, booking lead times, transport charges, or contract terms beyond the approved wording. Remaining catalog-photo provenance and device/release checks are listed in the redesign handoff.
+Use the source of truth for staffing inclusions, menu lists, supplied photographs, and testimonials. Route quotation requests directly to Yhan’s and use approved wording for business policies. Remaining catalog-photo provenance and device/release checks are listed in the redesign handoff.
 
 ## Dependency and lint checks
 

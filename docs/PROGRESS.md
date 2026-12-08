@@ -399,3 +399,21 @@ Phase 9 — Final QA and Production Readiness. Stop here and wait for approval; 
 - Centralized all map and visit data in `LOCATION_DETAILS`, updated the content source of truth, and removed the duplicate Footer Request a Quote button.
 - Validated the exact iframe title, lazy loading, fullscreen support, coordinates, official map URL, safe external-link behavior, responsive map height, CTA targets, no form/calendar/date input, address wrapping, and no horizontal overflow.
 - Final validation passed: typecheck; 16 Vitest files/52 tests; production build; and 31 targeted About, mobile, responsive, reliability, zoom, and accessibility Playwright tests with zero serious or critical Axe violations.
+
+## Food-first refresh — December 8, 2026
+
+Updated the homepage photograph, entrance motion and menu links, mobile catalog controls, page introductions, and Facebook-first inquiry actions. Events and the inquiry helper remain available. Recorded the approved scope in the master prompt and decision log.
+
+Verified using the existing local server. The typecheck, 78 unit tests, production build with four prerendered routes, and 52 Playwright tests passed. Inspected the homepage at 390 × 844; the featured photo and both menu links fit within the first screen. Commands: `npm run check` and `npm run test:e2e -- --workers=3`.
+
+## Layout redesign follow-up
+
+Reworked the four page openings and the Menu browsing layout. All five service tabs are visible on phones, and each mobile dish row keeps its photo, name, and save action together. Inspected the pages in Chromium at mobile and desktop widths. Typecheck and the production build passed. All 78 unit tests and 52 Playwright tests passed.
+
+## Visual redesign and pricing removal — December 9, 2026
+
+Rebuilt the homepage opening and service links, the menu and its catalog layout, the Events gallery, and the About and inquiry presentation. Removed public prices and the unused monetary estimator. Verified 65 unit tests, 52 Playwright tests, and the production build. The four prerendered routes were checked with JavaScript disabled. All five menu services and a prepared catering and grazing email were checked for prices.
+
+## Browser feedback follow-up
+
+Moved the desktop hero details onto the photograph and removed the small-screen strip and the two photo captions. Restyled the mobile menu opening, added horizontally scrollable service tabs, and hid desktop filters on phones. Kept Facebook as the single filled inquiry action, opened the preview by default, and removed the contact-page shortcut. The build, 65 unit tests, and 52 browser tests passed.

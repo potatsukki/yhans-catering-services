@@ -1,6 +1,8 @@
 # Content Source of Truth
 
-Use this file as the factual source of truth. Do not invent prices, inclusions, policies, menus, testimonials, or capacities.
+Use this file as the factual source of truth. Do not invent inclusions, policies, menus, testimonials, or capacities.
+
+Do not publish prices, per-guest rates, sample totals, or monetary estimates on any page, in structured data, or in messages prepared by the inquiry helper. Yhan’s provides quotations directly.
 
 ## Business identity
 
@@ -100,10 +102,7 @@ Do not publish 650 as the normal maximum.
 
 ## Pricing model
 
-- Owner clarification supplied by the client: regular catering costs **₱600 per guest**.
-- Example: **50 guests × ₱600 = ₱30,000**.
-- Present the per-guest rate; the 50-guest total is an example, not a fixed package price.
-- Regular catering with a grazing table costs **₱1,000 per guest combined**.
+Request a quotation directly from Yhan’s.
 
 Approved overflow wording:
 
@@ -125,7 +124,6 @@ These inclusions were stated for the regular packages:
 
 ## Regular Package 01
 
-- Price: **₱30,000**
 - Capacity: **Good for 50 guests**
 - Menudo
 - Chopsuey
@@ -135,7 +133,6 @@ These inclusions were stated for the regular packages:
 
 ## Regular Package 02
 
-- Price: **₱30,000**
 - Capacity: **Good for 50 guests**
 - Beef Caldereta
 - Pork Hamonado
@@ -145,7 +142,6 @@ These inclusions were stated for the regular packages:
 
 ## Regular Package 03
 
-- Price: **₱30,000**
 - Capacity: **Good for 50 guests**
 - Beef Caldereta
 - Buffalo Chicken
@@ -159,21 +155,10 @@ These inclusions were stated for the regular packages:
 
 ## Pricing model
 
-- Price: **₱1,000 per guest for regular catering plus the grazing table together**.
-- This is the combined package rate, not a separate ₱1,000 grazing-table charge added to regular catering.
+- The grazing table is offered together with regular catering.
 - All regular catering inclusions apply, including waiters and waitresses.
 - Minimum: **50 guests**
-- Total depends on confirmed guest count
 - Tables and chairs are included
-
-Examples for internal testing only:
-
-- 50 guests = ₱50,000
-- 75 guests = ₱75,000
-- 100 guests = ₱100,000
-- 150 guests = ₱150,000
-
-A small guest-count estimator may be included. It must clearly say that it is an estimate and that final details are confirmed directly.
 
 ## Grazing Package A
 
@@ -395,7 +380,7 @@ Confirmed steps:
 1. Customer contacts the business through Facebook, phone, Viber, or email.
 2. Customer discusses date, location, guest count, package, and event requirements.
 3. Details are confirmed through a catering contract.
-4. A **70% down payment** is required to reserve the date.
+4. The down payment in the signed contract reserves the date.
 5. The remaining balance must be paid **three days before the event**.
 
 Approved policy wording:

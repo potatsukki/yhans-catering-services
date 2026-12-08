@@ -8,7 +8,6 @@ import {
 } from "../../../features/inquiry/InquiryContext";
 import { InquiryForm } from "../../../features/inquiry/InquiryForm";
 import { MENU_CATEGORIES } from "../../../data/packages";
-import { ButtonLink } from "../../ui/ButtonLink";
 import { Icon } from "../../ui/Icon";
 export type { DraftDish } from "../../../features/inquiry/InquiryContext";
 export const CATERING_CATEGORY_COUNT = MENU_CATEGORIES.length;
@@ -24,7 +23,7 @@ export function SaveDish({ dish }: { dish: DraftDish }) {
       aria-label={(selected ? "Remove " : "Save ") + dish.name}
       aria-pressed={selected}
       className={
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border px-3 text-sm font-semibold " +
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border px-3 transition-colors text-sm font-semibold " +
         (selected
           ? "border-burgundy-900 bg-burgundy-900 text-cream-50"
           : "border-ink-500 bg-cream-50 text-burgundy-900 hover:border-burgundy-900")
@@ -149,14 +148,6 @@ function DraftReview() {
                   </button>
                 </div>
                 <InquiryForm />
-                <ButtonLink
-                  className="mt-5"
-                  variant="tertiary"
-                  href="/about-contact#inquiry"
-                  onClick={() => setOpen(false)}
-                >
-                  Continue on contact page
-                </ButtonLink>
               </div>
             </div>,
             document.body,

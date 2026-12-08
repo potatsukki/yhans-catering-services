@@ -3,7 +3,6 @@ import { FACEBOOK_CTA } from "../../../data/navigation";
 import { GRAZING_TABLE_OFFER as offer } from "../../../data/packages";
 import { ButtonLink } from "../../ui/ButtonLink";
 import { Container } from "../../ui/Container";
-import { Price, formatPhp } from "../../ui/Price";
 import { SectionHeading } from "../../ui/SectionHeading";
 import { ZoomableImage } from "../../ui/ZoomableImage";
 import { Icon } from "../../ui/Icon";
@@ -42,17 +41,12 @@ export function GrazingTableSection() {
               <p className="mb-2 text-sm font-semibold text-burgundy-900">
                 Regular catering + grazing table
               </p>
-              <Price amount={offer.pricePerGuestPhp} suffix="per guest" />
-              <p className="mt-2 text-sm leading-6 text-ink-700">
-                Combined package price. For 50 guests:{" "}
-                {formatPhp(offer.pricePerGuestPhp * 50)}.
-              </p>
               <p className="mt-2 font-semibold text-burgundy-900">
                 Minimum {offer.minimumGuests} guests
               </p>
             </div>
             <p className="mt-4 text-sm leading-6 text-ink-700">
-              {offer.setupNote}. {offer.totalNote}.
+              {offer.setupNote}.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <button
@@ -87,7 +81,7 @@ export function GrazingTableSection() {
                 className="mt-3 text-sm font-semibold text-burgundy-900"
                 role="status"
               >
-                Your Catering rate is now {formatPhp(offer.pricePerGuestPhp)} per guest.
+                Catering and grazing table added to your inquiry.
               </p>
             ) : null}
           </div>

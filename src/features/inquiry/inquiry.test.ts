@@ -48,7 +48,7 @@ describe("inquiry handoff rules", () => {
   it("uses Manila calendar dates even when UTC is on the previous day", () => {
     expect(manilaToday(new Date("2026-09-04T17:00:00Z"))).toBe("2026-09-05");
   });
-  it("accepts one valid contact method and formats the approved combined price only once", () => {
+  it("accepts one valid contact method and prepares a combined inquiry without prices", () => {
     expect(
       validateInquiry({
         ...valid,
@@ -59,8 +59,8 @@ describe("inquiry handoff rules", () => {
     expect(validateInquiry({ ...valid, contact: "+639171234567" })).toEqual({});
     expect(validateInquiry({ ...valid, contact: "123" }).contact).toBeTruthy();
     const message = buildInquiry({ ...valid, guests: "50" }, [], true, {});
-    expect(message).toContain("₱50,000");
-    expect(message).not.toContain("₱80,000");
+    expect(message).toContain("Regular Catering + Grazing Table requested.");
+    expect(message).not.toMatch(/₱|Published catering rate|Base catering estimate/);
     const href = inquiryEmailHref(message);
     expect(href).toMatch(/^mailto:marianne03natanawan@gmail.com\?/);
     expect(new URLSearchParams(href.split("?")[1]).get("body")).toBe(message);

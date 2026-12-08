@@ -29,8 +29,8 @@ export const BOOKING_STEPS = [
   },
   {
     number: 4,
-    title: 'Pay the 70% down payment',
-    description: 'A 70% down payment is required to reserve the event date.',
+    title: 'Arrange the down payment',
+    description: 'The down payment in your contract reserves the event date.',
   },
   {
     number: 5,

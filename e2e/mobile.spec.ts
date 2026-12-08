@@ -19,7 +19,6 @@ test('mobile navigation contains keyboard focus and restores it on Escape', asyn
 test('saved menu, uncertain details, errors and clipboard recovery work across routes', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/packages#food-trays');
-  await page.getByLabel('Find a dish').fill('caldereta');
   await page.getByRole('button', { name: 'Save Beef Caldereta', exact: true }).click();
   await page.getByRole('button', { name: /Review menu/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Your menu inquiry' });
@@ -39,7 +38,11 @@ test('saved menu, uncertain details, errors and clipboard recovery work across r
   expect(copied).toContain('Tentative / not decided');
   expect(copied).toContain('Venue / city: To be decided');
   await expect(dialog.getByRole('status')).toContainText('Nothing has been sent yet');
-  await dialog.getByRole('link', { name: 'Continue on contact page' }).click();
+  await expect(dialog.getByLabel('Preview event details')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Continue on contact page' })).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Close menu draft' }).click();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('dialog', { name: 'Mobile navigation' }).getByRole('link', { name: 'Plan My Event' }).click();
   await expect(page.getByLabel('Your name (required)')).toHaveValue('Test Guest');
   await expect(page.getByRole('form')).toContainText('Beef Caldereta');
   await page.goBack();
@@ -62,7 +65,7 @@ test('a failed copy offers manual recovery and never claims a sent inquiry', asy
   await page.evaluate(() => { Object.defineProperty(navigator.clipboard, 'writeText', { value: () => Promise.reject(new Error('Test clipboard denied')) }); });
   await page.getByRole('button', { name: 'Copy Event Details' }).click();
   await expect(page.getByRole('status')).toContainText('Automatic copying is unavailable');
-  await expect(page.getByLabel('Your inquiry')).toBeFocused();
+  await expect(page.getByLabel('Preview event details')).toBeFocused();
   await expect(page.getByLabel('Your name (required)')).toHaveValue('Test Guest');
   await expect(page.getByRole('link', { name: 'Open Email Draft' })).toHaveAttribute('href', /^mailto:marianne03natanawan@gmail.com/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
