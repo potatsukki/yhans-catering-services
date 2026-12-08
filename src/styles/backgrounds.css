@@ -124,7 +124,7 @@
 .menu-tab + .menu-tab { border-top: 1px solid var(--banquet-line); }
 .menu-tab svg { flex: none; }
 .menu-tab:hover { background: var(--surface-muted); }
-.menu-tab[aria-selected="true"] { color: var(--banquet-paper); background: var(--banquet-ink); }
+.menu-tab[aria-selected="true"] { color: var(--color-cream-50); background: var(--color-burgundy-900); }
 .menu-tab:focus-visible { outline-offset: -4px; z-index: 1; }
 .catering-inclusions { padding: 1rem 1.25rem; background: var(--surface-muted); border-left: 3px solid var(--color-gold-600); }
 .catalog-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, .38fr); align-items: end; gap: .75rem; padding: .75rem 1rem; background: var(--surface-muted); }
@@ -163,12 +163,14 @@
   .catalog-dishes { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 767px) {
+  .banquet-hero-content { background: #f3e2e6; color: var(--color-ink-900); }
+  .banquet-hero-copy .eyebrow, .banquet-hero-copy h1 em { color: var(--color-burgundy-900); }
   .banquet-hero-stage { grid-template-areas: "photo" "stage"; min-height: 0; }
   .banquet-hero-photo { position: relative; grid-area: photo; aspect-ratio: 1.64; }
   .banquet-hero-photo::after { display: none; }
   .banquet-hero-copy { padding-block: 1.25rem 1.55rem; }
   .banquet-hero-copy h1 { font-size: clamp(2.9rem, 11.7vw, 5rem); line-height: .96; letter-spacing: -.035em; max-width: none; margin-block: .65rem .75rem; }
-  .banquet-hero-copy h1 em { display: block; }
+  .banquet-hero-copy h1 em { display: block; font-style: normal; }
   .banquet-hero-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: .5rem; margin-top: 1rem; }
   .banquet-hero-actions a { gap: .35rem; padding: .6rem; font-size: .78rem; }
   .banquet-hero-actions svg { display: none; }

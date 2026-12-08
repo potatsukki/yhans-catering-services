@@ -133,9 +133,6 @@ function DraftReview() {
               >
                 <div className="draft-dialog-header">
                   <div>
-                    <p className="eyebrow">
-                      One step closer to your celebration
-                    </p>
                     <h2 id="draft-title">Your menu inquiry</h2>
                   </div>
                   <button

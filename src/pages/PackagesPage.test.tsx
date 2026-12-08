@@ -129,10 +129,10 @@ describe('PackagesPage', () => {
       (
         within(combinedInquiry).getByLabelText(
           'Preview event details',
-        ) as HTMLTextAreaElement
-      ).value,
+        ) as HTMLElement
+      ).textContent,
     ).toMatch(/Estimated guests: 50[\s\S]*Regular Catering \+ Grazing Table requested/);
-    expect((within(combinedInquiry).getByLabelText('Preview event details') as HTMLTextAreaElement).value).not.toMatch(/₱|Published catering rate|Base catering estimate/);
+    expect((within(combinedInquiry).getByLabelText('Preview event details') as HTMLElement).textContent).not.toMatch(/₱|Published catering rate|Base catering estimate/);
     ['Package A', 'Package B', 'Package C', 'Package D', 'Fish with Creamy Sauce'].forEach((text) => {
       expect(screen.queryByText(text)).not.toBeInTheDocument();
     });

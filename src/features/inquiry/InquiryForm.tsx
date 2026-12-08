@@ -22,7 +22,7 @@ export function InquiryForm() {
   } = useInquiry();
   const prefix = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const summaryRef = useRef<HTMLTextAreaElement>(null);
+  const summaryRef = useRef<HTMLPreElement>(null);
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState("");
   const [copying, setCopying] = useState(false);
@@ -63,8 +63,10 @@ export function InquiryForm() {
         "Automatic copying is unavailable. Select and copy the event details below, then paste them into your message.",
       );
       requestAnimationFrame(() => {
-        summaryRef.current?.focus();
-        summaryRef.current?.select();
+        const preview = summaryRef.current;
+        if (!preview) return;
+        preview.focus();
+        window.getSelection()?.selectAllChildren(preview);
       });
     } finally {
       setCopying(false);
@@ -94,46 +96,6 @@ export function InquiryForm() {
       }}
       aria-label="Event inquiry"
     >
-      {items.length || grazingTableSelected ? (
-        <div className="inquiry-context">
-          <h3>Your saved preferences</h3>
-          <ul>
-            {items.map((item) => (
-              <li key={item.service + item.id}>
-                <span>
-                  <strong>{item.name}</strong>
-                  <br />
-                  {item.service} · {item.category}
-                  {packedMealQuantities[item.service + ":" + item.id]
-                    ? " · " +
-                      packedMealQuantities[item.service + ":" + item.id] +
-                      " meals"
-                    : ""}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => toggle(item)}
-                  aria-label={"Remove " + item.name + " from inquiry"}
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-            {grazingTableSelected ? (
-              <li>
-                Catering + Grazing Table
-                <button type="button" onClick={toggleGrazingTable}>
-                  Remove grazing table
-                </button>
-              </li>
-            ) : null}
-          </ul>
-          <p className="inquiry-note">
-            These are preferences for discussion. You can inquire before
-            choosing every dish.
-          </p>
-        </div>
-      ) : null}
       <p className="inquiry-note">
         Only your name and one contact method are required. Leave any event
         details blank if you’re still planning.
@@ -154,6 +116,7 @@ export function InquiryForm() {
           <input
             {...fieldProps("name")}
             autoComplete="name"
+            placeholder="Enter your name"
             required
             maxLength={100}
             value={details.name}
@@ -284,7 +247,7 @@ export function InquiryForm() {
         <ButtonLink
           href={FACEBOOK_URL}
           external
-          variant="primary"
+          variant="tertiary"
           onClick={() =>
             setStatus(
               "Facebook opens separately. Paste your copied event details and send your message there.",
@@ -316,16 +279,55 @@ export function InquiryForm() {
           "This form prepares your message. It does not submit an inquiry or reserve a date. Personal details stay in memory for this visit and clear on refresh."}
       </p>
       <div className="mt-5">
-        <label className="inquiry-field">
-          Preview event details
-          <textarea
-            ref={summaryRef}
-            className="inquiry-summary"
-            value={message}
-            readOnly
-          />
-        </label>
+        <p className="text-sm font-semibold" id={prefix + "preview-label"}>Preview event details</p>
+        <pre
+          ref={summaryRef}
+          className="inquiry-summary"
+          role="region"
+          aria-labelledby={prefix + "preview-label"}
+          tabIndex={-1}
+        >{message}</pre>
       </div>
+      {items.length || grazingTableSelected ? (
+        <div className="inquiry-context">
+          <h3>Your saved preferences</h3>
+          <ul>
+            {items.map((item) => (
+              <li key={item.service + item.id}>
+                <span>
+                  <strong>{item.name}</strong>
+                  <br />
+                  {item.service} · {item.category}
+                  {packedMealQuantities[item.service + ":" + item.id]
+                    ? " · " +
+                      packedMealQuantities[item.service + ":" + item.id] +
+                      " meals"
+                    : ""}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => toggle(item)}
+                  aria-label={"Remove " + item.name + " from inquiry"}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+            {grazingTableSelected ? (
+              <li>
+                Catering + Grazing Table
+                <button type="button" onClick={toggleGrazingTable}>
+                  Remove grazing table
+                </button>
+              </li>
+            ) : null}
+          </ul>
+          <p className="inquiry-note">
+            These are preferences for discussion. You can inquire before
+            choosing every dish.
+          </p>
+        </div>
+      ) : null}
     </form>
   );
 }
