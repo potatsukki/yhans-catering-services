@@ -1,3 +1,4 @@
+import { BUSINESS } from "../../../data/business";
 import {
   MENU_CATEGORIES,
   REGULAR_SHARED_INCLUSIONS,
@@ -45,17 +46,13 @@ export function RegularPackagesSection() {
     >
       <Container>
         <SectionHeading align="left" id="regular-packages-title" title="Catering menu" />
-        <DishCatalog
-          categories={categories}
-          service="Catering"
-          testId="custom-menu-categories"
-        />
-        <section
-          aria-labelledby="regular-inclusions-title"
-          className="catering-inclusions mt-10"
-        >
+        <p className="mt-1 text-sm text-ink-700">
+          Buffet service for <strong>{BUSINESS.guestCapacity.join("–")} guests</strong> · Pricing by quotation
+        </p>
+        <details className="catering-inclusions">
+          <summary>What’s included?</summary>
           <h3
-            className="text-sm font-semibold text-burgundy-900"
+            className="sr-only"
             id="regular-inclusions-title"
           >
             Included with Your Catering Menu
@@ -71,7 +68,12 @@ export function RegularPackagesSection() {
           <p className="mt-3 text-xs leading-5 text-ink-700">
             {REGULAR_OVERFLOW_NOTE}
           </p>
-        </section>
+        </details>
+        <DishCatalog
+          categories={categories}
+          service="Catering"
+          testId="custom-menu-categories"
+        />
         <div className="mt-10 flex flex-col gap-4 border-t border-cream-300 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-ink-700">
             Need a substitution? Discuss your preferred dishes, event date,

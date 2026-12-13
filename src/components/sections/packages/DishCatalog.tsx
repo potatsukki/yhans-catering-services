@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import type { ImageAsset } from "../../../types/content";
 import { SaveDish, useMenuDraft } from "./MenuDraft";
 import { ZoomableImage } from "../../ui/ZoomableImage";
@@ -24,15 +23,7 @@ export function DishCatalog({
   const setQuery = (value: string) => setCatalogFilter(service, { query: value, categoryId });
   const setCategoryId = (value: string) => setCatalogFilter(service, { query, categoryId: value });
   const resetFilters = () => setCatalogFilter(service, { query: '', categoryId: 'all' });
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const sync = () => setCompact(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-  const visible = compact ? categories : categories
+  const visible = categories
     .filter((category) => categoryId === "all" || category.id === categoryId)
     .map((category) => ({
       ...category,
@@ -52,7 +43,7 @@ export function DishCatalog({
       .map((item) => item.category.trim().toLocaleLowerCase()),
   ).size;
   return (
-    <div className="mt-7" data-testid={testId}>
+    <div className="mt-4" data-testid={testId}>
       <div className="catalog-filters">
         <label className="flex-1 text-sm font-semibold text-burgundy-900">
           Find a dish
@@ -80,7 +71,7 @@ export function DishCatalog({
           <button className="min-h-11 px-3 text-sm font-semibold underline underline-offset-4" onClick={resetFilters} type="button">Clear filters</button>
         ) : null}
       </div>
-      <p aria-live="polite" className="mt-3 text-xs text-ink-700">
+      <p aria-live="polite" className="mt-3 text-sm text-ink-700">
         {count} {count === 1 ? "dish" : "dishes"}
         {service === "Catering"
           ? ` · ${selectedCateringCategories} of ${categories.length} categories selected`
@@ -88,8 +79,7 @@ export function DishCatalog({
       </p>
       {service === "Catering" ? (
         <p className="mt-2 text-sm leading-6 text-ink-700">
-          Choose one dish from each category. Choosing another dish in the same
-          category replaces your previous choice.
+          Choose one dish per category. You can ask for a quote with a partial menu.
         </p>
       ) : null}
       {visible.length ? (
@@ -116,7 +106,7 @@ export function DishCatalog({
                 </span>
               </div>
               <div
-                className="catalog-dishes"
+                className="catalog-dishes" data-count={category.dishes.length}
                 data-testid={
                   service === "Catering"
                     ? `menu-dishes-${category.id}`

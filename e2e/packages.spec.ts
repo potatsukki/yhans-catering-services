@@ -27,8 +27,8 @@ test.describe('Menu page', () => {
       await expect(page.getByTestId('packages-hero').getByRole('img')).toBeVisible();
       if (width < 640) {
         const rail = page.getByRole('tablist', { name: 'Menu categories' });
-        expect(await rail.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-        await expect(page.getByRole("searchbox", { name: "Find a dish" })).toBeHidden();
+        expect(await rail.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+        await expect(page.getByRole("searchbox", { name: "Find a dish" })).toBeVisible();
       }
       const beforeScroll = await page.evaluate(() => window.scrollY);
       await page.getByRole('tab', { name: 'Grazing Table' }).click();

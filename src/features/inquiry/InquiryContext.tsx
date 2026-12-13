@@ -196,7 +196,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
           ? current.filter(
               (item) =>
                 item.service !== "Catering" ||
-                item.category.toLowerCase() !== dish.category.toLowerCase(),
+                item.category.trim().toLowerCase() !== dish.category.trim().toLowerCase(),
             )
           : current;
       return [...others, dish];

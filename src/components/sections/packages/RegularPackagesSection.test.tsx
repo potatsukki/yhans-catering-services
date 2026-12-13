@@ -50,7 +50,7 @@ describe('Catering catalog', () => {
     const user = userEvent.setup();
     renderCatalog();
     await user.click(screen.getByRole('button', { name: 'Save Beef Caldereta' }));
-    await user.click(screen.getByRole('button', { name: 'Save Roast Beef' }));
+    await user.click(screen.getByRole('button', { name: 'Replace Beef Caldereta with Roast Beef' }));
     expect(screen.getByText('1 choice saved')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Review menu/ }));
     const dialog = screen.getByRole('dialog', { name: 'Your menu inquiry' });
@@ -98,7 +98,7 @@ describe('Catering catalog', () => {
       screen.getByRole('button', { name: 'Remove Beef Caldereta' }),
     ).toHaveAttribute('aria-pressed', 'true');
     expect(
-      screen.getByRole('button', { name: 'Save Beef with Mushrooms' }),
+      screen.getByRole('button', { name: 'Replace Beef Caldereta with Beef with Mushrooms' }),
     ).toHaveAttribute('aria-pressed', 'false');
 
     for (const name of [
@@ -112,10 +112,10 @@ describe('Catering catalog', () => {
     }
     expect(screen.getByText('6 choices saved')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Save Roast Beef' }));
+    await user.click(screen.getByRole('button', { name: 'Replace Beef Caldereta with Roast Beef' }));
     expect(screen.getByText('6 choices saved')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Save Beef Caldereta' }),
+      screen.getByRole('button', { name: 'Replace Roast Beef with Beef Caldereta' }),
     ).toHaveAttribute('aria-pressed', 'false');
     expect(
       screen.getByRole('button', { name: 'Remove Roast Beef' }),

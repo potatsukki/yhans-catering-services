@@ -19,9 +19,12 @@ export function SaveDish({ dish }: { dish: DraftDish }) {
   const selected = items.some(
     (item) => item.id === dish.id && item.service === dish.service,
   );
+  const previous = !selected && dish.service === "Catering"
+    ? items.find(item => item.service === dish.service && item.category.trim().toLowerCase() === dish.category.trim().toLowerCase())
+    : undefined;
   return (
     <button
-      aria-label={(selected ? "Remove " : "Save ") + dish.name}
+      aria-label={previous ? `Replace ${previous.name} with ${dish.name}` : (selected ? "Remove " : "Save ") + dish.name}
       aria-pressed={selected}
       disabled={!preferencesReady}
       className={
@@ -37,7 +40,7 @@ export function SaveDish({ dish }: { dish: DraftDish }) {
       type="button"
     >
       <Icon name={selected ? "check" : "plus"} size={15} />
-      {selected ? "Saved" : "Add to Inquiry"}
+      {selected ? "Saved" : previous ? "Replace" : "Save"}
     </button>
   );
 }
@@ -109,7 +112,7 @@ function DraftReview() {
                   : "Grazing table selected"}
               </strong>
               <br />
-              Your menu starts here.
+              Edit your choices or ask for a quote.
             </p>
             <button
               className="inquiry-submit"

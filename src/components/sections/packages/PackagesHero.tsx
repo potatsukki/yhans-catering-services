@@ -10,7 +10,7 @@ export function PackagesHero() {
       name="packages"
       image={GALLERY.lumpiangShanghaiMenu} avifSrcSet={`${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w`}
       title="Filipino catering menu"
-      description="Browse Filipino dishes for catered events, food trays, grazing tables and packed meals. Save your choices for an inquiry."
+      description="Save your favorites and request a personalized quote."
     />
   );
 }

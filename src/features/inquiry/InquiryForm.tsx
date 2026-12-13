@@ -26,6 +26,7 @@ export function InquiryForm() {
   const summaryRef = useRef<HTMLPreElement>(null);
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState("");
+  const [copiedMessage, setCopiedMessage] = useState<string>();
   const [copying, setCopying] = useState(false);
   const errors = validateInquiry(details);
   const message = buildInquiry(
@@ -53,13 +54,13 @@ export function InquiryForm() {
   };
   const copy = async () => {
     if (!validate()) return;
+    setStatus("");
+    setCopiedMessage(undefined);
     setCopying(true);
     try {
       await navigator.clipboard.writeText(message);
       trackConversion("inquiry_details_copied");
-      setStatus(
-        "Event details copied. Open Facebook or your email app and paste them to send. Nothing has been sent yet.",
-      );
+      setCopiedMessage(message);
     } catch {
       setStatus(
         "Automatic copying is unavailable. Select and copy the event details below, then paste them into your message.",
@@ -98,6 +99,45 @@ export function InquiryForm() {
       }}
       aria-label="Event inquiry"
     >
+      {items.length || grazingTableSelected ? (
+        <div className="inquiry-context">
+          <h3>Your saved preferences</h3>
+          <ul>
+            {items.map((item) => (
+              <li key={item.service + item.id}>
+                <span>
+                  <strong>{item.name}</strong>
+                  <br />
+                  {item.service} · {item.category}
+                  {packedMealQuantities[item.service + ":" + item.id]
+                    ? " · " +
+                      packedMealQuantities[item.service + ":" + item.id] +
+                      " meals"
+                    : ""}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => { setStatus(""); toggle(item); }}
+                  aria-label={"Remove " + item.name + " from inquiry"}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+            {grazingTableSelected ? (
+              <li>
+                Catering + Grazing Table
+                <button type="button" onClick={() => { setStatus(""); toggleGrazingTable(); }}>
+                  Remove grazing table
+                </button>
+              </li>
+            ) : null}
+          </ul>
+          <p className="inquiry-note">
+            You can request a quote before choosing every dish.
+          </p>
+        </div>
+      ) : null}
       <p className="inquiry-note">
         Only your name and one contact method are required. Leave any event
         details blank if you’re still planning.
@@ -159,26 +199,6 @@ export function InquiryForm() {
           />
           {error("contact")}
         </label>
-        <Select
-          className="inquiry-select"
-          label="Occasion (optional)"
-          value={details.occasion}
-          onChange={(value) => update("occasion", value)}
-          options={[
-            { value: "", label: "Still planning" },
-            ...[
-              "Wedding",
-              "Birthday",
-              "Debut",
-              "Baptism / christening",
-              "Graduation",
-              "Corporate event",
-              "Seminar",
-              "Family gathering",
-              "Other celebration",
-            ].map((option) => ({ value: option, label: option })),
-          ]}
-        />
         <label className="inquiry-field" htmlFor={prefix + "guests"}>
           <span id={prefix + "guests-label"}>Estimated guests (optional)</span>
           <input
@@ -205,42 +225,67 @@ export function InquiryForm() {
           <small>Leave blank if your date is tentative.</small>
           {error("date")}
         </label>
-        <label className="inquiry-field">
-          Venue / city (optional)
-          <input
-            autoComplete="address-level2"
-            placeholder="e.g. Quezon City, venue to follow"
-            maxLength={200}
-            value={details.location}
-            onChange={(e) => update("location", e.target.value)}
-          />
-        </label>
-        <Select
-          className="inquiry-select field-wide"
-          label="Service you’re considering (optional)"
-          value={details.offering}
-          onChange={(value) => update("offering", value)}
-          options={[
-            { value: "", label: "Help me choose" },
-            ...[
-              "Full Catering",
-              "Catering + Grazing Table",
-              "Food Trays",
-              "Packed Meals",
-              "Event Extras",
-            ].map((option) => ({ value: option, label: option })),
-          ]}
-        />
-        <label className="inquiry-field field-wide">
-          Anything else? (optional)
-          <textarea
-            maxLength={2000}
-            placeholder="Share any menu preferences or event requirements."
-            value={details.notes}
-            onChange={(e) => update("notes", e.target.value)}
-          />
-        </label>
       </div>
+      <details className="inquiry-more">
+        <summary>More event details (optional)</summary>
+        <div className="inquiry-fields">
+          <Select
+            className="inquiry-select"
+            label="Occasion (optional)"
+            value={details.occasion}
+            onChange={(value) => update("occasion", value)}
+            options={[
+              { value: "", label: "Still planning" },
+              ...[
+                "Wedding",
+                "Birthday",
+                "Debut",
+                "Baptism / christening",
+                "Graduation",
+                "Corporate event",
+                "Seminar",
+                "Family gathering",
+                "Other celebration",
+              ].map((option) => ({ value: option, label: option })),
+            ]}
+          />
+          <label className="inquiry-field">
+            Venue / city (optional)
+            <input
+              autoComplete="address-level2"
+              placeholder="e.g. Quezon City, venue to follow"
+              maxLength={200}
+              value={details.location}
+              onChange={(e) => update("location", e.target.value)}
+            />
+          </label>
+          <Select
+            className="inquiry-select field-wide"
+            label="Service you’re considering (optional)"
+            value={details.offering}
+            onChange={(value) => update("offering", value)}
+            options={[
+              { value: "", label: "Help me choose" },
+              ...[
+                "Full Catering",
+                "Catering + Grazing Table",
+                "Food Trays",
+                "Packed Meals",
+                "Event Extras",
+              ].map((option) => ({ value: option, label: option })),
+            ]}
+          />
+          <label className="inquiry-field field-wide">
+            Anything else? (optional)
+            <textarea
+              maxLength={2000}
+              placeholder="Share any menu preferences or event requirements."
+              value={details.notes}
+              onChange={(e) => update("notes", e.target.value)}
+            />
+          </label>
+        </div>
+      </details>
       <p className="mt-5 text-sm">Copy your details, then paste and send them in a Facebook message to Yhan’s. You can also send them by email.</p>
       <div className="inquiry-actions">
         <button className="inquiry-submit" type="submit" disabled={copying}>
@@ -252,7 +297,7 @@ export function InquiryForm() {
           variant="tertiary"
           onClick={() =>
             setStatus(
-              "Facebook opens separately. Paste your copied event details and send your message there.",
+              copiedMessage === message ? "Paste the details into your Facebook message." : "Copy your latest details before pasting them into Facebook.",
             )
           }
         >
@@ -277,8 +322,10 @@ export function InquiryForm() {
         </ButtonLink>
       </div>
       <p className="inquiry-status" role="status">
-        {status ||
-          "This form prepares your message. It does not submit an inquiry or reserve a date. Personal details stay in memory for this visit and clear on refresh."}
+        {status || (copiedMessage === message
+          ? "Event details copied. Paste them into your message. Nothing has been sent yet."
+          : copiedMessage ? "Your details changed. Copy them again before sending."
+          : "This form prepares your message. It does not submit an inquiry or reserve a date. Personal details stay in memory for this visit and clear on refresh.")}
       </p>
       <div className="mt-5">
         <p className="text-sm font-semibold" id={prefix + "preview-label"}>Preview event details</p>
@@ -290,46 +337,6 @@ export function InquiryForm() {
           tabIndex={-1}
         >{message}</pre>
       </div>
-      {items.length || grazingTableSelected ? (
-        <div className="inquiry-context">
-          <h3>Your saved preferences</h3>
-          <ul>
-            {items.map((item) => (
-              <li key={item.service + item.id}>
-                <span>
-                  <strong>{item.name}</strong>
-                  <br />
-                  {item.service} · {item.category}
-                  {packedMealQuantities[item.service + ":" + item.id]
-                    ? " · " +
-                      packedMealQuantities[item.service + ":" + item.id] +
-                      " meals"
-                    : ""}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => toggle(item)}
-                  aria-label={"Remove " + item.name + " from inquiry"}
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-            {grazingTableSelected ? (
-              <li>
-                Catering + Grazing Table
-                <button type="button" onClick={toggleGrazingTable}>
-                  Remove grazing table
-                </button>
-              </li>
-            ) : null}
-          </ul>
-          <p className="inquiry-note">
-            These are preferences for discussion. You can inquire before
-            choosing every dish.
-          </p>
-        </div>
-      ) : null}
     </form>
   );
 }

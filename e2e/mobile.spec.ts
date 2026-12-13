@@ -70,3 +70,24 @@ test('a failed copy offers manual recovery and never claims a sent inquiry', asy
   await expect(page.getByRole('link', { name: 'Open Email Draft' })).toHaveAttribute('href', /^mailto:marianne03natanawan@gmail.com/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('reviews a filtered menu first and invalidates a copied draft after removal', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/packages');
+  await page.getByRole('searchbox').fill('Beef Caldereta');
+  await expect(page.getByRole('tabpanel').locator('article')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Save Beef Caldereta' }).click();
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('button', { name: 'Replace Beef Caldereta with Beef Kare-Kare' }).click();
+  await page.getByRole('button', { name: /Review menu/ }).click();
+  const dialog = page.getByRole('dialog');
+  const remove = dialog.getByRole('button', { name: /Remove Beef Kare-Kare/ });
+  await expect(remove).toBeInViewport();
+  await dialog.getByLabel('Your name (required)').fill('Test Guest');
+  await dialog.getByLabel('Mobile number (required)').fill('09171234567');
+  await dialog.getByRole('button', { name: 'Copy Event Details' }).click();
+  await expect(dialog.getByRole('status')).toContainText('Event details copied');
+  await remove.click();
+  await expect(dialog.getByRole('status')).toContainText('Copy them again');
+  await expect(dialog.getByLabel('Preview event details')).not.toContainText('Beef Kare-Kare');
+});
