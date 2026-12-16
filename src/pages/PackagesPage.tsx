@@ -1,7 +1,6 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { AdditionalServicesSection } from '../components/sections/packages/AdditionalServicesSection';
-import { CustomizationNote } from '../components/sections/packages/CustomizationNote';
 import { FoodTraysSection } from '../components/sections/packages/FoodTraysSection';
 import { GrazingTableSection } from '../components/sections/packages/GrazingTableSection';
 import { PackedMealsSection } from '../components/sections/packages/PackedMealsSection';
@@ -10,7 +9,9 @@ import { PackagesHero } from '../components/sections/packages/PackagesHero';
 import { RegularPackagesSection } from '../components/sections/packages/RegularPackagesSection';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { SERVICE_PAGES, servicePath } from '../data/servicePages';
-import { SectionLink } from '../components/ui/SectionLink';
+import { Icon } from '../components/ui/Icon';
+import { ResponsiveImage } from '../components/ui/ResponsiveImage';
+import { GALLERY } from '../data/gallery';
 import { Container } from '../components/ui/Container';
 import { CtaBand } from '../components/ui/CtaBand';
 import { FACEBOOK_CTA } from '../data/navigation';
@@ -36,7 +37,7 @@ export function PackagesPage() {
 
   return (
     <>
-      <PackagesHero />
+      <PackagesHero activeId={activeId} />
       <Container className="menu-browse">
         <MenuNavigation activeId={activeId} interactive={interactive} onSelect={selectTab} />
         <div className="menu-browse-content">
@@ -44,7 +45,7 @@ export function PackagesPage() {
             <div aria-labelledby={`menu-tab-${id}`} hidden={activeId !== id} id={`menu-panel-${id}`} key={id} role="tabpanel" tabIndex={0}>
               {activeId === id ? (
                 <div className="menu-panel-enter" key={id}>
-                  {id === 'regular-packages' ? <><RegularPackagesSection /><CustomizationNote /></> : null}
+                  {id === 'regular-packages' ? <RegularPackagesSection /> : null}
                   {id === 'grazing-table' ? <GrazingTableSection /> : null}
                   {id === 'packed-meals' ? <PackedMealsSection /> : null}
                   {id === 'food-trays' ? <FoodTraysSection /> : null}
@@ -55,20 +56,27 @@ export function PackagesPage() {
           ))}
         </div>
       </Container>
-      <Container as="section" className="border-t border-cream-300 py-8" aria-labelledby="service-options-title">
-        <h2 id="service-options-title" className="font-display text-3xl font-semibold text-burgundy-900">Compare catering services</h2>
-        <ul className="mt-2 flex flex-wrap gap-x-6">
-          {SERVICE_PAGES.map(({ slug, name }) => <li key={slug}><SectionLink href={servicePath(slug)}>{name}</SectionLink></li>)}
+      <Container as="section" className="menu-compare" aria-labelledby="service-options-title">
+        <h2 id="service-options-title" className="font-display text-3xl font-semibold text-burgundy-900">Compare <em>services</em></h2>
+        <ul className="service-directory">
+          {SERVICE_PAGES.map(({ slug, name, image }) => (
+            <li key={slug}>
+              <Link to={servicePath(slug)}>
+                <div><ResponsiveImage asset={GALLERY[image]} alt="" className="h-full" sizes="(max-width: 899px) 45vw, 290px" /></div>
+                <span>{name}<Icon name="arrowRight" size={17} /></span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </Container>
-      <CtaBand
+      {activeId !== "regular-packages" && activeId !== "additional-services" && <CtaBand
         actions={
           <ButtonLink external href={FACEBOOK_CTA.href} icon="facebook" variant="tertiary">
             {FACEBOOK_CTA.label}
           </ButtonLink>
         }
         title="Need a custom setup?"
-      />
+      />}
     </>
   );
 }

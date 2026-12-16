@@ -111,8 +111,7 @@ function DraftReview() {
                     (items.length === 1 ? " choice saved" : " choices saved")
                   : "Grazing table selected"}
               </strong>
-              <br />
-              Edit your choices or ask for a quote.
+              <span className="draft-help">Edit your choices or ask for a quote.</span>
             </p>
             <button
               className="inquiry-submit"

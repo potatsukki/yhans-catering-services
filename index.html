@@ -10,10 +10,25 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/tab-logo.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preload" as="image" href="/src/assets/images/optimized/yhans-logo-640.webp" />
+    <link rel="stylesheet" href="/src/styles/loading.css" />
     <style>body{margin:0;background:#f8f3e9;color:#2b201c}#crawlable-site-summary{max-width:760px;margin:auto;padding:32px 20px;font:16px/1.7 system-ui}#crawlable-site-summary a{color:#711f31}#crawlable-site-summary img{max-width:100%}.no-script-note{padding:16px 20px;background:#711f31;color:#f8f3e9;font:16px/1.6 system-ui}.no-script-note a{color:inherit;text-decoration:underline}</style>
   </head>
   <body>
     <noscript><p class="no-script-note">Browse our menus and celebrations below. Interactive menu selection and the event planner need JavaScript. To inquire, <a href="tel:+639566755148">call 0956 675 5148</a> or <a href="mailto:marianne03natanawan@gmail.com">email Yhan’s</a>.</p></noscript><div id="root">
+      <div class="initial-shell" role="status" aria-label="Loading page">
+        <div class="shell-header"><i></i><i></i></div>
+        <div class="page-placeholder" aria-hidden="true">
+          <div class="shell-hero"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="shell-nav"></div>
+          <div class="shell-content"><i></i><div><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <script>
+        const shell = document.querySelector('.initial-shell .page-placeholder');
+        shell.dataset.path = location.pathname;
+        shell.querySelector('.shell-nav').append(...Array.from({length: location.pathname === '/packages' ? 5 : 4}, () => document.createElement('i')));
+      </script>
+      <noscript><style>.initial-shell{display:none}</style>
       <main id="crawlable-site-summary">
         <header>
           <img src="/src/assets/images/optimized/yhans-logo-640.webp" alt="Yhan's Catering Services logo" width="230" height="77" style="max-width:100%;object-fit:contain" />
@@ -37,7 +52,7 @@
           Fairview, Quezon City, Metro Manila, Philippines<br />
           <a href="tel:+639566755148">+63 956 675 5148</a>
         </address>
-      </main>
+      </main></noscript>
     </div>
     <!--app-root-end--><script type="module" src="/src/main.tsx"></script>
   </body>

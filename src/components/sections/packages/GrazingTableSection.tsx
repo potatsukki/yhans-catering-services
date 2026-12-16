@@ -3,7 +3,6 @@ import { FACEBOOK_CTA } from "../../../data/navigation";
 import { GRAZING_TABLE_OFFER as offer } from "../../../data/packages";
 import { ButtonLink } from "../../ui/ButtonLink";
 import { Container } from "../../ui/Container";
-import { SectionHeading } from "../../ui/SectionHeading";
 import { ZoomableImage } from "../../ui/ZoomableImage";
 import { Icon } from "../../ui/Icon";
 import { useMenuDraft } from "./MenuDraft";
@@ -26,29 +25,19 @@ export function GrazingTableSection() {
       id="grazing-table"
     >
       <Container>
-        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
-          <div className="aspect-[4/3] overflow-hidden rounded-xl bg-cream-200">
+        <div className="grazing-feature">
+          <div className="grazing-photo">
             <ZoomableImage asset={GALLERY[offer.imageKey]} className="h-full" />
           </div>
-          <div>
-            <SectionHeading
-              align="left"
-              id="grazing-table-title"
-              title={offer.title}
-              description={offer.description}
-            />
-            <div className="mt-5 border-y border-cream-300 py-4">
-              <p className="mb-2 text-sm font-semibold text-burgundy-900">
-                Regular catering + grazing table
-              </p>
-              <p className="mt-2 font-semibold text-burgundy-900">
-                Minimum {offer.minimumGuests} guests
-              </p>
+          <div className="grazing-copy">
+            <h2 id="grazing-table-title">{offer.title}</h2>
+            <div className="grazing-facts">
+              <span><Icon name="users" size={18} />Minimum {offer.minimumGuests} guests</span>
+              <span><Icon name="utensils" size={18} />{offer.inclusions.length} items</span>
             </div>
-            <p className="mt-4 text-sm leading-6 text-ink-700">
-              {offer.setupNote}.
-            </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <p>{offer.description}</p>
+            <p>{offer.setupNote}.</p>
+            <div className="grazing-actions">
               <button
                 aria-pressed={grazingTableSelected}
                 className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
@@ -90,14 +79,15 @@ export function GrazingTableSection() {
           Grazing Table Inclusions
         </h3>
         <div
-          className="mt-5 grid gap-7 md:grid-cols-3"
+          className="grazing-groups"
           data-testid="grazing-table-inclusions"
         >
           {groups.map((group) => (
-            <div key={group.title}>
-              <h4 className="border-b border-cream-300 pb-3 text-sm font-bold text-burgundy-900">
+            <details key={group.title} open={group === groups[0]}>
+              <summary>
                 {group.title}
-              </h4>
+                <Icon name="chevronDown" size={18} />
+              </summary>
               <ul className="mt-3 space-y-2">
                 {group.indices.map((index) => (
                   <li
@@ -108,7 +98,7 @@ export function GrazingTableSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
         </div>
       </Container>

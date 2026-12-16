@@ -6,51 +6,53 @@ import { GALLERY } from '../../../data/gallery';
 import { FACEBOOK_CTA } from '../../../data/navigation';
 import { Container } from '../../ui/Container';
 import { ButtonLink } from '../../ui/ButtonLink';
-import { SectionHeading } from '../../ui/SectionHeading';
+import { Icon } from '../../ui/Icon';
 import { ZoomableImage } from '../../ui/ZoomableImage';
+
+const extras = {
+  'event-styling': { icon: 'sparkle', detail: 'Share your theme, colors, and ideas for the tables.' },
+  'venue-decoration': { icon: 'presentation', detail: 'Plan a backdrop for the stage or photo area.' },
+  'sound-system': { icon: 'music', detail: 'Discuss music and microphones for your venue.' },
+  'event-host': { icon: 'message', detail: 'Talk through introductions, games, and the program.' },
+  'photo-video': { icon: 'camera', detail: 'Choose the moments you want captured.' },
+} as const;
 
 export function AdditionalServicesSection() {
   return (
-    <section
-      aria-labelledby="additional-services-title"
-      className="bg-cream-50 py-10 sm:py-14"
-      id="additional-services"
-    >
-      <Container className="grid items-start gap-7 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <SectionHeading
-            align="left"
-            id="additional-services-title"
-            title="Additional Event Services"
-            description="A few finishing touches for your celebration."
-          />
-          <ul
-            className="mt-5 divide-y divide-cream-300 border-y border-cream-300"
-            data-testid="additional-services-grid"
-          >
-            {ADDITIONAL_EVENT_SERVICES.map((service) => (
-              <li
-                className="py-4 text-base font-semibold text-burgundy-900"
-                key={service.id}
-              >
-                {service.name}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm leading-7 text-ink-700">
-            {ADDITIONAL_SERVICES_NOTE}
-          </p>
-          <ButtonLink
-            className="mt-5"
-            external
-            href={FACEBOOK_CTA.href}
-            icon="arrowRight"
-          >
-            Discuss Event Extras
-          </ButtonLink>
+    <section aria-labelledby="additional-services-title" id="additional-services">
+      <Container>
+        <div className="extras-layout">
+          <div>
+            <h2 id="additional-services-title">Additional Event Services</h2>
+            <p>{ADDITIONAL_SERVICES_NOTE}</p>
+            <ul data-testid="additional-services-grid">
+              {ADDITIONAL_EVENT_SERVICES.map(({ id, name }) => {
+                const { icon, detail } = extras[id];
+                return (
+                  <li key={id}>
+                    <span className="extra-icon">
+                      {icon === 'music' || icon === 'camera' ? (
+                        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                          <path d={icon === 'music' ? 'M9 17V6l11-3v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0' : 'M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'} />
+                        </svg>
+                      ) : <Icon name={icon} size={22} />}
+                    </span>
+                    <div><h3>{name}</h3><p>{detail}</p></div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="extras-photo">
+            <ZoomableImage asset={GALLERY.sampleReception} className="h-full" sizes="(max-width: 767px) 100vw, 45vw" />
+          </div>
         </div>
-        <div className="aspect-[4/3] overflow-hidden rounded-xl bg-cream-200">
-          <ZoomableImage asset={GALLERY.receptionTable} className="h-full" />
+        <div className="menu-inquiry">
+          <div>
+            <h3>Plan the <em>details</em></h3>
+            <p>Send your date, venue, and preferred extras so we can check availability.</p>
+          </div>
+          <ButtonLink external href={FACEBOOK_CTA.href} icon="facebook" variant="secondary">Discuss Event Extras</ButtonLink>
         </div>
       </Container>
     </section>

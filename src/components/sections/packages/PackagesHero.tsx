@@ -4,14 +4,27 @@ import hero1448 from "../../../assets/images/optimized/food-trays-feature-1448.a
 import { GALLERY } from '../../../data/gallery';
 import { PhotoHero } from '../../ui/PhotoHero';
 
-export function PackagesHero() {
+import type { MenuTabId } from './MenuNavigation';
+
+export function PackagesHero({ activeId }: { activeId: MenuTabId }) {
+  if (activeId === 'additional-services') {
+    return <PhotoHero name="packages" image={GALLERY.receptionTable}
+      title={<>Event <em>extras</em></>}
+      description="From the first welcome to the last dance." />;
+  }
+  if (activeId === 'food-trays') {
+    return <PhotoHero name="packages" image={GALLERY.foodTrays}
+      title={<>Party <em>food trays</em></>}
+      description="Save your picks and ask us about delivery." />;
+  }
+  const grazing = activeId === 'grazing-table';
   return (
     <PhotoHero
       name="packages"
-      image={GALLERY.foodTraysFeature}
-      avifSrcSet={`${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w`}
+      image={grazing ? GALLERY.grazingTable : GALLERY.foodTraysFeature}
+      avifSrcSet={grazing ? undefined : `${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w`}
       title={<>Filipino <em>catering menu</em></>}
-      description="Choose your dishes and request a quote."
+      description={grazing ? "A buffet and grazing table in one package." : "Save your favorites for a personalized quote."}
     />
   );
 }

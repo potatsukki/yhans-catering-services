@@ -4,25 +4,25 @@ export const SERVICE_OFFERINGS = [
   {
     id: 'full-catering',
     name: 'Full Catering',
-    description: 'Full-service catering with buffet setup, tables, chairs, and waiters and waitresses.',
+    description: 'Buffet setup, tables, chairs, and service staff.',
     imageKey: 'fullCatering',
   },
   {
     id: 'grazing-tables',
     name: 'Grazing Tables',
-    description: 'Full-service catering with a styled grazing table of sweet and savory bites.',
+    description: 'Sweet and savory bites on a styled table.',
     imageKey: 'grazingTable',
   },
   {
     id: 'food-trays',
     name: 'Food Trays',
-    description: 'Food trays for parties, offices, and group meals. Browse dishes and save your choices.',
+    description: 'Sharing trays for parties and office lunches.',
     imageKey: 'foodTrays',
   },
   {
     id: 'packed-meals',
     name: 'Packed Meals',
-    description: 'Breakfast, lunch, and dinner food packs for businesses, meetings, seminars, and group orders.',
+    description: 'Individual meal boxes for groups and meetings.',
     imageKey: 'packedMeals',
   },
 ] as const satisfies readonly ServiceOffering[];
@@ -61,7 +61,7 @@ export const ADDITIONAL_EVENT_SERVICES = [
 ] as const satisfies readonly ServiceOffering[];
 
 export const ADDITIONAL_SERVICES_NOTE =
-  'Additional event services may be arranged through trusted partners. Availability and scope will be discussed directly based on your event requirements.';
+  'These services can be arranged through trusted partners. We’ll confirm availability and what’s included for your event.';
 
 export const CUSTOMIZATION_NOTE =
-  'Selected dishes may be replaced with another option from the same food category. Premium substitutions, additional dishes, and special requests can be discussed directly.';
+  'Swap dishes within the same food category. Ask us about premium substitutions, extra dishes, or special requests.';

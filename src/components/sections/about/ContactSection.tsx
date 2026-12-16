@@ -6,7 +6,6 @@ import {
 } from '../../../data/business';
 import { Container } from '../../ui/Container';
 import { Icon } from '../../ui/Icon';
-import { SectionHeading } from '../../ui/SectionHeading';
 
 export function ContactSection() {
   const contacts = [
@@ -35,18 +34,11 @@ export function ContactSection() {
     >
       <Container className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <SectionHeading
-            align="left"
-            id="contact-title"
-            title="Contact Us"
-          />
+          <h2 id="contact-title">Contact <em>Us</em></h2>
           <p className="mt-3 text-sm leading-6 text-ink-700">
             {BUSINESS.owner} · {BUSINESS.role}
           </p>
-          <p className="mt-3 max-w-lg leading-7 text-ink-700">
-            Share your event date, location, guest count, and preferred service.
-            We'll help you with availability and a quotation.
-          </p>
+          <p className="contact-intro">For a quote, share your date, venue, and estimated guest count.</p>
         </div>
         <div>
           <div className="contact-directory">
@@ -59,6 +51,7 @@ export function ContactSection() {
                   ? { target: '_blank', rel: 'noreferrer noopener' }
                   : {})}
               >
+                <span className="contact-icon"><Icon name={contact.kind} size={20} /></span>
                 <span className="min-w-0">
                   <span className="block text-xs font-bold uppercase tracking-widest text-ink-600">
                     {title}
@@ -76,7 +69,7 @@ export function ContactSection() {
               </a>
             ))}
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm leading-6 text-ink-700">
+          <div className="contact-facts">
             <p>
               <strong className="block text-ink-900">Business hours</strong>
               {BUSINESS.hours}

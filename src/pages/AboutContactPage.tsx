@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import { Icon } from '../components/ui/Icon';
+import '../styles/about.css';
 import { AboutHero } from '../components/sections/about/AboutHero';
 import { BookingProcess } from '../components/sections/about/BookingProcess';
 import { ContactSection } from '../components/sections/about/ContactSection';
@@ -14,8 +17,14 @@ import { FACEBOOK_CTA } from '../data/navigation';
 
 export function AboutContactPage() {
   return (
-    <>
+    <div className="about-page">
       <AboutHero />
+      <nav className="about-shortcuts" aria-label="About and contact sections">
+        <Link to="#contact"><Icon name="phone" size={20} />Contact</Link>
+        <Link to="#story"><Icon name="heart" size={20} />Our story</Link>
+        <Link to="#booking-process"><Icon name="calendar" size={20} />Booking</Link>
+        <Link to="#where-to-find-us"><Icon name="location" size={20} />Visit us</Link>
+      </nav>
       <ContactSection />
       <InquirySection />
       <StorySection />
@@ -33,6 +42,6 @@ export function AboutContactPage() {
         description={BUSINESS.tagline}
         title="Ready to plan your event?"
       />
-    </>
+    </div>
   );
 }

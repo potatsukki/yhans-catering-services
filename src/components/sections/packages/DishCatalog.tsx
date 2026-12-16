@@ -43,10 +43,10 @@ export function DishCatalog({
       .map((item) => item.category.trim().toLocaleLowerCase()),
   ).size;
   return (
-    <div className="mt-4" data-testid={testId}>
+    <div className="dish-browser" data-testid={testId}>
       <div className="catalog-filters">
         <label className="flex-1 text-sm font-semibold text-burgundy-900">
-          Find a dish
+          <span className="sr-only">Find a dish</span>
           <input
             className="mt-2 block min-h-11 w-full rounded-lg border border-cream-300 bg-white px-3 font-normal text-ink-900 placeholder:text-ink-500"
             onChange={(event) => setQuery(event.target.value)}
@@ -56,6 +56,7 @@ export function DishCatalog({
           />
         </label>
         <Select
+          className="dish-category"
           label="Category"
           value={categoryId}
           onChange={setCategoryId}
@@ -71,19 +72,19 @@ export function DishCatalog({
           <button className="min-h-11 px-3 text-sm font-semibold underline underline-offset-4" onClick={resetFilters} type="button">Clear filters</button>
         ) : null}
       </div>
-      <p aria-live="polite" className="mt-3 text-sm text-ink-700">
+      <p aria-live="polite" className="dish-count">
         {count} {count === 1 ? "dish" : "dishes"}
         {service === "Catering"
           ? ` · ${selectedCateringCategories} of ${categories.length} categories selected`
           : " · Save the dishes you would like to ask about."}
       </p>
       {service === "Catering" ? (
-        <p className="mt-2 text-sm leading-6 text-ink-700">
-          Choose one dish per category. You can ask for a quote with a partial menu.
+        <p className="dish-hint">
+          Pick one per category. Partial menus are welcome.
         </p>
       ) : null}
       {visible.length ? (
-        <div className="mt-6 space-y-10">
+        <div className="dish-groups">
           {visible.map((category) => (
             <section
               aria-labelledby={`${prefix}-${category.id}-title`}
@@ -102,7 +103,7 @@ export function DishCatalog({
                   {category.name}
                 </h3>
                 <span className="text-xs text-ink-700">
-                  {category.dishes.length} dishes
+                  {category.dishes.length} {category.dishes.length === 1 ? "dish" : "dishes"}
                 </span>
               </div>
               <div
@@ -119,7 +120,7 @@ export function DishCatalog({
                       <ZoomableImage
                         asset={dish.image}
                         className="h-full"
-                        sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 280px"
+                        sizes="(max-width: 767px) 48vw, (max-width: 1023px) 32vw, 300px"
                       />
                       {dish.badge ? (
                         <span className="absolute bottom-2 left-2 rounded bg-cream-50 px-2 py-1 text-[10px] font-semibold text-burgundy-900">

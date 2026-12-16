@@ -1,5 +1,11 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
-import { Icon } from '../../ui/Icon';
+const serviceIcons = {
+  'regular-packages': 'M2 18h20M4 15a8 8 0 0 1 16 0ZM12 7V4m-1 0h2',
+  'grazing-table': 'M3 16h18l-2 4H5ZM6 16a4 4 0 1 1 6-5 4 4 0 1 1 6 5M12 11Q12 4 8 4q0 5 4 5m0 0q1-5 5-5-1 5-5 5',
+  'packed-meals': 'M3 8h18v11H3zM8 8V5h8v3M3 12h18M10 12v2h4v-2',
+  'food-trays': 'M3 6h18v12H3zM6 9h12v6H6zM1 10v4m22-4v4',
+  'additional-services': 'M10 4Q10 13 2 13q8 0 8 9 0-9 8-9-8 0-8-9ZM19 2v6m-3-3h6',
+};
 
 export const MENU_TABS = [
   { id: 'regular-packages', label: 'Catering' },
@@ -69,8 +75,10 @@ export function MenuNavigation({ activeId, interactive, onSelect }: MenuNavigati
             tabIndex={activeId === id ? 0 : -1}
             type="button"
           >
+            <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
+              <path d={serviceIcons[id]} />
+            </svg>
             <span>{label}</span>
-            <Icon name="arrowRight" size={16} />
           </button>
         ))}
       </div>

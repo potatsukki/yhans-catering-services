@@ -10,16 +10,11 @@ export function InquirySection() {
     >
       <Container className="inquiry-layout">
         <div>
+          <p className="eyebrow">Event inquiry</p>
           <h2 className="editorial-heading" id="inquiry-title">
-            Prepare an <em>event inquiry.</em>
+            Tell us about <em>your event</em>
           </h2>
-          <p className="section-description">
-            Start with your contact details. You can add the date, guest count, and venue as you decide them.
-          </p>
-          <p className="inquiry-note">
-            Prefer a conversation? Use the phone, Viber, email, or Facebook
-            details above.
-          </p>
+          <p className="section-description">Prepare a message to copy or send by email. You can review it first.</p>
         </div>
         <InquiryForm />
       </Container>

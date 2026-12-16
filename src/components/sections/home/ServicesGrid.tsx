@@ -14,31 +14,22 @@ const serviceLinks = {
 
 export function ServicesGrid() {
   return (
-    <section className="service-spread" aria-labelledby="services-title">
-      <Container className="service-spread-grid">
-        <figure className="service-spread-photo">
-          <ResponsiveImage
-            asset={GALLERY.grazingTableComplete}
-            className="h-full"
-            sizes="(max-width: 767px) 100vw, 46vw"
-          />
-        </figure>
-        <div>
-          <h2 className="editorial-heading" id="services-title">What are you planning?</h2>
-          <ul className="service-spread-links" data-testid="services-scroller">
-            {SERVICE_OFFERINGS.map((service) => (
-              <li key={service.id}>
-                <Link to={serviceLinks[service.id]} aria-label={service.name}>
-                  <div>
-                    <h3>{service.name}</h3>
-                    <p>{service.description}</p>
-                  </div>
-                  <Icon name="arrowRight" size={21} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section id="services" className="service-spread" aria-labelledby="services-title">
+      <Container>
+        <h2 className="editorial-heading" id="services-title">Our <em>services</em></h2>
+        <ul className="service-spread-links" data-testid="services-scroller">
+          {SERVICE_OFFERINGS.map((service) => (
+            <li key={service.id}>
+              <Link to={serviceLinks[service.id]} aria-label={service.name}>
+                <div className="service-photo">
+                  <ResponsiveImage asset={GALLERY[service.imageKey]} className="h-full" sizes="(max-width: 899px) 46vw, 24vw" />
+                </div>
+                <h3>{service.name}<Icon name="arrowRight" size={18} /></h3>
+                <p>{service.description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

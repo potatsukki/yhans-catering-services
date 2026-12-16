@@ -1,3 +1,4 @@
+import { Icon } from '../../ui/Icon';
 import { EVENT_TYPES } from '../../../data/events';
 import { Container } from '../../ui/Container';
 import { SectionHeading } from '../../ui/SectionHeading';
@@ -24,6 +25,7 @@ export function WhatWeCater() {
               className="border-b border-cream-300 pb-2 text-sm font-semibold text-ink-900"
               key={event.id}
             >
+              <Icon name={event.icon === 'graduation-cap' ? 'graduation' : event.icon} size={21} />
               {event.name}
             </li>
           ))}

@@ -151,9 +151,9 @@ export type GrazingTableOffer = {
 export const GRAZING_TABLE_OFFER = {
   title: 'Grazing Table',
   description:
-    'Regular catering plus a complete grazing table setup with sweet and savory bites, together in one package.',
+    'Regular catering plus a complete grazing table setup with sweet and savory bites.',
   minimumGuests: 50,
-  setupNote: 'Includes tables and chairs and all regular catering inclusions, including waiters and waitresses',
+  setupNote: 'Includes tables and chairs, service staff, and all regular catering inclusions',
   imageKey: 'grazingTableComplete',
   inclusions: [
     'Muffins',

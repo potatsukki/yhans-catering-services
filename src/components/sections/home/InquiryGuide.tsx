@@ -1,54 +1,46 @@
 import { Link } from "react-router-dom";
+import { ButtonLink } from "../../ui/ButtonLink";
 import { Container } from "../../ui/Container";
 
 export function InquiryGuide() {
   return (
     <section
-      className="editorial-section inquiry-guide"
+      className="inquiry-guide"
+      id="how-to-book"
       aria-labelledby="inquiry-guide-title"
     >
-      <Container>
-        <div className="section-topline">
-          <div>
-            <p className="eyebrow">Let’s start with your plans</p>
-            <h2 className="editorial-heading" id="inquiry-guide-title">
-              From an idea <em>to an occasion.</em>
-            </h2>
+      <div className="booking-guide">
+        <Container>
+          <p className="eyebrow">How to book</p>
+          <h2 className="editorial-heading" id="inquiry-guide-title">
+            Plan your <em>event</em>
+          </h2>
+          <ol className="inquiry-steps">
+            <li>
+              <span aria-hidden="true">01</span>
+              <h3>Share your plans</h3>
+              <p>Tell us the occasion and guest count. Add a date and venue if you have them.</p>
+            </li>
+            <li>
+              <span aria-hidden="true">02</span>
+              <h3>Choose your menu</h3>
+              <p>Pick your dishes. We’ll check availability and send a quote for your menu and setup.</p>
+            </li>
+            <li>
+              <span aria-hidden="true">03</span>
+              <h3>Reserve your date</h3>
+              <p>Sign the catering contract and make the agreed down payment to secure your date.</p>
+            </li>
+          </ol>
+          <div className="booking-links">
+            <ButtonLink href="/about-contact#inquiry" variant="secondary">Start an inquiry</ButtonLink>
+            <Link to="/about-contact#booking-process">Booking and payment details</Link>
           </div>
-          <p className="section-description">
-            You don’t need every detail figured out to begin a conversation.
-          </p>
-        </div>
-        <ol className="inquiry-steps">
-          <li>
-            <span>01</span>
-            <h3>Tell us about it</h3>
-            <p>
-              Share your occasion, a guest estimate, and your date and location
-              if you know them.
-            </p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>Find your menu</h3>
-            <p>
-              Explore the dishes and discuss your choices, setup, availability,
-              and quotation with Yhan’s.
-            </p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>Make it official</h3>
-            <p>
-              Confirm the arrangements through a catering contract.{" "}
-              <Link to="/about-contact#booking-process">
-                See booking and payment details.
-              </Link>
-            </p>
-          </li>
-        </ol>
+        </Container>
+      </div>
+      <Container>
         <div className="home-faq">
-          <h3>A few helpful details</h3>
+          <h3>Common questions</h3>
           <div>
             <details>
               <summary>Where do you cater?</summary>

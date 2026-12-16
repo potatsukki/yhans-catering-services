@@ -1,0 +1,83 @@
+.about-page { --about-gap: clamp(2rem, 4.5vw, 4rem); }
+.about-page > section[id]:not(.photo-hero) { padding-block: var(--about-gap); }
+.about-page h2 { font: 600 clamp(2.15rem,4vw,3.6rem)/1.02 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.about-page #contact-title em { color: var(--action); }
+.about-shortcuts {
+  display: grid; grid-template-columns: repeat(4,1fr); max-width: 78rem;
+  margin: auto; border-bottom: 1px solid var(--banquet-line);
+}
+.about-shortcuts a {
+  display: flex; align-items: center; justify-content: center; gap: .55rem;
+  padding-block: 1.2rem; font-size: .9rem; font-weight: 600; color: var(--action);
+}
+.about-shortcuts a:hover, .contact-directory a:hover { background: #f4e9d6; }
+.about-page #contact { background: var(--banquet-paper); }
+.contact-intro { max-width: 36ch; margin-top: .65rem; color: var(--text-secondary); line-height: 1.55; }
+.contact-directory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.contact-directory a {
+  display: grid; grid-template-columns: auto 1fr auto; min-height: 4.5rem;
+  gap: .7rem; background: #fffdf8; border: 1px solid #e2d7c5; border-radius: .75rem; padding: .85rem;
+}
+.contact-directory a:nth-child(2) { grid-row: 1; grid-column: 1; }
+.contact-directory a:nth-child(3) { grid-row: 1; grid-column: 2; }
+.contact-directory a:nth-child(4) { grid-column: 1 / -1; }
+.contact-directory a:first-child { grid-column: 1 / -1; }
+.contact-icon, #booking-process li > span {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  color: var(--action); background: #f7ebd4; border-radius: 50%; flex: none;
+}
+.contact-directory a span span:first-child { font-size: .66rem; }
+.contact-facts { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1rem; color: var(--text-secondary); font-size: .825rem; line-height: 1.6; }
+.about-page #inquiry { background: linear-gradient(120deg,#451120,#721f34); }
+#inquiry .inquiry-layout { align-items: start; gap: var(--about-gap); }
+#inquiry .eyebrow, #inquiry h2 em { color: var(--banquet-brass); }
+#inquiry h2, #inquiry .section-description { color: var(--banquet-paper); }
+#inquiry .section-description { margin-top: 1rem; max-width: 36ch; line-height: 1.6; }
+#inquiry .inquiry-form { padding: clamp(1rem,3vw,2.25rem); background: var(--banquet-paper); border-radius: 1rem; }
+#inquiry .inquiry-form > .inquiry-note:first-child { margin-top: 0; }
+#inquiry :is(input,textarea,[role=combobox],.inquiry-submit,.inquiry-actions a,.inquiry-summary,.inquiry-context) { border-radius: .5rem; }
+#inquiry :is(input,textarea,[role=combobox]):not([aria-invalid=true]) { border-color: #baa995; background: #fff; font-size: 1rem; }
+#inquiry .inquiry-summary { background: #f1e9db; border: none; }
+#inquiry .inquiry-more { padding-block: .3rem; }
+.about-page #story { background: var(--banquet-paper); }
+#story [data-testid=about-highlights] h3 { border-left: 2px solid #cc9d43; padding-left: .75rem; }
+#story > div > div:last-child { margin-top: 2rem; background: #481523; }
+.about-page #booking-process { background: #f2e9da; }
+#booking-process li > span { background: var(--action); color: var(--banquet-paper); font: 600 .85rem/1 var(--font-body,sans-serif); padding: 0; }
+#booking-process li { border: none; position: relative; }
+#booking-process li:not(:last-child)::after { content: ""; position: absolute; left: 1.2rem; top: 3.75rem; bottom: -.65rem; border-left: 1px solid #be984c; }
+#booking-process li:first-child::after { top: 2.75rem; }
+#booking-process li h3 { font: 600 1.55rem/1.15 var(--font-display); }
+.about-page :is(#what-we-cater,#service-areas,#helpful-information) { background: var(--banquet-paper); }
+#what-we-cater li, #service-areas li { display: flex; align-items: center; gap: .55rem; }
+#what-we-cater svg, #service-areas svg { flex: none; color: var(--action); }
+#service-areas { border-top: 1px solid var(--banquet-line); }
+#service-areas li { font-size: .93rem; }
+.about-page #where-to-find-us { background: #f2e9da; }
+.location-panel {
+  display: grid; place-items: center; overflow: hidden; min-height: 17rem;
+  background: #4a1622; border-radius: .9rem; color: var(--banquet-paper); text-align: center;
+}
+.location-panel > div { padding: 2rem 1rem; }
+.location-panel svg { color: var(--banquet-brass); margin: auto; }
+.location-panel h3 { font: 600 2rem/1.2 var(--font-display); margin: .6rem 0 .25rem; }
+.location-panel p { font-size: .9rem; }
+.location-panel .inquiry-submit { background: var(--banquet-brass); color: #491221; margin: 1.25rem auto .65rem; border-radius: .45rem; }
+.location-panel small { display: block; font-size: .75rem; }
+#helpful-information summary { font-size: .95rem; }
+@media (max-width: 767px) {
+  .about-shortcuts a { flex-direction: column; font-size: .78rem; padding-block: .8rem; gap: .35rem; }
+  .contact-directory { display: flex; flex-direction: column; gap: .45rem; }
+  .contact-directory a { min-height: 4rem; padding: .6rem .75rem; }
+  .contact-directory a span span:last-child { margin-top: .15rem; font-size: .82rem; overflow-wrap: anywhere; }
+  .contact-intro { font-size: .9rem; }
+  .contact-facts { gap: .6rem 1rem; }
+  #inquiry .inquiry-layout { gap: 1.25rem; }
+  #inquiry .section-description { font-size: .9rem; margin-top: .6rem; }
+  #inquiry .inquiry-actions a { font-size: .8rem; }
+  #inquiry .inquiry-fields { gap: .9rem; }
+  #what-we-cater ul { gap: .85rem; }
+  #what-we-cater li { font-size: .82rem; }
+  #story > div > div:last-child > div:last-child { padding: 1.2rem; }
+  #where-to-find-us a { width: 100%; justify-content: center; }
+}

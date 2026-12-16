@@ -4,33 +4,24 @@ import { Footer } from '../components/layout/Footer';
 import { PageHero } from '../components/ui/PageHero';
 import { ButtonLink } from '../components/ui/ButtonLink';
 
+export function PagePlaceholder({ pathname }: { pathname: string }) {
+  return (
+    <div className="page-placeholder" data-path={pathname} role="status" aria-label="Loading page">
+      <div className="shell-hero"><div><i /><i /><i /><i /><i /><i /></div></div>
+      <div className="shell-nav">
+        {Array.from({ length: pathname === '/packages' ? 5 : 4 }, (_, index) => <i key={index} />)}
+      </div>
+      <div className="shell-content"><i /><div><i /><i /><i /><i /></div></div>
+    </div>
+  );
+}
+
 export function RouteLoading() {
   const { pathname } = useLocation();
-  const title =
-    pathname === '/packages'
-      ? 'Menu'
-      : pathname === '/events'
-        ? 'Our Events'
-        : pathname === '/about-contact'
-          ? 'About & Contact'
-          : "Yhan's Catering Services";
   return (
     <>
       <Header />
-      <main aria-busy="true">
-        <PageHero
-          name="loading"
-          title={title}
-          description="Food and thoughtful service for your next gathering."
-        />
-        <p
-          className="px-5 py-12 text-center text-sm text-ink-700"
-          role="status"
-        >
-          Loading the page…
-        </p>
-      </main>
-      <Footer />
+      <PagePlaceholder pathname={pathname} />
     </>
   );
 }

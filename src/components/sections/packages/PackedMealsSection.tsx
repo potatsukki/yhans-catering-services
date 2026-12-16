@@ -164,22 +164,15 @@ export function PackedMealsSection() {
             testId="packed-meal-grid"
           />
         </div>
-        <div
-          className="mt-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
-          aria-label="Packed meal inquiry"
-        >
+        <section className="menu-inquiry" aria-label="Packed meal inquiry">
           <div>
-            <h3 className="font-display text-2xl font-bold text-burgundy-900">
-              Request a packed-meal quotation
-            </h3>
-            <p className="mt-1 text-sm leading-6 text-ink-700">
-              Tell us which meals you need, how many, and where to deliver them.
-            </p>
+            <h3>Request a packed-meal quotation</h3>
+            <p>Share your meal choices, quantities, and delivery address.</p>
           </div>
-          <ButtonLink external href={FACEBOOK_CTA.href} icon="arrowRight">
+          <ButtonLink external href={FACEBOOK_CTA.href} icon="facebook" variant="secondary">
             Ask About Packed Meals
           </ButtonLink>
-        </div>
+        </section>
       </Container>
     </section>
   );

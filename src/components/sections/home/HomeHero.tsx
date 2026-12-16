@@ -1,6 +1,7 @@
 import hero480 from "../../../assets/images/optimized/hero-buffet-480.avif";
 import hero960 from "../../../assets/images/optimized/hero-buffet-960.avif";
 import hero1448 from "../../../assets/images/optimized/hero-buffet-1448.avif";
+import hero1916 from "../../../assets/images/optimized/hero-buffet-1916.avif";
 import { BUSINESS } from "../../../data/business";
 import { GALLERY } from "../../../data/gallery";
 import { ButtonLink } from "../../ui/ButtonLink";
@@ -12,7 +13,14 @@ export function HomeHero() {
     <section aria-labelledby="home-hero-title" className="banquet-hero" data-testid="home-hero" id="home-overview">
       <div className="banquet-hero-stage">
         <figure className="banquet-hero-photo">
-          <ResponsiveImage asset={GALLERY.buffetHero} avifSrcSet={`${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w`} className="h-full" eager sizes="100vw" />
+          {/* Cover scales the panoramic photo to the stage height before cropping its sides. */}
+          <ResponsiveImage
+            asset={GALLERY.buffetHero}
+            avifSrcSet={`${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w, ${hero1916} 1916w`}
+            className="h-full"
+            eager
+            sizes="(max-width: 767px) clamp(61rem, 164svh, 84rem), max(100vw, clamp(80rem, 234svh - 21rem, 112rem))"
+          />
         </figure>
         <Container className="banquet-hero-content">
           <div className="banquet-hero-copy" data-testid="home-hero-content">

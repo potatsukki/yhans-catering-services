@@ -6,8 +6,7 @@ import {
   REGULAR_OVERFLOW_NOTE,
 } from "../../../data/packages";
 import { GALLERY } from "../../../data/gallery";
-import { FACEBOOK_CTA } from "../../../data/navigation";
-import { ButtonLink } from "../../ui/ButtonLink";
+import { CustomizationNote } from "./CustomizationNote";
 import { Container } from "../../ui/Container";
 import { SectionHeading } from "../../ui/SectionHeading";
 import { DishCatalog } from "./DishCatalog";
@@ -47,7 +46,7 @@ export function RegularPackagesSection() {
       <Container>
         <SectionHeading align="left" id="regular-packages-title" title="Catering menu" />
         <p className="mt-1 text-sm text-ink-700">
-          Buffet service for <strong>{BUSINESS.guestCapacity.join("–")} guests</strong> · Pricing by quotation
+          Buffet for <strong>{BUSINESS.guestCapacity.join("–")} guests</strong> · Price by quote
         </p>
         <details className="catering-inclusions">
           <summary>What’s included?</summary>
@@ -74,15 +73,7 @@ export function RegularPackagesSection() {
           service="Catering"
           testId="custom-menu-categories"
         />
-        <div className="mt-10 flex flex-col gap-4 border-t border-cream-300 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-sm leading-6 text-ink-700">
-            Need a substitution? Discuss your preferred dishes, event date,
-            location, and guest count with us.
-          </p>
-          <ButtonLink external href={FACEBOOK_CTA.href} icon="facebook">
-            Discuss Your Menu with Yhan’s
-          </ButtonLink>
-        </div>
+        <CustomizationNote />
       </Container>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Icon } from '../../ui/Icon';
 import { BUSINESS } from '../../../data/business';
 import { FARTHER_LOCATIONS_NOTE } from '../../../data/booking';
 import { Container } from '../../ui/Container';
@@ -19,7 +20,7 @@ export function ServiceAreasSection() {
         <div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-burgundy-900">
             {BUSINESS.serviceAreas.map((area) => (
-              <li key={area}>{area}</li>
+              <li key={area}><Icon name="location" size={17} />{area}</li>
             ))}
           </ul>
           <p className="mt-4 text-sm leading-6 text-ink-700">
