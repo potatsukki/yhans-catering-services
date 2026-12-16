@@ -1,16 +1,17 @@
-import hero480 from "../../../assets/images/optimized/lumpiang-shanghai-menu-480.avif";
-import hero960 from "../../../assets/images/optimized/lumpiang-shanghai-menu-960.avif";
-import hero1448 from "../../../assets/images/optimized/lumpiang-shanghai-menu-1448.avif";
+import hero480 from "../../../assets/images/optimized/food-trays-feature-480.avif";
+import hero960 from "../../../assets/images/optimized/food-trays-feature-960.avif";
+import hero1448 from "../../../assets/images/optimized/food-trays-feature-1448.avif";
 import { GALLERY } from '../../../data/gallery';
-import { PageHero } from '../../ui/PageHero';
+import { PhotoHero } from '../../ui/PhotoHero';
 
 export function PackagesHero() {
   return (
-    <PageHero
+    <PhotoHero
       name="packages"
-      image={GALLERY.lumpiangShanghaiMenu} avifSrcSet={`${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w`}
-      title="Filipino catering menu"
-      description="Save your favorites and request a personalized quote."
+      image={GALLERY.foodTraysFeature}
+      avifSrcSet={`${hero480} 480w, ${hero960} 960w, ${hero1448} 1448w`}
+      title={<>Filipino <em>catering menu</em></>}
+      description="Choose your dishes and request a quote."
     />
   );
 }

@@ -1,14 +1,14 @@
 import { ButtonLink } from '../../ui/ButtonLink';
-import { PageHero } from '../../ui/PageHero';
-import { SUPPLIED_EVENT_PHOTOS } from '../../../data/eventPhotos';
+import { PhotoHero } from '../../ui/PhotoHero';
+import { GALLERY } from '../../../data/gallery';
 
 export function EventsHero() {
   return (
-    <PageHero
+    <PhotoHero
       name="events"
-      image={SUPPLIED_EVENT_PHOTOS[1]}
-      title="Events catered by Yhan’s"
-      description="See the buffet spreads, grazing tables, and room setups from our events."
+      image={GALLERY.sampleReception}
+      title={<> Events <em>catered by Yhan’s</em></>}
+      description="Explore buffet spreads, grazing tables, and reception setups."
       children={<div className="page-intro-action"><ButtonLink href="#events-gallery" variant="secondary">Browse event photos</ButtonLink></div>}
     />
   );

@@ -105,14 +105,34 @@
 
 .page-intro { background: var(--surface-muted); border-color: var(--banquet-line); }
 .page-intro-action { margin-top: 1.15rem; }
-.page-intro-packages { background: var(--banquet-brass); padding: 0; }
-.page-intro-packages .page-intro-grid { grid-template-columns: 1.1fr 1fr; align-items: stretch; gap: 1.5rem; }
-.page-intro-packages .page-intro-grid > div:first-child { align-self: center; padding-block: 1.65rem; }
-.page-intro-packages h1 { font-size: clamp(2.6rem, 4.5vw, 4rem); letter-spacing: -.055em; margin-top: .25rem; }
-.page-intro-packages .page-intro-description { margin-top: .7rem; }
-.page-intro-packages .page-intro-photo { height: auto; position: relative; min-height: 8rem; }
-.page-intro-packages .page-intro-photo > span { position: absolute; inset: 0; }
-.page-intro-packages .page-intro-photo img { object-position: center 53%; }
+.photo-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.25rem, 4vw, 4rem);
+  background: #220f0d;
+  color: var(--banquet-paper);
+}
+.photo-hero-image { position: absolute; inset: 0; z-index: -1; }
+.photo-hero-image img { object-position: center 33%; }
+.photo-hero-events .photo-hero-image img { object-position: center 67%; }
+.photo-hero-about .photo-hero-image { left: 32%; mask-image: linear-gradient(90deg, transparent, black 38%); }
+.photo-hero-about .photo-hero-image img { object-position: center 42%; }
+.photo-hero-description { max-width: 42ch; }
+.photo-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #200e0dfc 4%, #200e0de6 32%, #200e0d99 54%, transparent 81%);
+}
+.photo-hero .eyebrow { display: flex; align-items: center; gap: .8rem; color: var(--banquet-brass); }
+.photo-hero .eyebrow::before { content: ""; width: 2.5rem; border-top: 1px solid; }
+.photo-hero h1 {
+  margin-block: .85rem 1rem;
+  font: 600 clamp(3rem, 6vw, 6rem)/.98 var(--font-display);
+  letter-spacing: -.045em;
+}
+.photo-hero em { color: var(--banquet-brass); }
+.photo-hero-description { line-height: 1.5; }
 
 .menu-browse { display: grid; grid-template-columns: minmax(10.5rem,.21fr) minmax(0,1fr); gap: clamp(1rem, 3vw, 3rem); align-items: start; }
 .menu-browse-content { min-width: 0; }
@@ -167,23 +187,12 @@
 .catalog-dish-photo img, .event-photo img { transition: transform 360ms var(--motion-ease); }
 .catalog-dish-photo button:hover img, .event-photo:hover img { transform: scale(1.035); }
 
-.page-intro-events { background: var(--banquet-green); padding-block: clamp(1.75rem, 4vw, 4rem); }
-.page-intro-events .page-intro-grid { grid-template-columns: minmax(0,.85fr) minmax(0,1.4fr); gap: clamp(1.5rem,4vw,4rem); }
-.page-intro-events h1 { font-size: clamp(3rem,6vw,6.5rem); line-height: .88; }
-.page-intro-events .page-intro-photo { height: auto; aspect-ratio: 1.55; }
 .event-photo-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2.5rem 1.25rem; margin-top: 1.25rem; }
 .event-photo-grid article { grid-column: span 2; }
 .event-photo-grid article:nth-child(6n+1) { grid-column: span 4; }
 .event-photo-frame { aspect-ratio: 1.45; }
 .event-photo-grid article:nth-child(6n+1) .event-photo-frame { aspect-ratio: 2.9; }
 
-.page-intro-about { background: var(--banquet-ink); color: var(--banquet-paper); padding: 0; }
-.page-intro-about .page-intro-grid { align-items: stretch; grid-template-columns: 1fr 1.16fr; gap: clamp(1.25rem,5vw,5rem); }
-.page-intro-about .page-intro-grid > div:first-child { align-self: center; padding-block: 3rem; }
-.page-intro-about .page-intro-description { color: var(--banquet-paper); }
-.page-intro-about .eyebrow { color: var(--banquet-brass); }
-.page-intro-about .page-intro-photo { height: auto; position: relative; min-height: 24rem; }
-.page-intro-about .page-intro-photo > span { position: absolute; inset: 0; }
 .contact-directory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--banquet-line); column-gap: 1.25rem; }
 .contact-directory a:first-child { background: var(--surface-muted); padding-inline: .85rem; }
 .site-shell .inquiry-section { background: var(--banquet-green); }
@@ -213,25 +222,12 @@
   .food-feature-grid figure:first-child { grid-column: 1/-1; }
   .food-feature .food-feature-image { height: auto; aspect-ratio: 4/3; }
   .food-feature-grid figure:first-child .food-feature-image { aspect-ratio: 1.55; }
-  .page-intro-packages { background: var(--banquet-ink); color: var(--banquet-paper); }
-  .page-intro-packages .page-intro-grid {
-    position: relative;
-    isolation: isolate;
-    grid-template-columns: 1fr;
-    align-items: end;
-    min-height: 8rem;
-  }
-  .page-intro-packages .page-intro-grid > div:first-child { align-self: end; padding-block: 1rem; }
-  .page-intro-packages .page-intro-photo { position: absolute; inset: 0; z-index: -1; }
-  .page-intro-packages .page-intro-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #191a13f2, #191a13bc 48%, #191a1326);
-  }
-  .page-intro-packages h1 { font-size: clamp(2rem,9vw,3.2rem); }
-  .page-intro-packages .page-intro-description { color: var(--banquet-paper); max-width: 18rem; font-size: .875rem; line-height: 1.45; }
-  .page-intro-packages .eyebrow { display: none; }
+  .photo-hero-about .photo-hero-image { left: 0; }
+  .photo-hero { padding-block: 1.75rem; }
+  .photo-hero h1 { font-size: clamp(2.55rem, 10vw, 4rem); }
+  .photo-hero em { display: block; }
+  .photo-hero-description { max-width: 23ch; font-size: .9rem; }
+  .photo-hero-image::after { background: linear-gradient(90deg, #200e0df5, #200e0dc4 51%, #200e0d33); }
   .menu-browse { display: block; }
   .menu-service-navigation { --menu-orientation: row; top: 5rem; margin: 0 -.5rem; }
   .menu-service-tabs { display: flex; flex-wrap: wrap; gap: .3rem; padding: .4rem .25rem; border-top: 0; }
@@ -246,9 +242,6 @@
   .event-photo-grid article { grid-column: auto; }
   .event-photo-grid article:nth-child(6n+1) { grid-column: 1/-1; }
   .event-photo-grid article:nth-child(6n+1) .event-photo-frame { aspect-ratio: 1.65; }
-  .page-intro-events .page-intro-grid, .page-intro-about .page-intro-grid { grid-template-columns: 1fr; }
-  .page-intro-about .page-intro-grid > div:first-child { padding-block: 2rem 0; }
-  .page-intro-about .page-intro-photo { min-height: 12rem; aspect-ratio: 1.65; }
 }
 @media (max-width: 370px) {
   .contact-directory { grid-template-columns: 1fr; }

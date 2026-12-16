@@ -127,8 +127,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .page-intro h1 { margin-top: 1rem; font: 600 clamp(3rem,5.2vw,4.8rem)/.98 var(--font-display); letter-spacing: -.025em; }
 .page-intro-description { margin-top: 1.5rem; max-width: 34rem; color: var(--text-secondary); font-size: 1rem; line-height: 1.8; }
 .page-intro-photo { height: 18rem; overflow: hidden; }
-.page-intro-events .page-intro-photo { height: 20rem; }
-.page-intro-about .page-intro-photo img { object-position: center 40%; }
 .inquiry-section { padding-block: var(--space-section); background: var(--surface-muted); }
 .inquiry-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 4rem; }
 .inquiry-form { min-width: 0; }
@@ -184,7 +182,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .food-feature-image { height: auto; aspect-ratio: 4/3; }
   .food-feature-grid h3 { font-size: 1.65rem; }
   .page-intro-grid { grid-template-columns: 1fr; }
-  .page-intro-photo, .page-intro-events .page-intro-photo { height: 12rem; }
+  .page-intro-photo { height: 12rem; }
   .page-intro { padding-block: 2rem; }
   .page-intro h1 { max-width: 24rem; }
   .inquiry-fields { grid-template-columns: 1fr; }

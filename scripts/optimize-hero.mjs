@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 
-for (const name of ['beef-kare-kare-tray', 'lumpiang-shanghai-menu']) {
+for (const name of ['hero-buffet', 'food-trays-feature', 'beef-kare-kare-tray', 'lumpiang-shanghai-menu']) {
   for (const width of [480, 960, 1448]) {
     const base = 'src/assets/images/';
     await sharp(base + name + '.webp').rotate().resize({ width, withoutEnlargement: true })

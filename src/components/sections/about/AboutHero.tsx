@@ -1,14 +1,14 @@
 import { ButtonLink } from '../../ui/ButtonLink';
-import { PageHero } from '../../ui/PageHero';
+import { PhotoHero } from '../../ui/PhotoHero';
 import { GALLERY } from '../../../data/gallery';
 
 export function AboutHero() {
   return (
-    <PageHero
+    <PhotoHero
       name="about"
-      image={GALLERY.cateringCrew}
-      title="Meet Yhan’s Catering"
-      description="From a simple kitchen setup in 2010 to celebrations across Metro Manila. Meet the people behind Yhan’s Catering Services."
+      image={GALLERY.fullCatering}
+      title={<> Meet <em>Yhan’s Catering</em></>}
+      description="Serving celebrations across Metro Manila since 2010."
       children={<div className="page-intro-action"><ButtonLink href="#inquiry" variant="secondary">Prepare an inquiry</ButtonLink></div>}
     />
   );
